@@ -1,7 +1,7 @@
 # Kit do canal (nome provisório: Turma do Fubá)
 Antes de abrir: procure o nome no YouTube e no INPI (busca de marcas). Fiz só uma busca simples na web e não achei canal igual.
 
-**Descrição:** Oi! Aqui moram o Fubá, uma capivara que ama laranja, o Jajá, um jacaré apressado, e a Pipa, uma tucana curiosa. Histórias curtinhas para crianças de 3 a 6 anos rirem, contarem, adivinharem e brincarem junto. Animação original brasileira, feita com ajuda de IA e revisada por um adulto.
+**Descrição:** Oi! Aqui moram o Fubá, uma capivara que ama laranja, o Jajá, um jacaré apressado, e a Pipa, uma tucana curiosa. Histórias curtinhas para crianças de 3 a 6 anos rirem, contarem, adivinharem e brincarem junto. Animação original brasileira, feita com ajuda de IA.
 
 ## Abrir o canal (só você consegue, pede o seu login)
 1. YouTube > Configurações > Criar canal novo. Use um canal separado do seu de games.

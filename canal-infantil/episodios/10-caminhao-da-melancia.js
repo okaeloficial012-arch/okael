@@ -38,6 +38,8 @@ function boiaFrente(A,x,y,s,rot=0){A.grupo(x,y,s,rot,()=>{const c=A.c;A.circulo(
 function almofada(A,x,y,s,am=0){A.grupo(x,y,[s*(1+am*.5),s*(1-am)],0,()=>{const c=A.c;c.beginPath();c.moveTo(-150,0);c.quadraticCurveTo(-125,-45,-155,-92);c.quadraticCurveTo(0,-112,155,-92);c.quadraticCurveTo(125,-45,150,0);c.quadraticCurveTo(0,14,-150,0);c.closePath();c.fillStyle='#b9a2ff';c.fill();c.strokeStyle=L;c.lineWidth=10;c.stroke();for(const q of[-70,0,70])A.estrela(q,-46,20,'#fff')})}
 function estrada(A,t,rola=0,fundo='fazenda'){const c=A.c;A.fundo(fundo,t);c.fillStyle='#e3b57a';c.fillRect(0,CH-50,1080,230);A.linha([[-20,CH-50],[1100,CH-50]],'#c08d52',10);A.linha([[-20,CH+180],[1100,CH+180]],'#c08d52',10);
  const m=(v,n)=>((v%n)+n)%n;for(let i=0;i<5;i++)A.caixa(m(i*270-rola,1350)-200,CH+78,130,20,10,'#fff3dd',0);for(let i=0;i<5;i++){const x=m(i*300+90-rola,1500)-200;for(const k of[-34,0,34])A.circulo(x+k,CH+262-(k?0:22),36,'#4fb257',0)}}
+// correr atrás da melancia só no gramado, nunca na estrada
+function gramado(A,t,rola=0){A.fundo('fazenda',t);for(let i=0;i<5;i++){const x=(((i*300+90-rola)%1500)+1500)%1500-200;for(const k of[-34,0,34])A.circulo(x+k,CH+262-(k?0:22),36,'#4fb257',0)}}
 const lombada=(A,x)=>{A.c.beginPath();A.c.ellipse(x,CH+4,85,46,0,PI,2*PI);A.c.closePath();A.c.fillStyle='#b98a55';A.c.fill();A.c.strokeStyle=L;A.c.lineWidth=9;A.c.stroke()};
 const poeira=(A,x,y,t,n=3)=>{for(let i=0;i<n;i++){const q=(t*1.8+i/n)%1;A.c.save();A.c.globalAlpha=.7*(1-q);A.circulo(x-q*150,y-q*50-i*8,18+q*32,'#fff3dd',0);A.c.restore()}};
 const S=1.25;
@@ -50,7 +52,7 @@ const cenas=[
  caminhao(A,x,CH,S,{t,roda:rola/75,pulo:pu,inc:t>1.45&&t<1.85?-.07*sin((t-1.45)/.4*PI):0,treme:t<te,emocao:t>1.6?'surpreso':'feliz',olharX:t>1.6?-1:.6,olharY:t>1.6&&t<2.4?-.6:0,atras:()=>no&&melancia(A,CB[0],CB[1],120,sin(t*9)*.05)});
  if(t<te)poeira(A,x-400,CH-30,t);if(!no)melancia(A,mx,ar,132,-f*2.8)}},
 // 2. perseguição, a melancia para no feno
-{quem:'fuba',fala:'Ih! Rolou!',min:4.2,sons:[['vup',0],['tum',2.5],['pop',3]],desenha(A,t,e){const q=A.clamp(t/2.5),rola=-700*A.suave(q);estrada(A,t,rola);
+{quem:'fuba',fala:'Ih! Rolou!',min:4.2,sons:[['vup',0],['tum',2.5],['pop',3]],desenha(A,t,e){const q=A.clamp(t/2.5),rola=-700*A.suave(q);gramado(A,t,rola);
  const fx=A.lerp(-520,150,A.suave((t-1.2)/1.3));for(const[a,b]of[[0,0],[0,-120]])A.caixa(fx-130,CH-130+b,240,122,18,'#ffd35c');for(const b of[0,-120])for(const k of[-60,20])A.linha([[fx+k,CH-122+b],[fx+k,CH-20+b]],'#d79a2b',9);
  const mx=A.lerp(460,390,A.suave(t/2.5)),h=quique(t,[[0,.5,70],[.5,.5,70],[1,.5,70],[1.5,.5,50],[2.5,.4,45]]);sombra(A,mx,h);melancia(A,mx,CH-122-h,125,rola/125,t>2.5&&t<2.65?-.12:0);
  const an=t<2.5;poeira(A,mx+150,CH-20,-t+9,an?3:0);
@@ -73,7 +75,7 @@ const cenas=[
  caminhao(A,x,gy(x),s,{t,rot:an,roda:x/68,treme:t<2.1,emocao:caiu?'surpreso':'feliz',olharX:caiu?-1:1,olharY:caiu?.4:-.5});
  A.grupo(x,gy(x),s,an,()=>melancia(A,lx,ly,120,(lx-CB[0])/120));if(t<2)poeira(A,x-330,gy(x-330)-10,t)}},
 // 5. vai e volta
-{quem:'jaja',fala:'De novo não!',min:4.5,sons:[['vup',.1],['tum',2.25],['boing',2.35],['vup',2.6]],desenha(A,t,e){estrada(A,t);const ida=t<2.4,q=ida?t/2.2:(t-2.4)/2.3,vai=d=>ida?A.lerp(1250,-1250,q)+d:A.lerp(-200,2350,q)-d;
+{quem:'jaja',fala:'De novo não!',min:4.5,sons:[['vup',.1],['tum',2.25],['boing',2.35],['vup',2.6]],desenha(A,t,e){gramado(A,t);const ida=t<2.4,q=ida?t/2.2:(t-2.4)/2.3,vai=d=>ida?A.lerp(1250,-1250,q)+d:A.lerp(-200,2350,q)-d;
  const mx=vai(0),h=abs(sin(t*6))*90;sombra(A,mx,h);melancia(A,mx,CH-122-h,125,mx/125);
  ['jaja','fuba','pipa'].forEach((n,i)=>{const x=vai(330+i*300);A.personagem(n,x,CH+30-(i===1?55:0),.7,{t:t+i*.3,boca:i?0:e.boca,andar:true,vira:ida,olharX:n==='pipa'?1:1,emocao:i===1?'surpreso':'feliz',braco:[-1+sin(t*13+i)*.25,-1-sin(t*13+i)*.25]})});
  A.texto(ida?'PEGA!':'OPA!',540,440,200,'#a8f07a')}},
@@ -83,10 +85,10 @@ const cenas=[
  const k=A.clamp((t-2.7)/1.8),voa=t>=2.7&&k<1,fx=205,colo=t>=4.5,wob=colo?sin((t-4.5)*11)*.12*Math.exp(-(t-4.5)*2.2):0;
  A.personagem('pipa',945,CH-330,.5,{t,emocao:colo?'rindo':'feliz',olharX:-.6,olharY:-.6,vira:true});
  caminhao(A,tx,CH,s,{t,emocao:colo?'rindo':t>2.7?'surpreso':'feliz',olharX:-.8,olharY:colo?0:-.9,inc:am*.06,frente:()=>almofada(A,CB[0],-150,1.02,am)});
+ if(voa)melancia(A,A.lerp(mx,fx,k),A.lerp(CH-(150+92+100)*s,CH-120,k)-sin(k*PI)*820,A.lerp(120,112,k),k*9);
  A.personagem('fuba',fx+wob*160,CH+40,.88,{t,giro:wob,olharX:colo?0:.5,olharY:colo?.8:-1,emocao:colo?'rindo':t>2.7?'surpreso':'feliz',braco:colo?[.35,.35]:-.95});
  if(colo){melancia(A,fx+wob*110,CH+40-150,112,.4+wob);A.elipse(fx-104+wob*110,CH-100,46,24,'#c98a55',8,.7);A.elipse(fx+104+wob*110,CH-100,46,24,'#c98a55',8,-.7)}
- else if(voa)melancia(A,A.lerp(mx,fx,k),A.lerp(CH-(150+92+100)*s,CH-120,k)-sin(k*PI)*820,A.lerp(120,112,k),k*9);
- else melancia(A,mx,CH-(150+92*(1-am)+112)*s-h,120,t*.5,am*.3);
+ else if(!voa)melancia(A,mx,CH-(150+92*(1-am)+112)*s-h,120,t*.5,am*.3);
  if(t<2.6)A.texto('BOING!',540,400,180*(.9+.1*cos(t*8)),'#c9b8ff')}},
 // 7. pergunta
 {quem:'pipa',fala:'O que segura a melancia? A bola, ou a boia?',pausa:3.2,sons:[['pop',0],['pop',1.6],['pop',2.3]],desenha(A,t,e){A.fundo('campo',t);const a=A.quica((t-.9)/.6),b=A.quica((t-1.7)/.6),m=k=>1+sin(t*4+k)*.03;
@@ -99,20 +101,20 @@ const cenas=[
  ['jaja','fuba','pipa'].forEach((n,i)=>A.personagem(n,[130,645,925][i],CH-330,.6,{t:t+i,boca:i===1?e.boca:0,emocao:t>2.6&&i!==1?'rindo':'feliz',olharY:t>2.6?0:.7,braco:t>2.6?-1.05:-.3,pulo:t>2.6?abs(sin(t*6+i))*45:0}));
  const by=A.lerp(-1000,-190,b);
  caminhao(A,tx,CH,s,{t,emocao:t>2.4?'rindo':'feliz',olharX:-1,olharY:-.5,inc:w*.1,atras:()=>{boiaCorpo(A,CB[0],by,1,'tras');if(t>1.2)melancia(A,CB[0]+w*60,A.lerp(-1100,-285,q*q),120,w)},frente:()=>{boiaCorpo(A,CB[0],by,1,'frente')}});
- A.texto('BOIA!',540,440,200*A.quica((t-.1)/.6),'#ff9fae')}},
+ A.texto('BOIA!',540,440,200*A.quica((t-.7)/.6),'#ff9fae')}},
 // 9. teste nas lombadas
 {quem:'narrador',fala:'Será que vai cair?',pausa:3.6,sons:[['vup',.1],['tum',1.5],['boing',1.55],['tum',2.5],['boing',2.55],['tum',3.5],['boing',3.55],['plim',4.3]],desenha(A,t,e){const v=620,rola=v*t;estrada(A,t,rola);let pu=0,w=0,x=560;for(const tb of[1.5,2.5,3.5]){lombada(A,x+30+(tb-t)*v);pu+=quique(t,[[tb,.42,90],[tb+.42,.2,20]]);if(t>tb)w+=sin((t-tb)*15)*.2*Math.exp(-(t-tb)*3.2)}
  const ok=t>4.3;caminhao(A,x,CH,S,{t,roda:rola/75,pulo:pu,inc:pu/90*-.05,treme:!pu,emocao:ok?'rindo':'feliz',olharX:-1,atras:()=>{boiaCorpo(A,CB[0],-190,1,'tras');melancia(A,CB[0]+w*90,-285-pu*.35,120,w)},frente:()=>boiaCorpo(A,CB[0],-190-pu*.12,1,'frente')});poeira(A,x-400,CH-30,t);
  if(ok)A.texto('NÃO CAIU!',540,440,190*A.quica((t-4.3)/.5),'#a8f07a',860)}},
 // 10. entrega na praia, todo mundo come
-{quem:'jaja',fala:'Chegou!',min:3.4,sons:[['vup',0],['plim',1.1]],desenha(A,t,e){A.fundo('praia',t);const x=A.lerp(-500,560,A.suave(t/1.1)),ch=t>1.1;['fuba','jaja','pipa'].forEach((n,i)=>A.personagem(n,190+i*350,1405,.74,{t:t+i,boca:i===1?e.boca:0,emocao:i===1?'feliz':'rindo',braco:-1,pulo:abs(sin(t*6+i))*50}));
+{quem:'jaja',fala:'Chegou!',min:3.1,sons:[['vup',0],['plim',1.1]],desenha(A,t,e){A.fundo('praia',t);const x=A.lerp(-500,560,A.suave(t/1.1)),ch=t>1.1;['fuba','jaja','pipa'].forEach((n,i)=>A.personagem(n,190+i*350,1405,.74,{t:t+i,boca:i===1?e.boca:0,emocao:i===1?'feliz':'rindo',braco:-1,pulo:abs(sin(t*6+i))*50}));
  caminhao(A,x,1710,1.05,{t,roda:x/75,treme:!ch,emocao:ch?'rindo':'feliz',atras:()=>{boiaCorpo(A,CB[0],-190,1,'tras');melancia(A,CB[0],-285,120,sin(t*5)*.05)},frente:()=>boiaCorpo(A,CB[0],-190,1,'frente')});if(ch)A.confete(t);A.texto('CHEGOU!',540,440,190*A.quica(t/.6),'#ffd23f')}},
-{quem:'fuba',fala:'Hum! Que delícia!',min:4.4,sons:[['pop',.6],['pop',1.5],['pop',2.4],['plim',3.3]],desenha(A,t,e){A.fundo('praia',t);const n=t<.6?0:t<1.5?1:t<2.4?2:3;['jaja','pipa','fuba'].forEach((nm,i)=>{const x=[190,890,540][i],y=[CH-60,CH-60,CH+90][i],s=[.8,.8,1.08][i],m=t-[.6,1.5,2.4][Math.max(0,n-1)],mor=n&&m<.25;
+{quem:'fuba',fala:'Hum! Que delícia!',min:4,sons:[['pop',.6],['pop',1.5],['pop',2.4],['plim',3.3]],desenha(A,t,e){A.fundo('praia',t);const n=t<.6?0:t<1.5?1:t<2.4?2:3;['jaja','pipa','fuba'].forEach((nm,i)=>{const x=[190,890,540][i],y=[CH-60,CH-60,CH+90][i],s=[.8,.8,1.08][i],m=t-[.6,1.5,2.4][Math.max(0,n-1)],mor=n&&m<.25;
   A.personagem(nm,x,y,s,{t:t+i*.4,boca:i===2&&e.falando?e.boca:mor?.7:0,emocao:t>1?'rindo':'feliz',braco:[.25,.25],vira:nm==='pipa'});
   A.grupo(x,y-150*s,s*1.05,sin(t*3+i)*.05,()=>fatia(A,n))});
  for(let i=0;i<n*3;i++){const k=(t*1.3+i*.37)%1;if(t<3.2)A.elipse(540+(i%2?1:-1)*(90+k*120),CH-260-sin(k*PI)*120+k*150,9,13,L,0,k*5)}}},
 // 12. fecho: agora é o coco
-{quem:'pipa',fala:'Ih! Agora foi o coco!',min:5,sons:[['vup',0],['boing',1.1],['tum',1.9],['boing',2.3],['plim',2.9]],desenha(A,t,e){A.fundo('praia',t);const x=A.lerp(-300,640,A.suave(t/1.1)),s=1.02,y=1710,q=A.clamp((t-1.1)/.8),r=A.clamp((t-1.9)/.6),fim=t>2.5;
+{quem:'pipa',fala:'Ih! Agora foi o coco!',min:4.6,sons:[['vup',0],['boing',1.1],['tum',1.9],['boing',2.3],['plim',2.9]],desenha(A,t,e){A.fundo('praia',t);const x=A.lerp(-300,640,A.suave(t/1.1)),s=1.02,y=1710,q=A.clamp((t-1.1)/.8),r=A.clamp((t-1.9)/.6),fim=t>2.5;
  ['fuba','jaja','pipa'].forEach((n,i)=>A.personagem(n,190+i*350,1405,.74,{t:t+i,boca:i===2?e.boca:0,emocao:t>2.5&&!(i===2&&e.falando)?'rindo':i===2?'feliz':t>1.1?'surpreso':'feliz',olharX:-.4,olharY:.8,braco:fim?-.9:.4,pulo:fim?abs(sin(t*7+i))*35:0}));
  const cx0=x+CB[0]*s,cy0=y-232*s,alvo=[190,y-55],cx=q<1?A.lerp(cx0,330,q):A.lerp(330,alvo[0],r),cy=q<1?A.lerp(cy0,y-75,q)-sin(q*PI)*230:A.lerp(y-75,alvo[1]-45,r)-sin(r*PI)*170;
  caminhao(A,x,y,s,{t,roda:x/70,emocao:fim?'rindo':t>1.1?'surpreso':'feliz',olharX:-1,treme:t<1.1});boiaCorpo(A,alvo[0],alvo[1],.8,'tras');coco(A,t<1.1?cx0:cx,t<1.1?cy0:cy,80,-(q*4+r*2.3)+(fim?sin(t*6)*.08:0));boiaCorpo(A,alvo[0],alvo[1],.8,'frente');

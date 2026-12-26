@@ -54,27 +54,27 @@ const juntos=(nome,n)=>(A,t,e)=>t<1.6?esfrega(nome,n)(A,t,e):pergunta(nome,n)(A,
 const revela=(nome,n,txt)=>(A,t,e)=>{cenario(A,t);const sai=A.clamp((t-(e.dur-.75))/.75),x=CX+sai*sai*1150;jaja(A,t,e,n,{braco:-.9,emocao:e.falando?'feliz':'rindo'});
  veiculo(A,nome,x,t,{q:A.lerp(.4,0,A.clamp(t/.45)),feliz:true,g:sai*sai*14,pulo:Math.abs(Math.sin(t*6))*28*(1-sai)});if(!sai)brilho(A,t);
  for(let i=0;i<16;i++){const u=t/1.1-h(i)*.2;if(u>0&&u<.8)A.circulo(CX+Math.cos(i*2.4)*(120+u*430),1250+Math.sin(i*2.4)*(80+u*300)-u*160,(18+h(i)*26)*(1-u),'#e6f8ff',5)}
- A.texto(txt,540,335,185*A.quica(t/.5),V[nome].cor)};
+ A.texto(txt,540,335,185*A.quica(t/.5),V[nome].cor,840)};
 const PJ=[540,1610,1.15];
 const patio=(A,t)=>{cenario(A,t);veiculo(A,'carro',190,t,{s:.36,y:1222,feliz:true});veiculo(A,'onibus',465,t,{s:.36,y:1222,feliz:true})};
 const EJ=(()=>{const a=[];let i=0;for(let y=-20;y>-330;y-=52)for(let x=-165;x<=165;x+=55){const k=1-Math.pow(Math.abs(y+175)/210,3)*.45;a.push([x*k+(h(i)-.5)*20,y,40+h(i+7)*14,h(++i+50)])};[[-95,-630],[-45,-655],[5,-672],[55,-655],[100,-628],[25,-715]].forEach(([x,y])=>a.push([x,y,42,h(++i+50)]));return a})();
 module.exports={titulo:'O Lava-Rápido do Jajá: que cor está escondida?',
 descricao:'Os carros chegam cobertos de lama ao lava-rápido do Jajá! Adivinhe a cor escondida na espuma: vermelho, azul e amarelo. Mas, no fim, quem é que está sujo?',
-capa:{texto:'QUE COR É?',t:4.4},musica:{bpm:112,tom:62,melodia:[0,null,4,7,9,7,4,2,0,null,4,7,5,4,2,null],baixo:[0,5,7,0]},cenas:[
-{quem:'jaja',fala:'Eca! Esse carro está coberto de lama!',pausa:.1,sons:[['vup',0],['tum',.75],['pop',1.1]],desenha:chega('carro',0,2)},
+capa:{texto:'QUE COR É?',t:3.2},musica:{bpm:112,tom:62,melodia:[0,null,4,7,9,7,4,2,0,null,4,7,5,4,2,null],baixo:[0,5,7,0]},cenas:[
+{quem:'jaja',fala:'Eca! Que carro sujo!',pausa:.1,sons:[['vup',0],['tum',.75],['pop',1.1]],desenha:chega('carro',0,2)},
 {quem:'jaja',fala:'Água! Espuma! Esfrega!',pausa:.2,sons:[['pop',.2],['pop',.5],['pop',.8],['pop',1.1],['pop',1.4]],desenha:esfrega('carro',2)},
 {quem:'jaja',fala:'Que cor está escondida?',pausa:2.7,sons:[['boing',0]],desenha:pergunta('carro',2)},
-{quem:'jaja',fala:'Vermelho! O carro é vermelho!',pausa:.4,sons:[['plim',0]],desenha:revela('carro',2,'VERMELHO')},
+{quem:'jaja',fala:'Vermelho! O carro é vermelho!',pausa:.2,sons:[['plim',0]],desenha:revela('carro',2,'VERMELHO')},
 {quem:'jaja',fala:'Opa! Chegou um caminhão!',pausa:.1,sons:[['vup',0],['tum',.75],['pop',1.1]],desenha:chega('caminhao',2,6)},
 {quem:'jaja',fala:'E agora, que cor é?',pausa:2.7,sons:[['pop',.2],['pop',.5],['pop',.8],['pop',1.1],['pop',1.4]],desenha:juntos('caminhao',6)},
-{quem:'jaja',fala:'Azul! O caminhão é azul!',pausa:.4,sons:[['plim',0]],desenha:revela('caminhao',6,'AZUL')},
+{quem:'jaja',fala:'Azul! O caminhão é azul!',pausa:.2,sons:[['plim',0]],desenha:revela('caminhao',6,'AZUL')},
 {quem:'jaja',fala:'Lá vem o ônibus! Quanta lama!',pausa:.1,sons:[['vup',0],['tum',.75],['pop',1.1],['pop',1.2]],desenha:chega('onibus',6,15)},
 {quem:'jaja',fala:'Esfrega! Que cor é essa?',pausa:2.7,sons:[['pop',.2],['pop',.5],['pop',.8],['pop',1.1],['pop',1.4]],desenha:juntos('onibus',15)},
-{quem:'jaja',fala:'Amarelo! O ônibus é amarelo!',pausa:.4,sons:[['plim',0]],desenha:revela('onibus',15,'AMARELO')},
+{quem:'jaja',fala:'Amarelo! O ônibus é amarelo!',pausa:.2,sons:[['plim',0]],desenha:revela('onibus',15,'AMARELO')},
 {quem:'fuba',fala:'Ué! Alguém está sujo. Quem é?',pausa:2.6,sons:[['boing',.1]],desenha(A,t,e){patio(A,t);A.personagem('jaja',725,1600,1.05,{t,emocao:'feliz',braco:[.7,.7],olharX:e.falando?-.8:Math.sin(t*3),olharY:0});lamaJaja(A,15,725,1600,1.05);
- A.personagem('fuba',A.lerp(-250,215,A.suave(t/.5)),1770,.82,{t,boca:e.boca,andar:t<.5,olharX:.8,braco:[.7,-.35+Math.sin(t*7)*.12]});A.texto('QUEM ESTÁ SUJO?',540,335,140,'#fff')}},
-{quem:'jaja',fala:'Sou eu! Que lambança!',pausa:.5,sons:[['tum',.1],['boing',.5]],desenha(A,t,e){patio(A,t);A.personagem('fuba',215,1770,.82,{t,emocao:'rindo'});const s=1.05*(1+.08*A.quica(t/.4));A.personagem('jaja',725,1600,s,{t,boca:e.boca,emocao:t<.7?'surpreso':'feliz',olharY:t<1?.8:0,braco:[-1,-1]});lamaJaja(A,15,725,1600,s)}},
-{quem:'pipa',fala:'Já para a espuma, Jajá!',pausa:.7,sons:[['vup',0],['pop',.4],['pop',.6],['pop',.8],['pop',1],['pop',1.3]],desenha(A,t,e){cenario(A,t,1);A.personagem('jaja',...PJ,{t,emocao:'rindo',braco:[-.7+Math.sin(t*14)*.4,-.7-Math.sin(t*14)*.4]});if(t<1.4)lamaJaja(A,15,...PJ);A.grupo(...PJ,0,()=>espuma(A,EJ,A.clamp(t/1.4),t));
+ A.personagem('fuba',A.lerp(-250,215,A.suave(t/.5)),1770,.82,{t,boca:e.boca,andar:t<.5,olharX:.8,braco:[.7,-.35+Math.sin(t*7)*.12]});A.texto('QUEM ESTÁ SUJO?',540,335,140,'#fff',860)}},
+{quem:'jaja',fala:'Sou eu! Que lambança!',pausa:.2,sons:[['tum',.1],['boing',.5]],desenha(A,t,e){patio(A,t);A.personagem('fuba',215,1770,.82,{t,emocao:'rindo'});const s=1.05*(1+.08*A.quica(t/.4));A.personagem('jaja',725,1600,s,{t,boca:e.boca,emocao:t<.7?'surpreso':'feliz',olharY:t<1?.8:0,braco:[-1,-1]});lamaJaja(A,15,725,1600,s)}},
+{quem:'pipa',fala:'Já para a espuma, Jajá!',pausa:.4,sons:[['vup',0],['pop',.4],['pop',.6],['pop',.8],['pop',1],['pop',1.3]],desenha(A,t,e){cenario(A,t,1);A.personagem('jaja',...PJ,{t,emocao:'rindo',braco:[-.7+Math.sin(t*14)*.4,-.7-Math.sin(t*14)*.4]});if(t<1.4)lamaJaja(A,15,...PJ);A.grupo(...PJ,0,()=>espuma(A,EJ,A.clamp(t/1.4),t));
  A.personagem('pipa',A.lerp(1300,900,A.suave(t/.4)),1740,.72,{t,boca:e.boca,vira:true,braco:[.6,-.5+Math.sin(t*14)*.4]});A.personagem('fuba',165,1740,.66,{t,emocao:'rindo',braco:[.6,-.5+Math.sin(t*14)*.4]})}},
-{quem:'jaja',fala:'Verde! Eu sou verde e cheiroso!',pausa:1.2,sons:[['plim',0],['boing',.6],['plim',2.4]],desenha(A,t,e){cenario(A,t);A.confete(t,34);A.personagem('jaja',...PJ,{t,boca:e.boca,emocao:e.falando?'feliz':'rindo',braco:-1,pulo:Math.abs(Math.sin(t*5))*50});const q=.95-t/.5;if(q>0)A.grupo(...PJ,0,()=>espuma(A,EJ,q,t));
+{quem:'jaja',fala:'Verde! Eu sou verde e cheiroso!',pausa:.8,sons:[['plim',0],['boing',.6],['plim',2.4]],desenha(A,t,e){cenario(A,t);A.confete(t,34);A.personagem('jaja',...PJ,{t,boca:e.boca,emocao:e.falando?'feliz':'rindo',braco:-1,pulo:Math.abs(Math.sin(t*5))*50});const q=.95-t/.5;if(q>0)A.grupo(...PJ,0,()=>espuma(A,EJ,q,t));
  A.personagem('pipa',900,1740,.72,{t,emocao:'rindo',vira:true,pulo:Math.abs(Math.sin(t*5+1))*40});A.personagem('fuba',165,1740,.66,{t,emocao:'rindo',pulo:Math.abs(Math.sin(t*5+2))*40});A.texto('VERDE',540,335,190*A.quica(t/.5),'#6fe070')}}]};

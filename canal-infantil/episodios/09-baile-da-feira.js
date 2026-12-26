@@ -52,18 +52,18 @@ function feira(A,t){const c=A.c;A.fundo('campo',t);A.caixa(120,640,34,640,8,'#a8
  bandeiras(A,t)}
 const G=1610; // chão
 const cenas=[
-{quem:'narrador',fala:'Olha! As frutas estão dançando!',pausa:.6,min:3.6,sons:[['pop',.15],['pop',.5],['pop',.85],['plim',1.4]],desenha(A,t,e){feira(A,t);
+{quem:'narrador',fala:'Olha! As frutas estão dançando!',pausa:.2,min:3.6,sons:[['pop',.15],['pop',.5],['pop',.85],['plim',1.4]],desenha(A,t,e){feira(A,t);
   [['caju',185,0],['maracuja',885,.35],['banana',540,.7]].forEach(([n,x,d],i)=>{const q=A.clamp((t-d+.35)/.55),ar=sin(q*PI)*260;if(q<=0)return;fruta(A,n,x,A.lerp(1240,n==='banana'?G+30:G-40,q),n==='banana'?1.05:.95,{t,fase:i,emocao:'rindo',...balanca(e,.7),maos:[[-165,-130-sin(PI*bat(e)/2)*60],[165,-130+sin(PI*bat(e)/2)*60]],pulo:ar})});
   if(t>1.2)A.texto('BAILE DA FEIRA',540,410,150*A.quica((t-1.2)/.6),'#ffd23f',860)}},
-{quem:'pipa',fala:'O meu passinho é palma no alto!',pausa:.6,sons:[['boing',0]],desenha(A,t,e){feira(A,t);fruta(A,'banana',165,1500,.6,{t,fase:1,...leve(e),olharX:1});fruta(A,'maracuja',925,1500,.62,{t,fase:2,...leve(e,1),olharX:-1});
+{quem:'pipa',fala:'O meu passinho é palma no alto!',pausa:.2,sons:[['boing',0]],desenha(A,t,e){feira(A,t);fruta(A,'banana',165,1500,.6,{t,fase:1,...leve(e),olharX:1});fruta(A,'maracuja',925,1500,.62,{t,fase:2,...leve(e,1),olharX:-1});
   const m=palma(e);fruta(A,'caju',540,G,1.25,{t,boca:e.boca,...m});if(m.bate)faisca(A,540,G-1.25*(135+610),1)}},
 {quem:'narrador',fala:'Agora você! Bate palma!',pausa:2.8,sons:[['plim',.05]],desenha(A,t,e){feira(A,t);const m=palma(e);
   [['caju',205],['banana',540],['maracuja',875]].forEach(([n,x],i)=>{fruta(A,n,x,G,.88,{t,fase:i,emocao:e.falando?'feliz':'rindo',...m,maos:m.maos.map(q=>[q[0]*.78,q[1]-(n==='banana'?55:0)])});if(m.bate)faisca(A,x,G-.88*(135+625+(n==='banana'?55:0)),.62)});A.texto('PALMA!',540,430,200,'#ffd23f')}},
-{quem:'jaja',fala:'Eu balanço pra cá, e pra lá! Opa!',pausa:.5,sons:[['boing',0],['vup',2]],desenha(A,t,e){feira(A,t);const m=balanca(e,1+e.p*.7);fruta(A,'caju',122,1500,.62,{t,fase:1,emocao:e.p>.8?'surpreso':'feliz',dx:m.w*20,incl:m.w*.12,olharX:1});fruta(A,'maracuja',955,1500,.62,{t,fase:2,emocao:e.p>.8?'surpreso':'feliz',dx:m.w*20,incl:m.w*.12,olharX:-1});
+{quem:'jaja',fala:'Eu balanço pra cá, e pra lá! Opa!',pausa:.2,sons:[['boing',0],['vup',2]],desenha(A,t,e){feira(A,t);const m=balanca(e,1+e.p*.7);fruta(A,'caju',122,1500,.62,{t,fase:1,emocao:e.p>.8?'surpreso':'feliz',dx:m.w*20,incl:m.w*.12,olharX:1});fruta(A,'maracuja',955,1500,.62,{t,fase:2,emocao:e.p>.8?'surpreso':'feliz',dx:m.w*20,incl:m.w*.12,olharX:-1});
   fruta(A,'banana',540,G,1.12,{t,boca:e.boca,...m,maos:[[-165+m.w*10,-230-m.w*140],[165+m.w*10,-230+m.w*140]]})}},
 {quem:'narrador',fala:'Balança com a gente!',pausa:2.8,sons:[['plim',.05]],desenha(A,t,e){feira(A,t);const m=balanca(e);
   [['caju',215],['banana',540],['maracuja',865]].forEach(([n,x],i)=>fruta(A,n,x,G,.82,{t,fase:i,emocao:e.falando?'feliz':'rindo',...m}));A.texto('BALANÇA!',540+m.w*50,430,190,'#a8f07a',860)}},
-{quem:'fuba',fala:'E eu? Não tenho passinho!',pausa:.5,sons:[['tum',.05]],desenha(A,t,e){feira(A,t);fruta(A,'caju',122,1500,.62,{t,fase:1,olharX:1});fruta(A,'banana',955,1500,.58,{t,fase:2,olharX:-1});
+{quem:'fuba',fala:'E eu? Não tenho passinho!',pausa:.2,sons:[['tum',.05]],desenha(A,t,e){feira(A,t);fruta(A,'caju',122,1500,.62,{t,fase:1,olharX:1});fruta(A,'banana',955,1500,.58,{t,fase:2,olharX:-1});
   fruta(A,'maracuja',540,G,1.3,{t,boca:e.boca,emocao:'triste',olharY:.5,maos:[[-60+sin(t*6)*8,-150],[60-sin(t*6)*8,-150]].map((q,i)=>[(i?1:-1)*215,-60+sin(t*3+i)*10])})}},
 // a flor cai duas vezes; abaixar para pegar vira o passinho
 {quem:'fuba',fala:'Ih, minha florzinha! Ué, caiu de novo!',min:6.5,sons:[['pop',.4],['boing',2.6],['pop',3.6],['boing',5.8]],desenha(A,t,e){feira(A,t);const u=t<6.4?t%3.2:0,s=1.3,x=540;
@@ -72,15 +72,15 @@ const cenas=[
   const sobe=A.suave((u-2.3)/.5);const my=A.lerp(-55,-400,sobe),mx=A.lerp(228,165,sobe);
   fruta(A,'maracuja',x,G,s,{t,boca:e.boca,flor:na,agacha:ag,emocao:u<.95&&u>.4?'surpreso':'feliz',olharX:na?0:.8,olharY:na?0:.8,maos:[[-225,-120-ag*50],pega&&!na?[mx,my]:[225,-120+ag*70]]});
   if(!na){if(!pega){const q=cai*cai;flor(A,A.lerp(x+30*s,x+300,cai),A.lerp(G-539*s,G-50,q)-sin(cai*PI)*60,s,cai*5)}else flor(A,x+mx*s,G-(135*(1-ag*.72)-my*(1-ag*.06))*s-34,s*.95,5+sobe)}}},
-{quem:'pipa',fala:'Ei! Isso é um passinho!',pausa:.7,sons:[['plim',0],['boing',1.2]],desenha(A,t,e){feira(A,t);const m=abaixa(e);fruta(A,'banana',185,G-60,.78,{t,fase:2,emocao:'rindo',...leve(e)});fruta(A,'caju',895,G-60,.85,{t,fase:1,boca:e.boca,olharX:-1,maos:[[-215,-250+sin(t*8)*20],[215,-330+sin(t*8)*20]]});
+{quem:'pipa',fala:'Ei! Isso é um passinho!',pausa:.3,sons:[['plim',0],['boing',1.2]],desenha(A,t,e){feira(A,t);const m=abaixa(e);fruta(A,'banana',185,G-60,.78,{t,fase:2,emocao:'rindo',...leve(e)});fruta(A,'caju',895,G-60,.85,{t,fase:1,boca:e.boca,olharX:-1,maos:[[-215,-250+sin(t*8)*20],[215,-330+sin(t*8)*20]]});
   fruta(A,'maracuja',540,G,1.05,{t,emocao:'rindo',...m});A.estrela(540,520,70*A.quica(t/.6),'#ffd23f',t)}},
 {quem:'narrador',fala:'Agora você! Abaixa, e sobe!',pausa:3,sons:[['plim',.05]],desenha(A,t,e){feira(A,t);const m=abaixa(e);
   [['caju',205],['maracuja',540],['banana',875]].forEach(([n,x],i)=>fruta(A,n,x,G,.86,{t,fase:i,emocao:e.falando?'feliz':'rindo',...m,maos:m.maos.map(q=>[q[0]*.9,q[1]])}));A.texto(cos(PI*bat(e)/4+PI/2)<0?'ABAIXA!':'SOBE!',540,430+m.a*50,200,'#8fd8ff')}},
-...[['pipa','Palma, palma, palma no ar!','PALMA!','#ffd23f',palma,0],['jaja','Balança pra cá, balança pra lá!','BALANÇA!','#a8f07a',balanca,1],['fuba','Abaixa, abaixa, bem devagar!','ABAIXA!','#8fd8ff',abaixa,2]].map(([quem,fala,tx,cor,mov,k])=>({quem,fala,pausa:.25,sons:[['plim',0]],desenha(A,t,e){palco(A,t,e,k);const m=mov(e);
+...[['pipa','Palma, palma, palma no ar!','PALMA!','#ffd23f',palma,0],['jaja','Balança pra cá, balança pra lá!','BALANÇA!','#a8f07a',balanca,1],['fuba','Abaixa, abaixa, bem devagar!','ABAIXA!','#8fd8ff',abaixa,2]].map(([quem,fala,tx,cor,mov,k])=>({quem,fala,pausa:.1,sons:[['plim',0]],desenha(A,t,e){palco(A,t,e,k);const m=mov(e);
   ['caju','banana','maracuja'].forEach((n,i)=>fruta(A,n,215+i*325,1640,.84,{t,fase:i,boca:i===k?e.boca:0,emocao:i===k?'feliz':'rindo',...m,maos:m.maos.map(q=>[q[0]*.8,q[1]-(n==='banana'&&mov===palma?55:0)])}));A.texto(tx,540,430,190,cor,860)}})),
-{quem:'narrador',fala:'E a feira toda vai dançar! Tchau, tchau!',pausa:.5,sons:[['boing',0],['plim',.6],['pop',3]],desenha(A,t,e){palco(A,t,e,3);A.confete(t,34);
+{quem:'narrador',fala:'A feira toda vai dançar! Tchau!',pausa:.4,sons:[['boing',0],['plim',.6],['pop',3]],desenha(A,t,e){palco(A,t,e,3);A.confete(t,34);
   ['caju','banana','maracuja'].forEach((n,i)=>fruta(A,n,215+i*325,1640,.84,{t,fase:i,emocao:'rindo',...leve(e,i),pulo:Math.abs(sin(PI*bat(e)/2))*45,maos:[[-200,-150],[205+sin(t*8)*35,-340]]}));A.texto('TCHAU!',540,430,200,'#ffd23f')}}];
-function palco(A,t,e,k){const m=k===1?balanca(e):null;A.fundo('campo',t);bandeiras(A,t);for(const q of[70,530,980])A.caixa(q,1130,34,190,8,'#a8703f');A.caixa(20,1085,1040,64,14,'#c98b5e');for(let i=1;i<6;i++)A.linha([[20+i*173,1100],[20+i*173,1134]],'#a86c40',7);['fuba','jaja','pipa'].forEach((n,i)=>A.personagem(n,190+i*350+(m?m.w*25:0),1095,.62,{t,emocao:'rindo',braco:k===0?-1.1+Math.abs(sin(PI*bat(e)/2))*.6:k===3?[-.9,-.9+sin(t*8)*.3]:.3,giro:m?m.w*.1:0}))}
+function palco(A,t,e,k){const m=k===1?balanca(e):null;A.fundo('campo',t);bandeiras(A,t);A.caixa(45,1130,990,250,14,'#b97f4e');for(let i=1;i<6;i++)A.linha([[45+i*165,1165],[45+i*165,1365]],'#a8703f',7);A.caixa(20,1085,1040,64,14,'#c98b5e');for(let i=1;i<6;i++)A.linha([[20+i*173,1100],[20+i*173,1134]],'#a86c40',7);['fuba','jaja','pipa'].forEach((n,i)=>A.personagem(n,190+i*350+(m?m.w*25:0),1095,.62,{t,emocao:'rindo',braco:k===0?-1.1+Math.abs(sin(PI*bat(e)/2))*.6:k===3?[-.9,-.9+sin(t*8)*.3]:.3,giro:m?m.w*.1:0}))}
 module.exports={titulo:'Baile da Feira! Dance com o Caju, a Banana e o Maracujá',
 descricao:'O Caju bate palma, a Banana balança e o Maracujá descobre o passinho dele sem querer. Dance junto: palma, balança, abaixa e sobe! História e música originais da Turma do Fubá.',
 capa:{texto:'DANÇA!',t:6.4},musica:{bpm:BPM,tom:62,melodia:[7,null,7,9,7,4,2,4,5,null,5,7,5,2,0,null,4,4,7,null,9,9,7,null,5,4,2,4,0,null,0,null],baixo:[0,0,5,5,0,7,5,0]},cenas};
