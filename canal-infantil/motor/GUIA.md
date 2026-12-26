@@ -12,4 +12,4 @@ Teste rápido: `cd motor && node render.js ../episodios/NN-nome.js --quadros` ge
 - Proibido: perigo imitável, susto, flash, humilhação, marca, música ou personagem de terceiros, pedir like/inscrição/compra, coletar dados.
 - No rio, personagem fica em pedra, boia ou margem, não em pé sobre a água.
 ## Voz
-Vozes neurais Piper `cadu` e `jeff` (pt_BR, dados CC0). Os modelos não vão para o git: baixe `pt_BR-{cadu,jeff}-medium.onnx` e `.onnx.json` de https://huggingface.co/rhasspy/piper-voices (pasta pt/pt_BR) para `motor/vozes/`. Requer `pip install piper-tts` e `npm install`.
+Voz neural Piper `cadu` (pt_BR, dados CC0), com um tom por personagem. Falas de 4 palavras ou mais saem mais claras; evite interjeições soltas. O modelo não vai para o git: baixe `pt_BR-cadu-medium.onnx` e `.onnx.json` de https://huggingface.co/rhasspy/piper-voices (pasta pt/pt_BR) para `motor/vozes/`. Requer `pip install piper-tts` e `npm install`.

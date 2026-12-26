@@ -58,3 +58,8 @@ Todos declaram que as páginas não abriram e separam opinião de dado.
 - Os 10 vídeos foram renderizados de novo com as vozes Piper `cadu` e `jeff` (dados CC0). Duração de 49,8 a 56,4 s, volume de -16,3 a -17,1 LUFS, capas conferidas.
 - Um transcritor automático pequeno entendeu bem os vídeos 04, 05, 08 e 09. Errou mais em frases curtas dos vídeos 02, 03, 06 e 10 (exemplos: "A tartaruga!", "O sapo!", "Eca! Que carro sujo!", "Rolou!"). Pode ser limite do transcritor ou da voz: ouvir esses quatro primeiro.
 - Ninguém ouviu os vídeos ainda. Assistir inteiro com som antes de publicar.
+
+## Falas refeitas nos vídeos 02, 03, 06 e 10
+- Frases curtas reescritas, voz `cadu` para todos (a `jeff` embolava), efeitos sonoros mais baixos durante a fala. Duração de 55,7 a 59,6 s.
+- O transcritor automático entendeu quase todas as frases. Conferir de ouvido: 02 "É a arara!"; 03 "vamos esfregar!"; 06 "Cocoricó!" e "soluço"; 10 "A bola ou a boia?", "Chegou!" e "o coco rolou".
+- Os vídeos 01, 04, 05, 07, 08 e 09 ainda usam a mistura antiga de vozes, então o Jajá e o narrador soam diferente neles.

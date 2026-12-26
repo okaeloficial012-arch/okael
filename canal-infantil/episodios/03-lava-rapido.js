@@ -61,20 +61,20 @@ const EJ=(()=>{const a=[];let i=0;for(let y=-20;y>-330;y-=52)for(let x=-165;x<=1
 module.exports={titulo:'O Lava-Rápido do Jajá: que cor está escondida?',
 descricao:'Os carros chegam cobertos de lama ao lava-rápido do Jajá! Adivinhe a cor escondida na espuma: vermelho, azul e amarelo. Mas, no fim, quem é que está sujo?',
 capa:{texto:'QUE COR É?',t:3.2},musica:{bpm:112,tom:62,melodia:[0,null,4,7,9,7,4,2,0,null,4,7,5,4,2,null],baixo:[0,5,7,0]},cenas:[
-{quem:'jaja',fala:'Eca! Que carro sujo!',pausa:.1,sons:[['vup',0],['tum',.75],['pop',1.1]],desenha:chega('carro',0,2)},
-{quem:'jaja',fala:'Água! Espuma! Esfrega!',pausa:.2,sons:[['pop',.2],['pop',.5],['pop',.8],['pop',1.1],['pop',1.4]],desenha:esfrega('carro',2)},
-{quem:'jaja',fala:'Que cor está escondida?',pausa:2.7,sons:[['boing',0]],desenha:pergunta('carro',2)},
-{quem:'jaja',fala:'Vermelho! O carro é vermelho!',pausa:.2,sons:[['plim',0]],desenha:revela('carro',2,'VERMELHO')},
-{quem:'jaja',fala:'Opa! Chegou um caminhão!',pausa:.1,sons:[['vup',0],['tum',.75],['pop',1.1]],desenha:chega('caminhao',2,6)},
-{quem:'jaja',fala:'E agora, que cor é?',pausa:2.7,sons:[['pop',.2],['pop',.5],['pop',.8],['pop',1.1],['pop',1.4]],desenha:juntos('caminhao',6)},
-{quem:'jaja',fala:'Azul! O caminhão é azul!',pausa:.2,sons:[['plim',0]],desenha:revela('caminhao',6,'AZUL')},
+{quem:'jaja',fala:'Olha só, que carro sujo!',pausa:.1,sons:[['vup',0],['tum',.75],['pop',1.1]],desenha:chega('carro',0,2)},
+{quem:'jaja',fala:'Muita água, muita espuma, vamos esfregar!',pausa:.2,sons:[['pop',.2],['pop',.5],['pop',.8],['pop',1.1],['pop',1.4]],desenha:esfrega('carro',2)},
+{quem:'jaja',fala:'Que cor está escondida aqui?',pausa:2.7,sons:[['boing',0]],desenha:pergunta('carro',2)},
+{quem:'jaja',fala:'É vermelho! O carro é vermelho!',pausa:.2,sons:[['plim',0]],desenha:revela('carro',2,'VERMELHO')},
+{quem:'jaja',fala:'Olha! Chegou um caminhão!',pausa:.1,sons:[['vup',0],['tum',.75],['pop',1.1]],desenha:chega('caminhao',2,6)},
+{quem:'jaja',fala:'E agora? Que cor é essa?',pausa:2.7,sons:[['pop',.2],['pop',.5],['pop',.8],['pop',1.1],['pop',1.4]],desenha:juntos('caminhao',6)},
+{quem:'jaja',fala:'É azul! O caminhão é azul!',pausa:.2,sons:[['plim',0]],desenha:revela('caminhao',6,'AZUL')},
 {quem:'jaja',fala:'Lá vem o ônibus! Quanta lama!',pausa:.1,sons:[['vup',0],['tum',.75],['pop',1.1],['pop',1.2]],desenha:chega('onibus',6,15)},
-{quem:'jaja',fala:'Esfrega! Que cor é essa?',pausa:2.7,sons:[['pop',.2],['pop',.5],['pop',.8],['pop',1.1],['pop',1.4]],desenha:juntos('onibus',15)},
-{quem:'jaja',fala:'Amarelo! O ônibus é amarelo!',pausa:.2,sons:[['plim',0]],desenha:revela('onibus',15,'AMARELO')},
-{quem:'fuba',fala:'Ué! Alguém está sujo. Quem é?',pausa:2.6,sons:[['boing',.1]],desenha(A,t,e){patio(A,t);A.personagem('jaja',725,1600,1.05,{t,emocao:'feliz',braco:[.7,.7],olharX:e.falando?-.8:Math.sin(t*3),olharY:0});lamaJaja(A,15,725,1600,1.05);
+{quem:'jaja',fala:'Vamos esfregar! Que cor é essa?',pausa:2.7,sons:[['pop',.2],['pop',.5],['pop',.8],['pop',1.1],['pop',1.4]],desenha:juntos('onibus',15)},
+{quem:'jaja',fala:'É amarelo! O ônibus é amarelo!',pausa:.2,sons:[['plim',0]],desenha:revela('onibus',15,'AMARELO')},
+{quem:'fuba',fala:'Mas alguém ainda está sujo. Você sabe quem é?',pausa:2.6,sons:[['boing',.1]],desenha(A,t,e){patio(A,t);A.personagem('jaja',725,1600,1.05,{t,emocao:'feliz',braco:[.7,.7],olharX:e.falando?-.8:Math.sin(t*3),olharY:0});lamaJaja(A,15,725,1600,1.05);
  A.personagem('fuba',A.lerp(-250,215,A.suave(t/.5)),1770,.82,{t,boca:e.boca,andar:t<.5,olharX:.8,braco:[.7,-.35+Math.sin(t*7)*.12]});A.texto('QUEM ESTÁ SUJO?',540,335,140,'#fff',860)}},
-{quem:'jaja',fala:'Sou eu! Que lambança!',pausa:.2,sons:[['tum',.1],['boing',.5]],desenha(A,t,e){patio(A,t);A.personagem('fuba',215,1770,.82,{t,emocao:'rindo'});const s=1.05*(1+.08*A.quica(t/.4));A.personagem('jaja',725,1600,s,{t,boca:e.boca,emocao:t<.7?'surpreso':'feliz',olharY:t<1?.8:0,braco:[-1,-1]});lamaJaja(A,15,725,1600,s)}},
-{quem:'pipa',fala:'Já para a espuma, Jajá!',pausa:.4,sons:[['vup',0],['pop',.4],['pop',.6],['pop',.8],['pop',1],['pop',1.3]],desenha(A,t,e){cenario(A,t,1);A.personagem('jaja',...PJ,{t,emocao:'rindo',braco:[-.7+Math.sin(t*14)*.4,-.7-Math.sin(t*14)*.4]});if(t<1.4)lamaJaja(A,15,...PJ);A.grupo(...PJ,0,()=>espuma(A,EJ,A.clamp(t/1.4),t));
+{quem:'jaja',fala:'Sou eu! Que bagunça!',pausa:.2,sons:[['tum',.1],['boing',.5]],desenha(A,t,e){patio(A,t);A.personagem('fuba',215,1770,.82,{t,emocao:'rindo'});const s=1.05*(1+.08*A.quica(t/.4));A.personagem('jaja',725,1600,s,{t,boca:e.boca,emocao:t<.7?'surpreso':'feliz',olharY:t<1?.8:0,braco:[-1,-1]});lamaJaja(A,15,725,1600,s)}},
+{quem:'pipa',fala:'Vai para a espuma, Jajá!',pausa:.4,sons:[['vup',0],['pop',.4],['pop',.6],['pop',.8],['pop',1],['pop',1.3]],desenha(A,t,e){cenario(A,t,1);A.personagem('jaja',...PJ,{t,emocao:'rindo',braco:[-.7+Math.sin(t*14)*.4,-.7-Math.sin(t*14)*.4]});if(t<1.4)lamaJaja(A,15,...PJ);A.grupo(...PJ,0,()=>espuma(A,EJ,A.clamp(t/1.4),t));
  A.personagem('pipa',A.lerp(1300,900,A.suave(t/.4)),1740,.72,{t,boca:e.boca,vira:true,braco:[.6,-.5+Math.sin(t*14)*.4]});A.personagem('fuba',165,1740,.66,{t,emocao:'rindo',braco:[.6,-.5+Math.sin(t*14)*.4]})}},
-{quem:'jaja',fala:'Verde! Eu sou verde e cheiroso!',pausa:.8,sons:[['plim',0],['boing',.6],['plim',2.4]],desenha(A,t,e){cenario(A,t);A.confete(t,34);A.personagem('jaja',...PJ,{t,boca:e.boca,emocao:e.falando?'feliz':'rindo',braco:-1,pulo:Math.abs(Math.sin(t*5))*50});const q=.95-t/.5;if(q>0)A.grupo(...PJ,0,()=>espuma(A,EJ,q,t));
+{quem:'jaja',fala:'Eu sou verde! Verde e cheiroso!',pausa:.8,sons:[['plim',0],['boing',.6],['plim',2.4]],desenha(A,t,e){cenario(A,t);A.confete(t,34);A.personagem('jaja',...PJ,{t,boca:e.boca,emocao:e.falando?'feliz':'rindo',braco:-1,pulo:Math.abs(Math.sin(t*5))*50});const q=.95-t/.5;if(q>0)A.grupo(...PJ,0,()=>espuma(A,EJ,q,t));
  A.personagem('pipa',900,1740,.72,{t,emocao:'rindo',vira:true,pulo:Math.abs(Math.sin(t*5+1))*40});A.personagem('fuba',165,1740,.66,{t,emocao:'rindo',pulo:Math.abs(Math.sin(t*5+2))*40});A.texto('VERDE',540,335,190*A.quica(t/.5),'#6fe070')}}]};
