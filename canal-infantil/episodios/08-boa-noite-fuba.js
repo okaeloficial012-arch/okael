@@ -47,7 +47,7 @@ capa:{texto:'',t:9999},musica:{bpm:58,tom:57,melodia:[7,null,4,null,0,null,4,nul
   A.grupo(540,1125,1,PI*g,()=>fuba(A,0,335,1,{t,boca:e.boca,braco:.4}));noChao(A,t);A.texto('PONTA-CABEÇA!',540,560,130*A.quica((t-.5)/.5),'#ffd23f',860)}},
 {quem:'narrador',fala:'Assim dá para dormir?',pausa:2.5,sons:[['pop',.4]],desenha(A,t,e){quarto(A,t);cama(A);travesseiro(A);const w=S(t*5);
   A.grupo(540,1125,1,PI+S(t*1.6)*.04,()=>fuba(A,0,335,1,{t,andar:true,emocao:e.falando?'feliz':'surpreso',olharX:w,olharY:.5,braco:[.4+w*.2,.4-w*.2]}));noChao(A,t);if(!e.falando&&t>1)A.texto('DORMIU?',540,560,140*A.quica((e.p-.5)*6),'#8fd8ff')}},
-{quem:'fuba',fala:'Não! Agora bem esparramado!',pausa:1.1,sons:[['vup',.1],['vup',2],['pop',3]],desenha(A,t,e){quarto(A,t);cama(A);travesseiro(A);const q=A.suave((e.p-.6)/.28);
+{quem:'fuba',fala:'Não! Agora bem esparramado!',pausa:1.1,sons:[['vup',.1],['vup',2.45],['pop',3.5]],desenha(A,t,e){quarto(A,t);cama(A);travesseiro(A);const q=A.suave((e.p-.6)/.28);
   noChao(A,t);fuba(A,A.lerp(250,235,q),A.lerp(1130,1265,q),1,{t,giro:PI/2+S(q*PI)*.12,boca:e.boca,emocao:e.p>.6?'surpreso':'feliz',braco:[-.9,-.9]});e.p>.85?A.texto('OPA!',540,560,170*A.quica((e.p-.85)/.1),'#ffd23f'):A.texto('ESPARRAMADO!',540,560,130*A.quica(t/.5),'#a8f07a',860)}},
 {quem:'fuba',fala:'E enroladinho, igual panqueca?',pausa:.3,sons:[['vup',.2],['vup',1.1]],desenha(A,t,e){quarto(A,t);cama(A);travesseiro(A);noChao(A,t);panqueca(A,t,S(t*2.4)*95,e.boca,'feliz',S(t*2.4))}},
 {quem:'narrador',fala:'E assim, ele dorme?',pausa:2.5,desenha(A,t,e){quarto(A,t);cama(A);travesseiro(A);noChao(A,t);panqueca(A,t,S(t*1.8)*70,0,e.falando?'feliz':'surpreso',C(t*4),S(t*4));if(!e.falando&&t>1)A.texto('DORMIU?',540,560,140*A.quica((e.p-.4)*6),'#8fd8ff')}},

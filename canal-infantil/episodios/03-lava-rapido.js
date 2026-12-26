@@ -60,7 +60,7 @@ const patio=(A,t)=>{cenario(A,t);veiculo(A,'carro',190,t,{s:.36,y:1222,feliz:tru
 const EJ=(()=>{const a=[];let i=0;for(let y=-20;y>-330;y-=52)for(let x=-165;x<=165;x+=55){const k=1-Math.pow(Math.abs(y+175)/210,3)*.45;a.push([x*k+(h(i)-.5)*20,y,40+h(i+7)*14,h(++i+50)])};[[-95,-630],[-45,-655],[5,-672],[55,-655],[100,-628],[25,-715]].forEach(([x,y])=>a.push([x,y,42,h(++i+50)]));return a})();
 module.exports={titulo:'O Lava-Rápido do Jajá: que cor está escondida?',
 descricao:'Os carros chegam cobertos de lama ao lava-rápido do Jajá! Adivinhe a cor escondida na espuma: vermelho, azul e amarelo. Mas, no fim, quem é que está sujo?',
-capa:{texto:'QUE COR É?',t:3.2},musica:{bpm:112,tom:62,melodia:[0,null,4,7,9,7,4,2,0,null,4,7,5,4,2,null],baixo:[0,5,7,0]},cenas:[
+capa:{texto:'QUE COR É?',t:4.9},musica:{bpm:112,tom:62,melodia:[0,null,4,7,9,7,4,2,0,null,4,7,5,4,2,null],baixo:[0,5,7,0]},cenas:[
 {quem:'jaja',fala:'Olha só, que carro sujo!',pausa:.1,sons:[['vup',0],['tum',.75],['pop',1.1]],desenha:chega('carro',0,2)},
 {quem:'jaja',fala:'Muita água, muita espuma, vamos esfregar!',pausa:.2,sons:[['pop',.2],['pop',.5],['pop',.8],['pop',1.1],['pop',1.4]],desenha:esfrega('carro',2)},
 {quem:'jaja',fala:'Que cor está escondida aqui?',pausa:2.7,sons:[['boing',0]],desenha:pergunta('carro',2)},
@@ -69,7 +69,7 @@ capa:{texto:'QUE COR É?',t:3.2},musica:{bpm:112,tom:62,melodia:[0,null,4,7,9,7,
 {quem:'jaja',fala:'E agora? Que cor é essa?',pausa:2.7,sons:[['pop',.2],['pop',.5],['pop',.8],['pop',1.1],['pop',1.4]],desenha:juntos('caminhao',6)},
 {quem:'jaja',fala:'É azul! O caminhão é azul!',pausa:.2,sons:[['plim',0]],desenha:revela('caminhao',6,'AZUL')},
 {quem:'jaja',fala:'Lá vem o ônibus! Quanta lama!',pausa:.1,sons:[['vup',0],['tum',.75],['pop',1.1],['pop',1.2]],desenha:chega('onibus',6,15)},
-{quem:'jaja',fala:'Vamos esfregar! Que cor é essa?',pausa:2.7,sons:[['pop',.2],['pop',.5],['pop',.8],['pop',1.1],['pop',1.4]],desenha:juntos('onibus',15)},
+{quem:'jaja',fala:'Muita espuma! Que cor é essa?',pausa:2.7,sons:[['pop',.2],['pop',.5],['pop',.8],['pop',1.1],['pop',1.4]],desenha:juntos('onibus',15)},
 {quem:'jaja',fala:'É amarelo! O ônibus é amarelo!',pausa:.2,sons:[['plim',0]],desenha:revela('onibus',15,'AMARELO')},
 {quem:'fuba',fala:'Mas alguém ainda está sujo. Você sabe quem é?',pausa:2.6,sons:[['boing',.1]],desenha(A,t,e){patio(A,t);A.personagem('jaja',725,1600,1.05,{t,emocao:'feliz',braco:[.7,.7],olharX:e.falando?-.8:Math.sin(t*3),olharY:0});lamaJaja(A,15,725,1600,1.05);
  A.personagem('fuba',A.lerp(-250,215,A.suave(t/.5)),1770,.82,{t,boca:e.boca,andar:t<.5,olharX:.8,braco:[.7,-.35+Math.sin(t*7)*.12]});A.texto('QUEM ESTÁ SUJO?',540,335,140,'#fff',860)}},

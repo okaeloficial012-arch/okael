@@ -5,7 +5,7 @@ const laranja=(A,x,y,r=R,rot=0)=>A.grupo(x,y,r/50,rot,()=>{A.circulo(0,0,50,'#ff
 const torre=(t,g,v,n=5)=>{const h=600*FS*(1+Math.sin(t*3)*.012),p=[[FX+Math.sin(g)*h,FY-Math.cos(g)*h]];for(let i=1;i<n;i++){const a=g+v*i,q=p[i-1];p.push([q[0]+Math.sin(a)*PASSO,q[1]-Math.cos(a)*PASSO])}return p};
 const fuba=(A,t,g,v,n,o)=>{A.personagem('fuba',FX,FY,FS,{t,giro:g,braco:[-.15+Math.sin(t*6)*Math.abs(v)*5,-.15-Math.sin(t*6)*Math.abs(v)*5],...o});torre(t,g,v,n).forEach(([x,y],i)=>laranja(A,x,y,R,g+v*i))};
 const jaja=(A,t,o)=>A.personagem('jaja',JX,LY,LS,{t,...o}),pipa=(A,t,o)=>A.personagem('pipa',PX,LY,LS,{t,...o});
-const JC=[JX,LY-640*LS],PC=[PX,LY-655*LS];
+const JC=[JX,LY-672*LS],PC=[PX,LY-655*LS];
 const borboleta=(A,x,y,t,s=1)=>A.grupo(x,y,s,Math.sin(t*3)*.12,()=>{const w=.45+.55*Math.abs(Math.sin(t*9));for(const l of[-1,1])A.grupo(0,0,[l*w,1],0,()=>{A.elipse(40,-24,38,30,'#b07cf7',7,-.4);A.elipse(32,22,26,22,'#ff8fc0',7,.4);A.circulo(42,-26,11,'#ffe27a',0)});A.elipse(0,0,10,34,'#3b2a3f',0);A.linha([[-3,-32],[-16,-54]],'#3b2a3f',6);A.linha([[3,-32],[16,-54]],'#3b2a3f',6)});
 const numero=(A,n,t)=>A.texto(n,540,370,270*A.quica(t/.6),'#ffd23f');
 // voo em arco de a até b

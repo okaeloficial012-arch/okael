@@ -1,3 +1,4 @@
 node_modules/
 vozes/
 *.wav
+videos/*
