@@ -1,0 +1,4 @@
+const {createCanvas}=require('@napi-rs/canvas'),{api}=require('./desenho'),fs=require('fs'),path=require('path');const K=path.join(__dirname,'../kit');
+{const k=createCanvas(800,800),c=k.getContext('2d'),A=api(c);c.fillStyle='#ffd23f';c.fillRect(0,0,800,800);c.save();c.translate(-140,-110);A.personagem('fuba',540,1130,1.45,{t:1,boca:.5,pisca:false});c.restore();fs.writeFileSync(K+'/avatar.png',k.toBuffer('image/png'))}
+{const k=createCanvas(2560,1440),c=k.getContext('2d'),A=api(c);c.save();c.scale(2560/1080,2560/1080);c.translate(0,-820);A.fundo('campo',2);c.restore();
+A.texto('TURMA DO FUBÁ',1280,615,150,'#ffd23f',1100);['jaja','fuba','pipa'].forEach((n,i)=>A.personagem(n,560+i*720+(i==1?0:i?-60:60),1010+(i==1?0:0),i==1?.42:.62,{t:1.5+i,emocao:'feliz',braco:-.7,pisca:false}));fs.writeFileSync(K+'/banner.png',k.toBuffer('image/png'))}

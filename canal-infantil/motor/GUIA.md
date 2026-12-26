@@ -1,0 +1,13 @@
+# Guia dos produtores
+Episódio = `episodios/NN-nome.js`, exporta `{titulo, descricao, capa:{texto,t}, musica:{bpm,tom,melodia,baixo}, cenas:[...]}`. Veja `episodios/00-piloto.js`.
+Cena: `{quem:'fuba'|'jaja'|'pipa'|'narrador', fala, pausa (s depois da fala), min (duração mínima), sons:[['pop'|'boing'|'plim'|'vup'|'tum', segundo]], desenha(A,t,e)}`.
+`e`: `p` 0..1 da cena, `dur`, `boca` (use em quem fala), `falando`, `T` tempo total. A duração segue a voz e a voz PODE TROCAR: anime por `e.p` ou por tempo desde o início, nunca supondo a duração exata. Desenho determinístico (sem Math.random).
+API `A` (tela 1080x1920): fundo(nome,t,cor) [campo praia noite quarto rio fazenda liso], personagem(nome,x,yDoChão,escala,{t,boca,emocao,braco,pulo,giro,olharX,olharY,andar,vira}), circulo elipse caixa poli linha estrela confete texto(s,x,y,tam,cor) grupo(x,y,escala,rot,fn), clamp lerp suave quica, c (contexto canvas).
+Teste rápido: `cd motor && node render.js ../episodios/NN-nome.js --quadros` gera a folha `videos/NN-nome-quadros.png`: ABRA e olhe. Final: o mesmo comando sem `--quadros`.
+## Regras
+- 40 a 60 s, público 3 a 6 anos. Gancho visual nos 3 primeiros segundos. História própria com começo, meio e fim claro, piada física e pelo menos 2 perguntas com pausa de 2,5 a 3,5 s para a criança responder.
+- Texto na tela: até 3 palavras, dentro de x 80..1000 e y 250..1500 (o app cobre topo, rodapé e lateral direita).
+- Rosto dos personagens nunca coberto. Objetos com contorno, reconhecíveis, bem desenhados. Fala curta, português do Brasil correto.
+- Se ensina algo (contar, cores), tem de estar certo: conte os objetos desenhados.
+- Proibido: perigo imitável, susto, flash, humilhação, marca, música ou personagem de terceiros, pedir like/inscrição/compra, coletar dados.
+- No rio, personagem fica em pedra, boia ou margem, não em pé sobre a água.
