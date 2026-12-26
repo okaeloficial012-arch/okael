@@ -19,5 +19,5 @@
 | 16 | A pipa da Pipa | vento, ciência simples | a pipa não sobe sem vento; todos sopram (em produção) |
 | 17 | O presente misterioso | adivinhação por pistas | caixa que mexe; dentro há outra caixa, e outra (em produção) |
 | 18 | Afunda ou boia? | ciência simples | testam objetos numa bacia; o pato de brinquedo mergulha e volta (em produção) |
-| 19 | O dia da preguiça | ritmo lento e rápido | corrida com uma preguiça que chega... no dia seguinte (em produção) |
+| 19 | A corrida da preguiça | ritmo lento e rápido | corrida com uma preguiça que chega... no dia seguinte (em produção) |
 | 20 | Guarda-brinquedos | rotina | arrumam o quarto e guardam o Jajá junto sem querer (em produção) |
