@@ -13,3 +13,11 @@ Teste rápido: `cd motor && node render.js ../episodios/NN-nome.js --quadros` ge
 - No rio, personagem fica em pedra, boia ou margem, não em pé sobre a água.
 ## Voz
 Voz neural Piper `cadu` (pt_BR, dados CC0), com um tom por personagem. Falas de 4 palavras ou mais saem mais claras; evite interjeições soltas. O modelo não vai para o git: baixe `pt_BR-cadu-medium.onnx` e `.onnx.json` de https://huggingface.co/rhasspy/piper-voices (pasta pt/pt_BR) para `motor/vozes/`. Requer `pip install piper-tts` e `npm install`.
+## Lições das revisões (vale para todo episódio novo)
+- Falas com 4 palavras ou mais, sem interjeição solta nem onomatopeia. Escreva "para", não "pra".
+- Fala, texto na tela e ação acontecem no mesmo instante. Nunca deixe a tela sem personagem ou objeto principal. Confete logo depois do fundo, atrás dos rostos.
+- A resposta fica escondida durante a pausa da pergunta. Não corte a cena no meio de um movimento.
+- Capa: `capa.t` num instante sem texto na cena, com `capa.texto` de 1 a 3 palavras; ou texto da cena e `capa.texto` vazio. Nunca os dois.
+- `personagem('fuba')` sempre tem uma laranja na cabeça.
+- Duração 45 a 58 s. Rode `python3 conferir.py NOME` (com HF_HUB_OFFLINE=1) até dar OK.
+- Preencha `titulo` (até 40 caracteres com emoji) e `descricao` (2 ou 3 frases honestas, mais 3 hashtags) no episódio.

@@ -6,5 +6,5 @@
 5. **Conferência 2:** outro agente, sem ver o parecer do primeiro, repete tudo.
 6. **Só entra na entrega o vídeo aprovado nas duas.** Reprovou: corrija e repita as conferências. Se não der para aprovar no dia, entregue menos vídeos e diga quantos e por quê. Nunca complete a conta com vídeo ruim ou parecido.
 7. **Entrega:** mande ao dono os MP4 e capas aprovados com SendUserFile, mais uma tabela com título (até 40 caracteres), descrição curta e "conteúdo para crianças: sim". Diga que ninguém ouviu o áudio, só a transcrição automática.
-8. **Registro:** uma linha por vídeo em `HISTORICO.md` (número, título, tema, tipo, piada, situação). Commit e push só dos roteiros, histórico e motor; os vídeos novos não vão para o git, porque ele estouraria.
+8. **Registro:** título e descrição em `kit/TITULOS.md`; uma linha por vídeo em `HISTORICO.md` (número, título, tema, tipo, piada, situação). Commit e push só dos roteiros, histórico e motor; os vídeos novos não vão para o git, porque ele estouraria.
 9. Nunca publicar em rede nenhuma, nunca postar no Instagram ou TikTok, nunca abrir pull request.
