@@ -11,3 +11,5 @@ Teste rápido: `cd motor && node render.js ../episodios/NN-nome.js --quadros` ge
 - Se ensina algo (contar, cores), tem de estar certo: conte os objetos desenhados.
 - Proibido: perigo imitável, susto, flash, humilhação, marca, música ou personagem de terceiros, pedir like/inscrição/compra, coletar dados.
 - No rio, personagem fica em pedra, boia ou margem, não em pé sobre a água.
+## Voz
+Vozes neurais Piper `cadu` e `jeff` (pt_BR, dados CC0). Os modelos não vão para o git: baixe `pt_BR-{cadu,jeff}-medium.onnx` e `.onnx.json` de https://huggingface.co/rhasspy/piper-voices (pasta pt/pt_BR) para `motor/vozes/`. Requer `pip install piper-tts` e `npm install`.

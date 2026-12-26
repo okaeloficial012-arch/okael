@@ -53,3 +53,8 @@ Todos declaram que as páginas não abriram e separam opinião de dado.
 - Se a voz fica clara sobre a música e se dá para distinguir os personagens. No 02 o narrador fala também pelos bichos; no 09 as vozes de Pipa, Jajá e Fubá fazem as frutas.
 - Se os efeitos são agradáveis e caem na hora certa, e se o 08 soa calmo.
 - Se alguma melodia lembra música conhecida.
+
+## Depois da troca de voz (atualização)
+- Os 10 vídeos foram renderizados de novo com as vozes Piper `cadu` e `jeff` (dados CC0). Duração de 49,8 a 56,4 s, volume de -16,3 a -17,1 LUFS, capas conferidas.
+- Um transcritor automático pequeno entendeu bem os vídeos 04, 05, 08 e 09. Errou mais em frases curtas dos vídeos 02, 03, 06 e 10 (exemplos: "A tartaruga!", "O sapo!", "Eca! Que carro sujo!", "Rolou!"). Pode ser limite do transcritor ou da voz: ouvir esses quatro primeiro.
+- Ninguém ouviu os vídeos ainda. Assistir inteiro com som antes de publicar.

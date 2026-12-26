@@ -83,4 +83,4 @@ const cenas=[
 function palco(A,t,e,k){const m=k===1?balanca(e):null;A.fundo('campo',t);bandeiras(A,t);A.caixa(45,1130,990,250,14,'#b97f4e');for(let i=1;i<6;i++)A.linha([[45+i*165,1165],[45+i*165,1365]],'#a8703f',7);A.caixa(20,1085,1040,64,14,'#c98b5e');for(let i=1;i<6;i++)A.linha([[20+i*173,1100],[20+i*173,1134]],'#a86c40',7);['fuba','jaja','pipa'].forEach((n,i)=>A.personagem(n,190+i*350+(m?m.w*25:0),1095,.62,{t,emocao:'rindo',braco:k===0?-1.1+Math.abs(sin(PI*bat(e)/2))*.6:k===3?[-.9,-.9+sin(t*8)*.3]:.3,giro:m?m.w*.1:0}))}
 module.exports={titulo:'Baile da Feira! Dance com o Caju, a Banana e o Maracujá',
 descricao:'O Caju bate palma, a Banana balança e o Maracujá descobre o passinho dele sem querer. Dance junto: palma, balança, abaixa e sobe! História e música originais da Turma do Fubá.',
-capa:{texto:'DANÇA!',t:6.4},musica:{bpm:BPM,tom:62,melodia:[7,null,7,9,7,4,2,4,5,null,5,7,5,2,0,null,4,4,7,null,9,9,7,null,5,4,2,4,0,null,0,null],baixo:[0,0,5,5,0,7,5,0]},cenas};
+capa:{texto:'',t:6.4},musica:{bpm:BPM,tom:62,melodia:[7,null,7,9,7,4,2,4,5,null,5,7,5,2,0,null,4,4,7,null,9,9,7,null,5,4,2,4,0,null,0,null],baixo:[0,0,5,5,0,7,5,0]},cenas};
