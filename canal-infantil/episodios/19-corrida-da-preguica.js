@@ -103,15 +103,15 @@ const cenas=[
  [['jaja',470,1640],['fuba',700,1670],['pipa',925,1640]].forEach(([n,x,y],i)=>A.personagem(n,x,y,.8,{t:t+i,boca:i===1?e.boca:0,olharX:v?-1:0,emocao:i!==1&&t<1.1+i*.2?'dormindo':v&&i!==1?'surpreso':'feliz',braco:v?(i===1?[-.5,.5]:-1):[.8,-1+t*.6],pulo:v?abs(S((t-1.9)*8+i))*55*cl((3.7-t)*2.5):0}))}},
 // 10. torcida
 {quem:'pipa',fala:'Vamos torcer! Diga: vai, Nina!',pausa:2.5,sons:[['pop',.1],['boing',2.3],['boing',3.3],['boing',4.3]],desenha(A,t,e){lugar(A,t,4,t*25);
- [['jaja',190],['fuba',540],['pipa',890]].forEach(([n,x],i)=>{const b=-1.05+S(t*10+i)*.3,pu=abs(S(t*6.5+i))*50,y=1410;A.personagem(n,x,y,.72,{t:t+i,boca:i===2?e.boca:0,emocao:i===2&&e.falando?'feliz':'rindo',braco:b,pulo:pu});
-  for(const d of[-1,1]){const hx=x+d*(125+C(b)*118)*.72,hy=y-pu+(-240+S(b)*118)*.72;for(let k=0;k<9;k++)A.linha([[hx,hy],[hx+C(k*.7+t*3)*46,hy+S(k*.7+t*3)*46]],['#ff5d73','#3ec1f3','#ffd23f'][i],13);A.circulo(hx,hy,15,'#fff',5)}});
+ [['jaja',190],['fuba',540],['pipa',890]].forEach(([n,x],i)=>{const b=-1.05+S(t*10+i)*.3,pu=abs(S(t*6.5+i))*50,y=1410;
+  for(const d of[-1,1]){const hx=x+d*(125+C(b)*175)*.72,hy=y-pu+(-240+S(b)*175)*.72;for(let k=0;k<9;k++)A.linha([[hx,hy],[hx+C(k*.7+t*3)*46,hy+S(k*.7+t*3)*46]],['#ff5d73','#3ec1f3','#ffd23f'][i],13);A.circulo(hx,hy,15,'#fff',5)}A.personagem(n,x,y,.72,{t:t+i,boca:i===2?e.boca:0,emocao:i===2&&e.falando?'feliz':'rindo',braco:b,pulo:pu});});
  const w=t*1.6;nina(A,430+t*22,1775,.9,{t,passo:w,braco:[.3+S(w)*.6,.3-S(w)*.6],emocao:t>3?'rindo':'feliz'});caracol(A,750+t*22,1785,.8,t);
  A.texto('VAI, NINA!',540,440,170*A.quica((t-.9)/.5)*(1+.04*S(t*9)),'#ff9fc4')}},
 // 11. a fita estica... e a Nina chega
 {quem:'narrador',min:4.1,sons:[['tum',.6],['tum',1.2],['tum',1.8],['boing',2.4],['plim',2.5],['plim',3.2]],desenha(A,t){lugar(A,t,4);if(t>2.4)A.confete(t,45);arco(A,540,1440,1.12);const foi=t>2.4,k=A.suave(t/2.4);
  [['jaja',135],['pipa',945]].forEach(([n,x],i)=>A.personagem(n,x,1450,.62,{t:t+i,olharX:i?-1:1,emocao:foi?'rindo':'surpreso',braco:foi?-1:.2,pulo:foi?abs(S(t*8+i))*60:0}));A.personagem('fuba',930,1760,.62,{t,emocao:foi?'rindo':'surpreso',olharX:-1,braco:foi?-1:.2,pulo:foi?abs(S(t*8+2))*50:0});
  const nx=A.lerp(330,540,k),s=.98;nina(A,nx,1660,s,{t,passo:foi?null:t*2,braco:foi?-1:[.8,.95],emocao:foi?'rindo':'feliz',pulo:foi?abs(S((t-2.4)*3))*22:0,olharX:.7});
- const c=A.c,y0=1395;for(const[w,q]of[[34,L],[20,'#ff5d73']]){c.lineCap='round';c.strokeStyle=q;c.lineWidth=w;if(!foi){c.beginPath();c.moveTo(243,y0+20);c.quadraticCurveTo(nx,y0+60+k*150,837,y0+20);c.stroke()}else{const f=cl((t-2.4)/.5);for(const d of[-1,1]){c.beginPath();c.moveTo(540+d*297,y0+20);c.quadraticCurveTo(540+d*(297+S(t*6)*20),y0+110,540+d*(200+f*70+S(t*5)*18),y0+110+f*110);c.stroke()}}}
+ const c=A.c,y0=1395;for(const[w,q]of[[34,L],[20,'#ff5d73']]){c.lineCap='round';c.strokeStyle=q;c.lineWidth=w;if(!foi){c.beginPath();c.moveTo(243,y0+20);c.quadraticCurveTo(nx,y0+170+k*60,837,y0+20);c.stroke()}else{const f=cl((t-2.4)/.5);for(const d of[-1,1]){c.beginPath();c.moveTo(540+d*297,y0+20);c.quadraticCurveTo(540+d*(297+S(t*6)*20),y0+110,540+d*(200+f*70+S(t*5)*18),y0+110+f*110);c.stroke()}}}
  if(foi)A.texto('CHEGOU!',540,440,190*A.quica((t-2.4)/.6),'#ffd23f')}},
 // 12. cada um no seu ritmo: toca aqui em câmera lenta
 {quem:'jaja',fala:'Cada um tem o seu ritmo!',min:3.6,sons:[['pop',.2],['tum',2.5],['plim',2.55]],desenha(A,t,e){lugar(A,t,4);const k=A.suave(t/2.5),ok=t>2.5;if(ok){const q=cl((t-2.5)/.6);for(let i=0;i<7;i++){const a=-PI/2+(i-3)*.42;A.estrela(505+C(a)*(120+q*330),1130+S(a)*(120+q*330),62*(1-q*.35),'#ffd23f',q*2+i)}}A.personagem('jaja',250,1640,1.06,{t,boca:e.boca,braco:[.6,-.35],olharX:1,emocao:ok&&!e.falando?'rindo':'feliz'});

@@ -32,7 +32,7 @@ function veste(A,nome,x,y,s,o,tp,co={}){const c=A.c,f=co.f||FIT[nome+tp],t=o.t||
 const dono={G:'jaja',M:'fuba',P:'pipa'};
 const plana=(A,tp,x,y,rot=0,k=1,br=[.95,.95])=>A.grupo(x,y,ESC[dono[tp]]*k,rot,()=>camisa(A,tp,FIT[dono[tp]+tp],{br}));
 // camiseta M virada chapéu de coelho na cabeça do Jajá
-function chapeu(A,x,y,s,o){const c=A.c,t=o.t||0;A.grupo(x,y-(o.pulo||0)+16*s,s,o.giro||0,()=>{const w=sin(t*5)*10;
+function chapeu(A,x,y,s,o){const c=A.c,t=o.t||0;A.grupo(x,y-(o.pulo||0)-4*s,s,o.giro||0,()=>{const w=sin(t*5)*10;
  for(const l of[-1,1])for(const[cor,lw]of[[L,88],['#3ec1f3',70]]){c.beginPath();c.moveTo(l*52,-665);l<0?c.quadraticCurveTo(-85,-800,-80+w,-880-(cor===L?9:0)):c.bezierCurveTo(70,-800,120,-880,190,-835+w),l>0&&c.lineTo(212+(cor===L?6:0),-796+w+(cor===L?9:0));c.strokeStyle=cor;c.lineWidth=lw;c.lineCap='butt';c.lineJoin='round';c.stroke()}
  c.beginPath();c.moveTo(-140,-618);c.bezierCurveTo(-150,-760,150,-760,140,-618);c.quadraticCurveTo(0,-585,-140,-618);c.closePath();c.fillStyle='#3ec1f3';c.fill();c.strokeStyle=L;c.lineWidth=9;c.lineJoin='round';c.stroke();
  c.beginPath();c.moveTo(-128,-636);c.quadraticCurveTo(0,-606,128,-636);c.strokeStyle='#fff';c.lineWidth=11;c.stroke();A.grupo(0,-672,.62,0,()=>emblema(A,'M',1))})}
@@ -49,8 +49,9 @@ function turma(A,t,e,quem,vest,o={}){for(const n of['jaja','fuba','pipa']){const
 // a camiseta voa do varal até o dono
 const voa=(quem,tp,fala,antes,depois,tx,cor)=>({quem,fala,min:3,pausa:.6,sons:[['vup',.25],['boing',1.05],['plim',1.2]],desenha(A,t,e){sala(A,t);const q=A.suave((t-.25)/.8),ok=t>1.05,s=ESC[quem],v={};
  for(const k in antes)v[k]=antes[k];if(ok)v[quem]=tp;varal(A,t,ok?depois:[...depois,...(t<.25?[tp]:[])]);const am=ok?Math.exp(-(t-1.05)*5)*sin((t-1.05)*22):0;
- if(ok)A.confete(t,24);turma(A,t,e,quem,v,{[quem]:{emocao:ok&&!e.falando?'rindo':'feliz',braco:ok?[-.7+sin(t*7)*.2,-.7-sin(t*7)*.2]:-.2,pulo:ok?abs(sin((t-1.05)*6))*45:0,giro:am*.05,olharY:ok?0:-.7}});
+ // a camiseta voa por trás da turma, sem cobrir rostos
  if(t>=.25&&!ok)plana(A,tp,A.lerp(VX[tp],PX[quem],q),A.lerp(VY+12,CH+FIT[quem+tp].ny*s,q)-sin(q*PI)*90,q*2*PI);
+ if(ok)A.confete(t,24);turma(A,t,e,quem,v,{[quem]:{emocao:ok&&!e.falando?'rindo':'feliz',braco:ok?[-.7+sin(t*7)*.2,-.7-sin(t*7)*.2]:-.2,pulo:ok?abs(sin((t-1.05)*6))*45:0,giro:am*.05,olharY:ok?0:-.7}});
  if(ok)A.texto(tx,540,390,190*A.quica((t-1.05)/.5),cor,860)}});
 const cenas=[
 // 1. a camiseta anda sozinha (só as peninhas aparecem na gola)
@@ -81,8 +82,9 @@ voa('jaja','G','A camiseta grande é minha!',{},['M','P'],'GRANDE!','#ffd23f'),
 // 13. a pequena volta para a Pipa e, em seguida, a do meio volta para o Fubá
 {quem:'pipa',fala:'A camiseta pequena é minha!',min:3.9,pausa:.6,sons:[['vup',.25],['boing',1.05],['plim',1.2],['vup',1.8],['boing',2.6]],desenha(A,t,e){sala(A,t);const v={jaja:'G'},o={},no=[];if(t>1.05)A.confete(t,24);
  for(const[n,tp,a]of[['pipa','P',.25],['fuba','M',1.8]]){const ok=t>a+.8,u=t-a-.8,am=ok?Math.exp(-u*5)*sin(u*22):0;if(ok)v[n]=tp;if(t<a)no.push(tp);o[n]={emocao:ok&&!(n==='pipa'&&e.falando)?'rindo':'feliz',braco:ok?[-.6+sin(t*7)*.2,-.6-sin(t*7)*.2]:.2,pulo:ok?abs(sin(u*6))*40:0,giro:am*.05,olharY:ok?0:-.7}}
- o.jaja={emocao:t>2.6?'rindo':'feliz',olharX:-.8};varal(A,t,no);turma(A,t,e,'pipa',v,o);
+ o.jaja={emocao:t>2.6?'rindo':'feliz',olharX:-.8};varal(A,t,no);
  for(const[n,tp,a]of[['pipa','P',.25],['fuba','M',1.8]])if(t>=a&&t<=a+.8){const q=A.suave((t-a)/.8);plana(A,tp,A.lerp(VX[tp],PX[n],q),A.lerp(VY+12,CH+FIT[n+tp].ny*ESC[n],q)-sin(q*PI)*(n==='fuba'?330:230),q*2*PI)}
+ turma(A,t,e,'pipa',v,o);
  if(t>2.6)A.texto('TUDO CERTO!',540,400,150*A.quica((t-2.6)/.4),'#ffd23f',860);else if(t>1.05&&t<1.8)A.texto('PEQUENA!',540,400,130*A.quica((t-1.05)/.4),'#a8f07a',860)}},
 // 15. tampa enorme, bolinho minúsculo
 {quem:'jaja',fala:'O bolo é bem pequenininho!',pausa:.7,min:3.4,sons:[['vup',1.1],['pop',1.75]],desenha(A,t,e){festa(A,t);const q=A.suave((t-1.05)/.7),ab=t>1.75;

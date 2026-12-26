@@ -43,13 +43,13 @@ const cenas=[
  if(caiu&&sg)A.texto('PLOFT!',540,430,180*A.quica((u-1.5)/.5),'#ffd23f')}},
 {quem:'fuba',fala:'As duas se chamam Pipa! Qual delas é o brinquedo?',pausa:2.7,sons:[['pop',.3],['pop',.75]],desenha(A,t,e){campo(A,t,e);const dv=e.dur-2.85,vz=sin(t*1.9);
  A.personagem('pipa',190,1540,.8,{t,emocao:'feliz',olharX:.5,braco:[.4,.1+sin(t*5)*.1]});
- sombra(A,870,1562);brinquedo(A,870,1371,1.08,sin(t*2)*.04,{t,emo:'feliz',olharX:-.6,cauda:[.98,.1],comp:170,lacos:2,onda:2});
+ sombra(A,870,1562);brinquedo(A,870,1371,1.08,sin(t*2)*.04,{t,emo:'feliz',olharX:-.6,cauda:[.98,.1],comp:130,lacos:2,onda:2});
  A.personagem('fuba',565,CH+80,.68,{t,boca:e.boca,emocao:e.falando?'feliz':'surpreso',olharX:vz,olharY:-.5,braco:[-.2+vz*.25,-.2-vz*.25]});
  A.texto('PIPA',200,960,120*A.quica((t-.3)/.5),'#ffd23f');A.texto('PIPA',870,1100,120*A.quica((t-.75)/.5),'#ffd23f');
  if(t>dv+.2)A.texto('QUAL?',540,430,170*A.quica((t-dv-.2)/.5),'#fff')}},
 {quem:'pipa',fala:'Eu sou a tucana! O brinquedo é este aqui!',min:3.6,sons:[['plim',1.7]],desenha(A,t,e){campo(A,t,e);const f=t>1.7,g=A.quica((t-1.6)/.6),m=[.9,-.05];
  if(f)A.grupo(770,1350,1,t*.5,()=>{for(let i=0;i<12;i++){A.c.rotate(PI/6);A.caixa(-14,265,28,80+sin(t*8)*12,14,'#ffd23f',0)}});
- sombra(A,770,CH+6);brinquedo(A,770,CH-175*(1.15+.2*g),1.15+.2*g,f?sin(t*5)*.06:0,{t,emo:f?'rindo':'feliz',olharX:-.6,cauda:[.98,.08],comp:190,onda:2,lacos:2});
+ sombra(A,770,CH+6);brinquedo(A,770,CH-175*(1.15+.2*g),1.15+.2*g,f?sin(t*5)*.06:0,{t,emo:f?'rindo':'feliz',olharX:-.6,cauda:[.98,.08],comp:160,onda:2,lacos:2});
  A.personagem('pipa',300,CH,.92,{t,boca:e.boca,emocao:'feliz',olharX:f?.9:0,braco:f?[.4,-.3+sin(t*7)*.08]:[-.2,.6]});
  if(f)for(const[a,b,r]of[[560,1040,34],[990,1050,30],[640,960,26]])A.estrela(a,b,r*g,'#fff',t)}},
 {quem:'jaja',fala:'Já sei! Vou fazer cócegas nela!',min:5,sons:[['pop',.9],['pop',1.4],['pop',1.9],['pop',2.4],['pop',2.9],['vup',3.5],['tum',4.1],['boing',4.15]],desenha(A,t,e){campo(A,t,e);const co=t>.9&&t<3.5,ca=cl((t-3.5)/.6),cx=co?sin(t*22):0,jx=250,s=.95,an=co?-.2+sin(t*20)*.16:t>3.5?-.7:.1;
@@ -64,7 +64,7 @@ const cenas=[
  const x=370,s=.98;A.personagem('fuba',x,CH+w*20,s,{t,boca:e.boca,andar:ba,emocao:ca?'surpreso':'feliz',olharX:ba?.6:0,olharY:ba?0:ca?.4:0,braco:ba?-.05-as*.75:.9,giro:ba?sin(t*7)*.09:ca?.1*sin((t-3.7)*12)*Math.exp(-(t-3.7)*2):0});
  if(ca)for(let i=0;i<3;i++){const a=t*3.4+i*2.1;A.estrela(x+cos(a)*190,CH-660*s+sin(a)*34-20,26,'#ffd23f',a)}
  if(ba)for(const l of[-1,1])for(const k of[0,1]){A.c.save();A.c.globalAlpha=.75;A.c.beginPath();A.c.arc(x+l*150,CH-230,170+k*34,l>0?-.35:PI-.35,l>0?.35:PI+.35);A.c.strokeStyle='#fff';A.c.lineWidth=10;A.c.lineCap='round';A.c.stroke();A.c.restore()}
- brinquedo(A,850,1348,1.12,-.05,{t,emo:t>2.4?'sono':'feliz',olharX:-.8,cauda:[.98,.08],comp:170,lacos:2,onda:2});A.c.save();A.c.globalAlpha=.18;A.elipse(850,1546,110,16,'#000',0);A.c.restore();
+ brinquedo(A,850,1348,1.12,-.05,{t,emo:t>2.4?'sono':'feliz',olharX:-.8,cauda:[.98,.08],comp:140,lacos:2,onda:2});A.c.save();A.c.globalAlpha=.18;A.elipse(850,1546,110,16,'#000',0);A.c.restore();
  if(t>2.7)for(let i=0;i<3;i++){const k=((t-2.7)*.5+i*.33)%1;A.texto('z',900+k*70+i*8,1130-k*170,50+k*50,'#fff')}}},
 {quem:'narrador',fala:'O que está faltando? Falta água ou falta vento?',pausa:3,sons:[['pop',1.75],['pop',2.75]],desenha(A,t,e){campo(A,t,e);const dv=e.dur-3.15,a=A.quica((t-dv*.52)/.5),b=A.quica((t-dv*.8)/.5),m=k=>1+sin(t*4+k)*.03,c=A.c;
  catavento(A,905,1260,.95,.3);brinquedo(A,650,CH-50,.92,1.45,{t,emo:'sono',cauda:[-.98,.1],comp:120,onda:2,lacos:1});
@@ -75,21 +75,22 @@ const cenas=[
 {quem:'fuba',fala:'É o vento que falta! Vamos todos soprar!',min:3.6,sons:[['plim',.2],['vup',.4],['vup',2.4]],desenha(A,t,e){const v=sv(t/.5)*.5;campo(A,t,e,v);catavento(A,885,1230,1,.3+t*t*1.3);for(let i=0;i<3;i++)vento(A,640+i*25,1140+i*80,150,(t*.8+i*.33)%1);
  A.personagem('jaja',140,1400,.5,{t,emocao:'rindo',olharX:.6,braco:-.9});
  A.personagem('fuba',475,CH+20,.92,{t,boca:e.boca,emocao:'feliz',olharX:.4,braco:[-.9,-.75+sin(t*6)*.12]});A.texto('VENTO!',540,470,190*A.quica((t-.15)/.6),'#a9e4ff')}},
-{quem:'pipa',fala:'Agora sopre bem forte com a gente!',pausa:4.1,sons:[['vup',2.85],['vup',3.2],['vup',4.45],['vup',4.8],['vup',5.15],['plim',5.9]],desenha(A,t,e){const dv=e.dur-4.25,u=t-dv-.2,so=u>0,f1=so?sv(u/.5)*(1-sv((u-1.1)/.4)):0,f2=so?sv((u-1.6)/.5):0,f=Math.max(f1*.6,f2);campo(A,t,e,f);
- const kx=lp(800,820,f),ky=CH-215-f1*190-f2*465*sv((u-1.6)/2.2)+sin(t*5)*12*f,rot=lp(.1,-.12,f)+sin(t*9)*.08*f;
+{quem:'pipa',fala:'Agora sopre bem forte com a gente!',pausa:3.5,sons:[['vup',2.85],['vup',3.2],['vup',4.45],['vup',4.8],['vup',5.15]],desenha(A,t,e){const dv=e.dur-4.25,u=t-dv-.2,so=u>0,f1=so?sv(u/.5)*(1-sv((u-1.1)/.4)):0,f2=so?sv((u-1.6)/.5):0,f=Math.max(f1*.6,f2);campo(A,t,e,f);
+ const kx=lp(800,820,f),ky=CH-215-f1*30-f2*50+sin(t*5)*12*f,rot=lp(.1,-.12,f)+sin(t*9)*.08*f;
  const ds=[['jaja',130,1330,.55],['fuba',400,1330,.55],['pipa',265,CH+90,.78]];const mm=mao('pipa',265,CH+90,.78,1,.15);
  A.c.save();A.c.globalAlpha=.18;A.elipse(kx,CH+6,110*(1-f*.4),18,'#000',0);A.c.restore();
  ds.slice(0,2).forEach(([n,x,y,s],i)=>{A.personagem(n,x,y,s,{t:t+i,emocao:f>.15?'surpreso':'feliz',olharX:.8,olharY:-f*.6,braco:f>.15?[-.3,-.1]:.4,giro:f>.15?.07:-.05*sv(u+.6)});});
- fio(A,mm,[kx,ky],80*(1-f));brinquedo(A,kx,ky,1.15,rot,{t,emo:f>.4?'rindo':'feliz',olharX:-.7,cauda:f>.2?[.45,.89]:[.98,.02],comp:f>.2?250:180,onda:4+f*14,lacos:3});
+ fio(A,mm,[kx,ky],80*(1-f));brinquedo(A,kx,ky,1.15,rot,{t,emo:f>.4?'rindo':'feliz',olharX:-.7,cauda:f>.2?[.5,.86]:[.98,.02],comp:f>.2?230:160,onda:4+f*14,lacos:3});
  A.personagem('pipa',265,CH+90,.78,{t,boca:e.falando?e.boca:f>.15?.45:0,emocao:'feliz',olharX:.8,olharY:-f*.6,braco:[.3,.15],giro:f>.15?.06:0});carretel(A,mm[0],mm[1],.85);
  if(f>.1)[[510,1125,170],[475,1445,170],[500,1390,150]].forEach(([x,y,w],i)=>vento(A,x,y,w,((u*1.1+i*.23)%1),'#fff',12,-.12));
  if(so)A.texto('SOPRE!',540,430,190*(A.quica(u/.4)+.05*sin(t*9)),'#a9e4ff')}},
-{quem:'narrador',fala:'O vento chegou! A pipa subiu bem alto!',min:5,sons:[['vup',.1],['vup',.7],['plim',1.6],['plim',3]],desenha(A,t,e){campo(A,t,e,1);ventania(A,t);const q=sv((t-.2)/2.2),kx=lp(820,660,q)+sin(t*1.6)*60*q,ky=lp(915,700,q)+sin(t*2.3)*25,an=-.75,m=mao('pipa',300,CH,.8,1,an);
- fio(A,m,[kx,ky],lp(10,60,q));brinquedo(A,kx,ky,lp(1.15,1,q),sin(t*2.1)*.16,{t,emo:'rindo',cauda:[.5+sin(t*1.6)*.12,.85],comp:330,onda:20});
- A.personagem('jaja',885,CH-40,.66,{t:t+.5,emocao:'rindo',vira:true,braco:-1,pulo:abs(sin(t*6))*28});A.personagem('fuba',600,CH+70,.68,{t,emocao:'rindo',braco:-1,pulo:abs(sin(t*6+1))*28});
- A.personagem('pipa',300,CH,.8,{t,emocao:'feliz',olharX:.7,olharY:-1,braco:[-.4,an]});carretel(A,m[0],m[1],.85);
- if(t>2)A.texto('SUBIU!',540,390,190*A.quica((t-2)/.6),'#ffd23f')}},
-{quem:'jaja',fala:'Aqui no campo aberto não tem fio nenhum!',min:3.6,sons:[['pop',.2],['plim',2.5]],desenha(A,t,e){campo(A,t,e,1);ventania(A,t+2,5);const kx=430+sin(t*1.5)*70,ky=640+sin(t*2.6)*25,an=-.8,m=mao('pipa',215,CH-90,.62,1,an);
+{quem:'narrador',fala:'O vento chegou! A pipa subiu bem alto!',min:5.4,sons:[['vup',.1],['vup',.7],['vup',1.2],['plim',2.7]],desenha(A,t,e){campo(A,t,e,lp(.5,1,sv(t/.6)));ventania(A,t);const q=sv((t-1)/1.9),kx=lp(820,690,q)+sin(t*1.6)*50*q,ky=lp(CH-265,690,q)+sin(t*2.3)*lp(8,25,q),an=lp(.15,-.75,q),m=mao('pipa',265,CH+90,.78,1,an);
+ A.c.save();A.c.globalAlpha=.16*(1-q);A.elipse(820,CH+6,75,18,'#000',0);A.c.restore();
+ [['jaja',130],['fuba',400]].forEach(([n,x],i)=>A.personagem(n,x,1330,.55,{t:t+i,emocao:q>.6?'rindo':'surpreso',olharX:.8,olharY:-q,braco:q>.3?-1:-.2,pulo:q>.3?abs(sin(t*6+i))*28:0}));
+ fio(A,m,[kx,ky],lp(10,60,q));brinquedo(A,kx,ky,lp(1.15,1,q),lp(-.12,0,q)+sin(t*2.1)*.12,{t,emo:'rindo',olharX:-.7,cauda:[.5+sin(t*1.6)*.12*q,.86],comp:lp(230,330,q),onda:18,lacos:q>.5?4:3});
+ A.personagem('pipa',265,CH+90,.78,{t,emocao:'feliz',olharX:.7,olharY:-q,braco:[.3,an]});carretel(A,m[0],m[1],.85);
+ if(t>2.6)A.texto('SUBIU!',540,390,190*A.quica((t-2.6)/.6),'#ffd23f')}},
+{quem:'jaja',fala:'Aqui é bem longe dos fios de luz!',min:3.6,sons:[['pop',.2],['plim',2.5]],desenha(A,t,e){campo(A,t,e,1);ventania(A,t+2,5);const kx=430+sin(t*1.5)*70,ky=640+sin(t*2.6)*25,an=-.8,m=mao('pipa',215,CH-90,.62,1,an);
  fio(A,m,[kx,ky],70);brinquedo(A,kx,ky,1.05,sin(t*2)*.18,{t:t+1,emo:'rindo',cauda:[.5+sin(t*1.5)*.15,.85],comp:300,onda:18});
  A.personagem('pipa',215,CH-90,.62,{t,emocao:'rindo',braco:[.3,an]});carretel(A,m[0],m[1],.7);
  A.personagem('jaja',690,CH+40,.95,{t,boca:e.boca,emocao:'feliz',olharX:sin(t*2)*.8,olharY:-.3,braco:[-.35+sin(t*4)*.12,-.35-sin(t*4)*.12]})}},

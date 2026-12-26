@@ -11,13 +11,13 @@
 | 08 | Boa noite, Fubá | calmaria | não acha posição; faltava a estrelinha |
 | 09 | Baile da feira | música | frutas ensinam 3 passos; a florzinha cai |
 | 10 | Caminhão da melancia | humor físico | a melancia rola; a boia segura; depois é o coco |
-| 11 | O eco da caverna | sons | o Jajá conversa com o eco; o eco responde diferente porque é a Pipa (em produção) |
-| 12 | A sementinha do Fubá | natureza | espera a planta crescer; cresce para baixo: é uma cenoura (em produção) |
-| 13 | Grande e pequeno | opostos | trocam de roupa: a do Jajá é enorme na Pipa (em produção) |
-| 14 | A orquestra da cozinha | música e ritmo | cada um toca um utensílio; a tampa gira sem parar (em produção) |
-| 15 | A nuvem carente | amizade | uma nuvenzinha segue o Fubá e só chove nele; quer um amigo (em produção) |
-| 16 | A pipa da Pipa | vento, ciência simples | a pipa não sobe sem vento; todos sopram (em produção) |
-| 17 | O presente misterioso | adivinhação por pistas | caixa que mexe; dentro há outra caixa, e outra (em produção) |
-| 18 | Afunda ou boia? | ciência simples | testam objetos numa bacia; o pato de brinquedo mergulha e volta (em produção) |
-| 19 | A corrida da preguiça | ritmo lento e rápido | corrida com uma preguiça que chega... no dia seguinte (em produção) |
-| 20 | Guarda-brinquedos | rotina | arrumam o quarto e guardam o Jajá junto sem querer (em produção) |
+| 11 | O eco da caverna | sons | o Jajá conversa com o eco; o eco responde diferente porque é a Pipa |
+| 12 | A sementinha do Fubá | natureza | espera a planta crescer; cresce para baixo: é uma cenoura |
+| 13 | Grande e pequeno | opostos | trocam de roupa: a do Jajá é enorme na Pipa |
+| 14 | A orquestra da cozinha | música e ritmo | cada um toca um utensílio; a tampa gira sem parar |
+| 15 | A nuvem carente | amizade | uma nuvenzinha segue o Fubá e só chove nele; quer um amigo |
+| 16 | A pipa da Pipa | vento, ciência simples | a pipa não sobe sem vento; todos sopram |
+| 17 | O presente misterioso | adivinhação por pistas | caixa que mexe; dentro há outra caixa, e outra |
+| 18 | Afunda ou boia? | ciência simples | testam objetos numa bacia; o pato de brinquedo mergulha e volta |
+| 19 | A corrida da preguiça | ritmo lento e rápido | corrida com uma preguiça que chega... no dia seguinte |
+| 20 | Guarda-brinquedos | rotina | arrumam o quarto e guardam o Jajá junto sem querer |

@@ -67,7 +67,7 @@ capa:{texto:'O QUE É?',t:2.05},musica:{bpm:116,tom:60,melodia:[0,null,3,null,7,
 {quem:'pipa',fala:'É um brinquedo de corda!',pausa:.9,min:2.9,sons:[['vup',.15],['plim',.6],['boing',.7]],desenha(A,t,e){A.fundo('quarto',t);if(t>.6)A.confete(t);const k=A.clamp((t-.15)/.85),q=A.quica((t-.45)/.7),d=danca(t,t>1?.45:0);
  if(t>.15&&k<1)tampa(A,BX+k*560,BY-335*.85-S(k*PI*.62)*950,.85,P,k*1.6);
  turma(A,t,{py:1430,quem:'pipa',boca:e.boca,emo:t>.5?'surpreso':'feliz',braco:t>.3?-.85:.3,pipa:{emocao:'feliz'}});
- presente(A,BX,BY,.85,P,{aberta:t>.15,dentro:()=>mini(A,0,A.lerp(-40,-262,q),.42,'fuba',{t,g:t*4.5,giro:d.giro,braco:d.braco})})}},
+ presente(A,BX,BY,.85,P,{aberta:t>.15,dentro:()=>mini(A,0,A.lerp(-40,-232,q),.42,'fuba',{t,g:t*4.5,giro:d.giro,braco:d.braco})})}},
 {quem:'fuba',fala:'É um Fubá bem pequenininho!',pausa:.8,min:3,sons:[['boing',.1],['plim',1.3]],desenha(A,t,e){A.fundo('liso',t,'#ffb3c7');const d=danca(t,.7);A.personagem('fuba',300,1600,1.15,{t,boca:e.boca,emocao:'feliz',olharX:.9,olharY:.5,braco:[-.9+S(t*8)*.15,-.35]});
  mini(A,790,1600,.62,'fuba',{t,g:t*4.5,...d});A.texto('MINI FUBÁ',540,440,165*A.quica((t-.9)/.6),'#ffd23f')}},
 // 13. dança e a corda acaba: todo mundo para junto

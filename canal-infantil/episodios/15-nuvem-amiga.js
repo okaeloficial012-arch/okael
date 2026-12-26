@@ -97,5 +97,5 @@ const cenas=[
  chuva(A,jx,ny+45,180,t-.9,nele(jx,CH-(f?40:0),.82),10);nuvem(A,jx,ny,.62,{t:t+1,emo:t>1.2?'rindo':'feliz',olharY:.8});
  if(f)A.texto('FIM!',540,420,200*A.quica((t-3.2)/.6),'#ffd23f')}}];
 module.exports={titulo:'A nuvem que só chove no Fubá 🌧️',
-descricao:'Uma nuvenzinha segue o Fubá para todo lado e só chove nele! Ele se esconde, vira moita, abre o guarda-chuva... Será que a criança acha a nuvem e adivinha o que ela quer? #desenhoinfantil #amizade #turmadofuba',
+descricao:'Uma nuvenzinha segue o Fubá para todo lado e só chove nele! Ele se esconde, vira moita, abre o guarda-chuva... Você consegue achar a nuvem e adivinhar o que ela quer? #desenhoinfantil #amizade #turmadofuba',
 capa:{texto:'SÓ NELE?',t:2},musica:{bpm:112,tom:62,melodia:[0,null,4,7,null,9,7,null,5,null,4,2,null,4,null,null,0,null,4,7,null,12,9,null,7,5,4,2,0,null,null,null],baixo:[0,5,0,7,0,5,7,0]},cenas};

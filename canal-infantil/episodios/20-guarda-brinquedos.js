@@ -63,7 +63,7 @@ const cenas=[
  [.15,.6,1.05,1.5].forEach((a,i)=>{const p=(t-a)/.55;if(p<1){const[x,y]=arcoP(A,cl(p),440+i*150,1870,CX[0],BOCA+30,270);bloco(A,x,y,1.05,i,-cl(p)*2*PI)}});if(t>.7)A.texto('BLOCOS!',540,440,190*A.quica((t-.7)/.5),'#8fd2fb')}},
 // 5. pergunta: ursinho
 {quem:'pipa',fala:'Em qual cesto vai o ursinho?',pausa:2.8,sons:[['pop',.2]],desenha(A,t,e){sala(A,t);A.personagem('jaja',165,1400,.7,{t,olharX:.8,braco:.6});A.personagem('fuba',905,1400,.7,{t:t+1,olharX:-.8,braco:.6});A.personagem('pipa',530,1420,.98,{t,boca:e.boca,braco:.12,olharX:S(t*1.8),olharY:.5});
- pelucia(A,530,1350+S(t*3)*8,.98*A.quica(t/.4),'urso',S(t*2.2)*.12);[0,1,2].forEach(k=>cesto(A,CX[k],CY,CS,k,k?null:dBlocos(A),.03*S(t*4+k*2)));if(!e.falando&&t>1)A.texto('QUAL CESTO?',540,440,150,'#fff')}},
+ pelucia(A,530,1385+S(t*3)*6,.84*A.quica(t/.4),'urso',S(t*2.2)*.12);[0,1,2].forEach(k=>cesto(A,CX[k],CY,CS,k,k?null:dBlocos(A),.03*S(t*4+k*2)));if(!e.falando&&t>1)A.texto('QUAL CESTO?',540,440,150,'#fff')}},
 // 6. pelúcias
 {quem:'narrador',fala:'No cesto das pelúcias!',min:2.9,sons:[['vup',.1],['boing',.95],['plim',1.2]],desenha(A,t){sala(A,t);const ok=t>.95,u=t-.95;trio(A,t,[{olharX:.8,emocao:ok?'rindo':'feliz',braco:ok?-1:.5},{olharY:.9,braco:ok?-1.05:.4,emocao:ok?'rindo':'feliz'},{olharX:-.8,braco:ok?-1:[-.9,.5],emocao:ok?'rindo':'feliz'}]);
  cesto(A,CX[0],CY,CS,0,dBlocos(A));cesto(A,CX[2],CY,CS,2);cesto(A,CX[1],CY,CS,1,ok?dPel(A,[[0,A.lerp(40,84,A.quica(u/.5)),.9,'urso',0]]):null,ok?.13*Math.exp(-u*6)*C(u*22):0);
@@ -82,13 +82,13 @@ const cenas=[
 // 10. tudo muito rápido: levam a pilha inteira de pelúcias, com o Jajá no meio
 {quem:'narrador',fala:'Rápido, turma! Falta bem pouco!',min:6.1,sons:[['vup',.1],['tum',1.05],['tum',1.2],['vup',1.3],['pop',2.35],['vup',2.8],['boing',4.1],['tum',4.8],['pop',5.2]],desenha(A,t){sala(A,t);
  // primeira viagem: elefante e gato; na segunda, a pilha inteira
- const q=(a,b)=>A.suave((t-a)/(b-a)),fx=t<1.1?A.lerp(160,400,q(.1,.9)):t<2.3?A.lerp(400,160,q(1.15,1.9)):t<4.1?A.lerp(160,400,q(2.8,4)):A.lerp(400,190,q(4.02,4.4)),px=fx+272;
+ const q=(a,b)=>A.suave((t-a)/(b-a)),fx=t<1.1?A.lerp(160,360,q(.1,.9)):t<2.3?A.lerp(360,160,q(1.15,1.9)):t<4.1?A.lerp(160,360,q(2.8,4)):A.lerp(360,140,q(4.02,4.4)),px=fx+272;
  const vai=t>.1&&t<.9||t>2.8&&t<4,volta=t>1.15&&t<1.9||t>4.02&&t<4.4,K=1.42,bx=800,by=1740,boc=by-230*K,sol=(t-4.1)/.7,dentro=sol>=1,pega=t>2.35,sb=q(2.35,2.65);
  const m=[1.05,1.2,4.8].map(a=>t>a?.08*Math.exp(-(t-a)*7)*C((t-a)*24):0).reduce((a,b)=>a+b,0);
  const jj={t:dentro?t:0,emocao:pega&&t<4.95?'surpreso':'feliz',braco:dentro?.8:.2,olharX:dentro?0:.5,pisca:t>5.2&&t<5.35||t>5.6&&t<5.75};
  const JS=.62,vv=sol>.6; // vv: já passando pela boca do cesto
- let x=A.lerp(265,t<4?(fx+px)/2:536,sb),y=A.lerp(1740,1015,sb)+(vai&&pega?S(t*20)*6:0),z=A.lerp(.72,.66,sb);if(sol>0){const p=cl(sol);[x,y]=arcoP(A,p,x,1015,bx,boc+150*K,300);z=A.lerp(.66,JS*K,p)}
- const pilha=()=>{A.personagem('jaja',x,y,z,jj);pelucia(A,x-158,y,.85,'coelho',-.13);pelucia(A,x+158,y,.85,'panda',.13)};
+ let x=A.lerp(265,t<4?(fx+px)/2:496,sb),y=A.lerp(1740,1015,sb)+(vai&&pega?S(t*20)*6:0),z=A.lerp(.72,.66,sb);if(sol>0){const p=cl(sol);[x,y]=arcoP(A,p,496,1015,bx,boc+150*K,300);z=A.lerp(.66,JS*K,p)}
+ const pilha=()=>{A.personagem('jaja',x,y,z,jj);const ab=158-58*A.suave(sol*1.6);pelucia(A,x-ab,y,.85,'coelho',-.13);pelucia(A,x+ab,y,.85,'panda',.13)};
  if(vai){poeira(A,fx-60,1440,t);poeira(A,px-60,1440,t+.2)}if(volta){poeira(A,fx+60,1440,t,-1);poeira(A,px+60,1440,t+.2,-1)}
  if(pega&&sb<1)pilha();
  [['fuba',fx],['pipa',px]].forEach(([n,X],i)=>A.personagem(n,X,1440,.66,{t:t+i*.3,andar:vai||volta,braco:t<1||t>2.3&&sol<.3?-1.1:.4,olharX:volta?(dentro||t>4?.9:-.9):.9,emocao:t>4.8?'rindo':'feliz'}));
