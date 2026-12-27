@@ -39,17 +39,18 @@ function castelo(A,x,y,s,t,o={}){const k=o.k||0;A.grupo(x,y,s,0,()=>{if(k>.25)mo
 function canal(A,t,cava,cheio){const c=A.c,P=()=>{c.beginPath();c.moveTo(545,1240);c.bezierCurveTo(545,1330,620,1330,620,1440)};
  const lago=(q,cor,lw)=>{if(q>.02)A.elipse(620,1475,138*q,58*q,cor,lw)};c.save();c.lineCap='round';c.beginPath();c.rect(0,1232,1080,40+cava*420);c.clip();P();c.strokeStyle=L;c.lineWidth=110;c.stroke();lago(cl(cava*2-1),MOL,18);P();c.strokeStyle='#cf9a52';c.lineWidth=92;c.stroke();lago(cl(cava*2-1),'#cf9a52',0);
  if(cheio>0){c.beginPath();c.rect(0,1232,1080,cheio*320);c.clip();P();c.strokeStyle=AG;c.lineWidth=76;c.stroke();lago(cl(cheio*2.2-1.1)*.9,AG,0);for(let i=0;i<4;i++){const q=(t*.55+i/4)%1,y=1240+q*200,x=545+75*sv(q);c.globalAlpha=S(q*PI);A.linha([[x-18,y],[x+18,y+4]],'#e6fbff',7)}c.globalAlpha=1;if(cheio>.9)A.linha([[555,1470],[585,1466+S(t*3)*4],[620,1472]],'#e6fbff',7)}c.restore()}
-// caranguejo amigo
-function siri(A,x,y,s,t,o={}){A.grupo(x,y-(o.pulo||0),s,(o.giro||0),()=>{const c=A.c,R='#ff7a4d',a=S(t*(o.v||6));for(const d of[-1,1]){for(let i=0;i<3;i++)A.linha([[d*48,-26+i*8],[d*(84+i*3),-22+i*14+a*(i%2?5:-5)],[d*(92-i*6),2+i*3]],L,9);
-  A.linha([[d*50,-50],[d*92,-78-(o.bracos||0)*30]],L,20);A.linha([[d*50,-50],[d*92,-78-(o.bracos||0)*30]],R,9);A.grupo(d*98,-100-(o.bracos||0)*34,1,d*(.3+a*.18),()=>{c.beginPath();c.arc(0,0,31,-PI/2+.42,PI*1.5-.42);c.lineTo(0,-4);c.closePath();c.fillStyle=R;c.fill();c.strokeStyle=L;c.lineWidth=8;c.lineJoin='round';c.stroke()})}
-  A.elipse(0,-42,68,46,R,9);for(const d of[-1,1]){A.linha([[d*22,-80],[d*24,-108]],L,9);A.circulo(d*24,-116,19,'#fff',7);if(o.rindo||t%3.1<.13){c.beginPath();c.arc(d*24,-110,10,PI,2*PI);c.strokeStyle=L;c.lineWidth=7;c.lineCap='round';c.stroke()}else A.circulo(d*24+(o.olharX||0)*6,-116+(o.olharY||0)*6,10,L,0);A.elipse(d*42,-36,11,7,'#ffb59d',0)}
-  c.beginPath();c.arc(0,-48,20,.25,PI-.25);c.strokeStyle=L;c.lineWidth=8;c.lineCap='round';c.stroke();
-  if(o.chapeu)A.grupo(0,-128,.62,S(t*8)*.08,()=>{A.poli([[-62,0],[62,0],[44,-62],[-44,-62]],AR,11);for(const q of[-46,-15,16])A.caixa(q,-86,30,30,3,AR,10);A.circulo(0,-28,10,'#3ec1f3',7)})})}
+// estrelinha-do-mar que mora na torre e passeia de barquinho
+function estrelinha(A,x,y,s,t,o={}){A.grupo(x,y,s,S(t*5)*.08,()=>{const c=A.c,R='#ff7a9c',P=k=>{c.beginPath();for(let i=0;i<5;i++){const a=-PI/2+i*2*PI/5,b=a+PI/5;c.lineTo(C(a)*78*k,S(a)*78*k);c.lineTo(C(b)*44*k,S(b)*44*k)}c.closePath();c.lineJoin='round'};P(1);c.strokeStyle=L;c.lineWidth=36;c.stroke();c.strokeStyle=R;c.lineWidth=18;c.stroke();c.fillStyle=R;c.fill();for(let i=0;i<5;i++){const a=-PI/2+i*2*PI/5;A.circulo(C(a)*66,S(a)*66,6,'#ffc2d0',0)}
+ for(const d of[-1,1]){if(o.rindo||t%3.1<.13){c.beginPath();c.arc(d*19,-4,11,PI,2*PI);c.strokeStyle=L;c.lineWidth=7;c.lineCap='round';c.stroke()}else{A.circulo(d*19,-8,16,'#fff',5);A.circulo(d*19+(o.olharX||0)*4,-7,9,L,0)}A.elipse(d*38,12,9,6,'#ffb9c9',0)}c.beginPath();c.arc(0,8,14,.2,PI-.2);c.strokeStyle=L;c.lineWidth=7;c.stroke()})}
+// Fubá com chapéu de areia; a laranja fica em cima do chapéu
+function fubaChapeu(A,x,y,s,o){A.personagem('fuba',x,y,s,o);A.grupo(x,y-(o.pulo||0),s,o.giro||0,()=>{A.circulo(0,-742,34,'#ff9f2e',8);A.elipse(21,-780,23,11,'#58b84b',6,-.5);A.poli([[-112,-566],[112,-566],[84,-674],[-84,-674]],AR,9);for(const q of[-84,-26,32])A.caixa(q,-712,52,44,5,AR,8);A.caixa(-128,-582,256,30,14,AR,9);A.estrela(0,-624,27,'#3ec1f3');graos(A,[[-62,-608],[60,-640],[52,-600]])})}
+// só o que está atrás do montinho (corta o corpo na linha da areia)
+const atrasDoMonte=(A,y,fn)=>{A.c.save();A.c.beginPath();A.c.rect(0,0,1080,y);A.c.clip();fn();A.c.restore()};
 function balde(A,x,y,s,rot,cor){A.grupo(x,y,s,rot,()=>{const c=A.c;c.beginPath();c.arc(0,-95,84,PI*1.02,PI*1.98);c.strokeStyle=L;c.lineWidth=20;c.stroke();c.strokeStyle='#fff';c.lineWidth=8;c.stroke();A.poli([[-92,-95],[92,-95],[66,85],[-66,85]],cor,10);A.caixa(-104,-116,208,32,14,cor,9);A.estrela(0,5,36,'#ffd23f')})}
 function pa(A,x,y,s,rot){A.grupo(x,y,s,rot,()=>{A.caixa(-10,-120,20,130,9,'#ffd23f',8);A.caixa(-36,-140,72,26,12,'#ffd23f',8);const c=A.c;c.beginPath();c.moveTo(-40,8);c.lineTo(40,8);c.quadraticCurveTo(44,70,0,98);c.quadraticCurveTo(-44,70,-40,8);c.closePath();c.fillStyle='#ff5d73';c.fill();c.strokeStyle=L;c.lineWidth=8;c.stroke()})}
 // a turma na frente, na areia seca
 const POS={jaja:[180,1770],fuba:[540,1800],pipa:[890,1770]};
-const trio=(A,t,fn,s=.72)=>['jaja','pipa','fuba'].forEach((n,i)=>A.personagem(n,...POS[n],s,{t:t+i,...fn(n,i)}));
+const trio=(A,t,fn,s=.72)=>['jaja','pipa','fuba'].forEach((n,i)=>{const o=fn(n,i);if(o)A.personagem(n,...POS[n],s,{t:t+i,...o})});
 const CX=545,CY=1240;
 // uma pessoa faz a sua torre: o balde sai voando para o lado e aparece a torre
 function faz(A,t,e,n,tipo,cor,px,tx,extra){praia(A,t+px);const k=(t-1)/.65,up=sv(k),bate=t<1?abs(S(t*PI/.5))*.05:0,Y=1600,s=1.15,ok=A.quica(k);
@@ -66,7 +67,7 @@ const cenas=[
 {quem:'fuba',fala:'A minha torre é bem redonda!',min:3.1,pausa:.6,sons:[['tum',.5],['vup',1],['plim',1.3]],desenha(A,t,e){faz(A,t,e,'fuba','redonda','#ff9f2e',290,740)}},
 {quem:'pipa',fala:'A minha torre é bem quadrada!',min:3.1,pausa:.6,sons:[['tum',.5],['vup',1],['plim',1.3]],desenha(A,t,e){faz(A,t,e,'pipa','quadrada','#b07cf7',760,310)}},
 // 4. a do Jajá vem com um morador
-{quem:'jaja',fala:'E a minha torre é pontuda!',min:3.7,pausa:.9,sons:[['tum',.5],['vup',1],['plim',1.3],['pop',2.3]],desenha(A,t,e){faz(A,t,e,'jaja','pontuda','#6bd66b',290,750,(x,y)=>{const q=A.quica((t-2.2)/.5);if(q>0)siri(A,x,y-405*1.2-q*10+8,.95*q,t,{bracos:1,rindo:t>2.9,olharX:-1})})}},
+{quem:'jaja',fala:'E a minha torre é pontuda!',min:3.7,pausa:.9,sons:[['tum',.5],['vup',1],['plim',1.3],['pop',2.3]],desenha(A,t,e){faz(A,t,e,'jaja','pontuda','#6bd66b',290,750,(x,y)=>{const q=A.quica((t-2.2)/.5);if(q>0)estrelinha(A,x,y-405*1.2-q*52,.95*q,t,{rindo:t>2.9,olharX:-1})})}},
 // 5. pergunta das formas
 {quem:'narrador',fala:'Qual delas é a torre redonda?',pausa:2.75,sons:[['pop',.1],['pop',.35],['pop',.6]],desenha(A,t,e){praia(A,t);[['pontuda',190],['quadrada',540],['redonda',890]].forEach(([n,x],i)=>torre(A,n,x,1340,1.2*A.quica((t-i*.25)/.5)+.01,0,S(t*2.5+i*2)*.025));
  trio(A,t,(n,i)=>({olharX:S(t*1.6),olharY:-.9,braco:n==='fuba'?[.6,.6]:.6}),.66);if(!e.falando&&t>1)A.texto('REDONDA?',540,440,170*(1+S(t*5)*.03),'#ffd23f')}},
@@ -83,14 +84,14 @@ const cenas=[
  trio(A,t,(n,i)=>({olharX:n==='jaja'?.5:n==='pipa'?-.5:0,olharY:-1,emocao:t>1.5?'surpreso':'feliz',braco:t>2.5?-.5:.5}),.66)}},
 // 8. um segundo de susto triste
 {min:1.6,sons:[['tum',.2]],desenha(A,t){praia(A,t+5,BEIRA+S(t)*8,1300);resto(A,t);trio(A,t,(n,i)=>({olharX:n==='jaja'?.5:n==='pipa'?-.5:0,olharY:-.5,emocao:'triste',braco:1,giro:S(t*2+i)*.03}),.72)}},
-// ... e o caranguejo sai do montinho com um chapéu de areia
-{quem:'pipa',fala:'O caranguejo ganhou um chapéu!',min:4,pausa:1.5,sons:[['pop',.1],['boing',.3],['plim',.8]],desenha(A,t,e){praia(A,t+6.6,BEIRA+S(t+1.6)*8,1300);const r=t>.7;resto(A,t+1.6,()=>{const q=A.quica((t-.05)/.5);if(q>0)siri(A,CX,mix(CY+30,CY-88,q),1.5,t,{chapeu:1,bracos:r?.5+S(t*9)*.5:0,rindo:t>1.6,giro:r?S(t*9)*.1:0})});
- trio(A,t+1.6,(n,i)=>({boca:n==='pipa'?e.boca:0,olharX:n==='jaja'?.5:n==='pipa'?-.5:0,olharY:-1,emocao:t<.7?'surpreso':n==='pipa'&&e.falando?'feliz':'rindo',braco:r?[-.2+S(t*10+i)*.25,-.2-S(t*10+i)*.25]:.2,pulo:r?abs(S((t-.7)*7+i*r))*24:0}),.72)}},
+// ... e o Fubá aparece atrás do montinho com um chapéu de areia
+{quem:'pipa',fala:'Olha o Fubá de chapéu de areia!',min:4,pausa:1.5,sons:[['pop',.1],['boing',.3],['plim',.8]],desenha(A,t,e){praia(A,t+6.6,BEIRA+S(t+1.6)*8,1300);const r=t>.7;resto(A,t+1.6,()=>{const q=A.quica((t-.05)/.5);if(q>0)atrasDoMonte(A,CY+4,()=>fubaChapeu(A,CX,mix(CY+640,CY+190,q),.82,{t,emocao:t>1.6?'rindo':'feliz',braco:r?[-.75+S(t*9)*.2,-.75-S(t*9)*.2]:-.3,giro:r?S(t*9)*.06:0}))});
+ trio(A,t+1.6,(n,i)=>n==='fuba'?null:({boca:n==='pipa'?e.boca:0,olharX:n==='jaja'?.5:n==='pipa'?-.5:0,olharY:-1,emocao:t<.7?'surpreso':n==='pipa'&&e.falando?'feliz':'rindo',braco:r?[-.2+S(t*10+i)*.25,-.2-S(t*10+i)*.25]:.2,pulo:r?abs(S((t-.7)*7+i*r))*24:0}),.72)}},
 // 9. recomeçar
-{quem:'jaja',fala:'Dá para fazer tudo de novo!',min:3,pausa:.6,sons:[['pop',.1],['boing',1.6]],desenha(A,t,e){praia(A,t+9,BEIRA,1300);monte(A,CX+170,CY+8,300,84);siri(A,CX+200,CY-70,1.05,t,{chapeu:1,bracos:.6,rindo:t>1.5});
+{quem:'jaja',fala:'Dá para fazer tudo de novo!',min:3,pausa:.6,sons:[['pop',.1],['boing',1.6]],desenha(A,t,e){praia(A,t+9,BEIRA,1300);atrasDoMonte(A,CY+4,()=>fubaChapeu(A,CX+290,CY+140,.6,{t:t+1,braco:-.5+S(t*7)*.15,emocao:t>1.5?'rindo':'feliz',olharX:-.5}));monte(A,CX+275,CY+8,250,84);
  A.personagem('jaja',360,1680,1.18,{t,boca:e.boca,olharX:.3,braco:[.6,-.55+S(t*7)*.12],pulo:t>1.5?abs(S((t-1.5)*6))*40:0,emocao:'feliz'});balde(A,840,1610,1.15,S(t*5)*.06,'#3ec1f3');pa(A,1000,1590,.95,.25+S(t*5+1)*.06)}},
 // 10. pergunta
-{quem:'fuba',fala:'Mas por onde a onda pode passar?',pausa:2.75,sons:[['pop',.1]],desenha(A,t,e){praia(A,t+12,BEIRA+30*S(t*1.3),1200);castelo(A,CX+130,CY,.95,t);A.personagem('fuba',300,1740,1.08,{t,boca:e.boca,olharX:e.falando?.2:S(t*1.6)*.8,olharY:e.falando?0:-.7,braco:[.6,-.3+S(t*3)*.12],giro:S(t*1.6)*.04});
+{quem:'fuba',fala:'Mas por onde a onda pode passar?',pausa:2.75,sons:[['pop',.1]],desenha(A,t,e){praia(A,t+12,BEIRA+30*S(t*1.3),1200);castelo(A,CX+130,CY,.95,t);fubaChapeu(A,300,1740,1,{t,boca:e.boca,olharX:e.falando?.2:S(t*1.6)*.8,olharY:e.falando?0:-.7,braco:[.6,-.3+S(t*3)*.12],giro:S(t*1.6)*.04});
  if(!e.falando&&t>1){A.texto('POR ONDE?',540,440,165*(1+S(t*5)*.03),'#ffd23f',880)}}},
 // 11. solução: porta e caminho
 {quem:'pipa',fala:'Por um caminho no meio do castelo!',min:4.1,pausa:1,sons:[['plim',.2],['pop',.9],['pop',1.4],['pop',1.9],['pop',2.4],['plim',3]],desenha(A,t,e){praia(A,t+16,BEIRA,1100);const q=cl((t-.8)/2);canal(A,t,q+.001,0);const k=A.quica((t-.2)/.5);A.grupo(CX,CY,[1,1],0,()=>castelo(A,0,0,1.05,t,{porta:k>.1}));
@@ -99,14 +100,14 @@ const cenas=[
 // 12. chama a onda com a criança
 {quem:'narrador',fala:'Diga comigo: pode passar, onda!',pausa:2.6,sons:[['pop',.1],['vup',2.6],['vup',3.6],['plim',4.6]],desenha(A,t,e){const y=mix(BEIRA,1175,sv((t-1.8)/1.6)),ch=cl((t-3.1)/1.7);praia(A,t+20,y,1200);canal(A,t,1,ch);castelo(A,CX,CY,1.05,t,{porta:1,agua:cl((t-2.9)/.4)});
  cantos(A,t,(n,i)=>({olharX:n==='pipa'?-.7:.7,olharY:t>2.5?-.5:-.8,boca:!e.falando&&t<4.6?.45+.45*S(t*9):0,braco:[-.55+S(t*6+i)*.25,-.55-S(t*6+i)*.25],emocao:'feliz'}));if(!e.falando&&t>1)A.texto('PODE PASSAR!',540,400,140*(1+S(t*6)*.03),'#a5e8ff',880)}},
-// 13. fecho: o castelo ficou e o caranguejo passeia de barquinho
+// 13. fecho: o castelo ficou e a estrelinha passeia de barquinho
 {quem:'fuba',fala:'A onda passou e o castelo ficou!',min:5.1,pausa:2.3,sons:[['plim',.2],['vup',.8],['boing',2.4],['plim',3.1]],desenha(A,t,e){const f=t>3;praia(A,t+26,1175-90*sv((t-1)/3),1200);if(f)A.confete(t,32);canal(A,t,1,1);castelo(A,CX,CY,1.05,t,{porta:1,agua:1});const q=sv((t-.3)/2.4),x=545+75*sv(q*1.05),y=mix(1262,1478,q),s=mix(.5,.95,q)*sv(t/.4);
- A.grupo(x,y,s,S(t*4)*.07,()=>{siri(A,0,-14,.85,t,{chapeu:1,bracos:f?.6+S(t*9)*.4:.2,rindo:f});A.poli([[-105,-26],[105,-26],[72,26],[-72,26]],'#ff5d73',10);A.linha([[-84,-2],[84,-2]],'#fff',10)});
+ A.grupo(x,y,s,S(t*4)*.07,()=>{estrelinha(A,0,-62,.8,t,{rindo:f,olharX:-.6});A.poli([[-105,-26],[105,-26],[72,26],[-72,26]],'#ff5d73',10);A.linha([[-84,-2],[84,-2]],'#fff',10)});
  cantos(A,t,(n,i)=>({boca:n==='fuba'?e.boca:0,olharX:n==='pipa'?-.7:.7,olharY:-.1,emocao:n==='fuba'&&!f?'feliz':'rindo',braco:f?-.75+S(t*8+i)*.2:.2,pulo:f?abs(S(t*6+i))*30:0}));if(f)A.texto('FIM!',540,420,210*A.quica((t-3)/.6),'#ffd23f')}}];
 // o que sobrou do castelo
 function resto(A,t,atras){atras&&atras();monte(A,CX,CY+8,331,91);A.grupo(CX+60,CY-75,1,1.2,()=>bandeira(A,0,0,t))}
 // turma nos cantos, deixando o caminho da água livre
-function cantos(A,t,fn){[['jaja',150,1560,.62],['pipa',935,1700,.66],['fuba',325,1810,.68]].forEach(([n,x,y,s],i)=>A.personagem(n,x,y,s,{t:t+i,vira:false,...fn(n,i)}))}
+function cantos(A,t,fn){[['jaja',150,1560,.62],['pipa',905,1700,.66],['fuba',360,1850,.62]].forEach(([n,x,y,s],i)=>(n==='fuba'?fubaChapeu.bind(null,A):A.personagem.bind(A,n))(x,y,s,{t:t+i,vira:false,...fn(n,i)}))}
 module.exports={titulo:'Castelo de areia 🏖️',
 descricao:'Uma torre redonda, uma quadrada e uma pontuda viram um castelo só. A onda mansa desmancha tudo, a turma ri e faz outro, agora com um caminho para a água passar. Na praia, brinque na areia sempre com um adulto por perto.\n#desenhoinfantil #praia #turmadofubá',
 capa:{texto:'CASTELO!',t:22.6},musica:{bpm:120,tom:65,melodia:[0,4,null,7,9,null,7,null,5,null,9,7,5,4,null,null,2,5,null,9,11,null,9,null,7,null,4,2,0,null,null,null],baixo:[0,0,5,0,2,7,0,7]},cenas};

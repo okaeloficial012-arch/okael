@@ -44,8 +44,8 @@ const pul=(t,l)=>{for(const[a,d,h]of l)if(t>=a&&t<a+d)return h*4*((t-a)/d)*(1-(t
 const MX=660,MY=1690,MH=330;
 const cenas=[
 // 1. lá em cima e cá embaixo
-{quem:'narrador',fala:'A gaivota voa alto, o siri anda baixo!',min:4.1,pausa:.7,sons:[['vup',.05],['plim',.8],['pop',1.9],['pop',2.2],['pop',2.5]],desenha(A,t,e){mar(A,t);const q=A.suave(t/1.1),gx=A.lerp(310,540,q)+S(t*1.3)*60*q;gigi(A,gx,A.lerp(1180,980,q)+S(t*3)*22,.92,{t,voa:1,giro:(1-q)*.18,emocao:'rindo'});const an=t<3.6;tito(A,540+C(t*1.55)*205,1745,1.02,{t,andar:an,garras:-.4+S(t*7)*.3,emocao:t>2?'rindo':'feliz',olharX:-S(t*1.55),olharY:-.3});
- if(t>.75)A.texto('ALTO',540,345,170*A.quica((t-.75)/.6),'#ffe45e');if(t>2.05)A.texto('BAIXO',540,1300,170*A.quica((t-2.05)/.6),'#ff9d7a')}},
+{quem:'narrador',fala:'Lá no alto, a gaivota. Cá embaixo, o siri!',min:4.1,pausa:.4,sons:[['vup',.05],['plim',.4],['pop',2.65],['pop',2.95],['pop',3.25]],desenha(A,t,e){mar(A,t);const q=A.suave(t/1.1),gx=A.lerp(310,540,q)+S(t*1.3)*60*q;gigi(A,gx,A.lerp(1180,980,q)+S(t*3)*22,.92,{t,voa:1,giro:(1-q)*.18,emocao:'rindo'});const an=t<3.6;tito(A,540+C(t*1.55)*205,1745,1.02,{t,andar:an,garras:-.4+S(t*7)*.3,emocao:t>2?'rindo':'feliz',olharX:-S(t*1.55),olharY:-.3});
+ const tb=.15+dv(e,.4)*.56;if(t>.35)A.texto('ALTO',540,345,170*A.quica((t-.35)/.6),'#ffe45e');if(t>tb)A.texto('BAIXO',540,1300,170*A.quica((t-tb)/.6),'#ff9d7a')}},
 // 2. braços para cima
 {quem:'pipa',fala:'Vamos imitar! Braços para cima!',pausa:2.6,sons:[['pop',.1],['vup',1.5],['boing',3.4],['boing',4.4]],desenha(A,t,e){mar(A,t);const k=A.suave((t-1.45)/.45);gigi(A,540+S(t*1.4)*150,930-k*30+S(t*3)*18,.6,{t,voa:1,emocao:'rindo'});turma(A,t,e,k*(1-.12*(1+C(t*6))/2),'pipa',1660,.68);alto(A,t-1.5,340)}},
 // 3. agachando
@@ -66,8 +66,8 @@ const cenas=[
 // 10. pergunta 2: trocaram de lugar
 {quem:'narrador',fala:'E agora, quem está no alto?',pausa:2.8,sons:[['pop',.2]],desenha(A,t,e){mar(A,t);juntos(A,t,e,{});if(!e.falando&&t>1)A.texto('QUEM É?',540,420,185*(1+S(t*5)*.03),'#ffd23f')}},
 // 11. o siri! e o jogo de subir e descer
-{quem:'fuba',fala:'É o siri! Para cima! Agora, para baixo!',pausa:2.85,sons:[['plim',.2],['vup',1.3],['vup',2.9]],desenha(A,t,e){mar(A,t);const D=dv(e,2.85),a=D*.36,b=D*.73,u=t-D-.3;let k=t<a?0:t<b?A.suave((t-a)/.35):A.lerp(1,-1,A.suave((t-b)/.4)),up=t>=a&&t<b,t0=up?a:b;if(u>0){const i=Math.min(1,Math.floor(u/1.2)),q=u-i*1.2;up=i%2===0;t0=D+.3+i*1.2;k=A.lerp(up?-1:1,up?1:-1,A.suave(q/.35))}turma(A,t,e,k,'fuba',1470,.66);
- tito(A,270,1800,.72,{t,garras:-k*1.1,emocao:'rindo',pulo:Math.max(0,k)*30});gigi(A,800,1815,.56,{t,senta:Math.max(0,-k)*1.1,asa:A.lerp(.9,-1.05,(k+1)/2),emocao:'rindo'});
+{quem:'fuba',fala:'É ele, o siri! Para cima! Agora, para baixo!',pausa:2.6,sons:[['plim',1.65],['vup',2.25],['vup',4.25]],desenha(A,t,e){mar(A,t);const D=dv(e,2.6),a=D*.42,b=D*.81,u=t-D-.3;let k=t<a?0:t<b?A.suave((t-a)/.35):A.lerp(1,-1,A.suave((t-b)/.4)),up=t>=a&&t<b,t0=up?a:b;if(u>0){const i=Math.min(1,Math.floor(u/1.2)),q=u-i*1.2;up=i%2===0;t0=D+.3+i*1.2;k=A.lerp(up?-1:1,up?1:-1,A.suave(q/.35))}turma(A,t,e,k,'fuba',1470,.66);
+ monte(A,270,1820,200,230);tito(A,270,1626,.72,{t,semSombra:true,garras:-k*1.1,emocao:'rindo',pulo:Math.max(0,k)*30});gigi(A,800,1815,.56,{t,senta:Math.max(0,-k)*1.1,asa:A.lerp(.9,-1.05,(k+1)/2),emocao:'rindo'});
  if(t>=a){if(up)A.texto('CIMA!',540,A.lerp(620,380,A.suave((t-t0)/.3)),200,'#ffe45e');else A.texto('BAIXO!',540,A.lerp(520,760,A.suave((t-t0)/.3)),200,'#ff9d7a')}}},
 // 12. escorrega e os dois se encontram
 {quem:'siri',fala:'Ser alto é bom, ser baixo também!',min:4.6,pausa:1.8,sons:[['pop',.2],['vup',2.4],['tum',3.2],['plim',3.3]],desenha(A,t,e){mar(A,t);const f=t>3.3;if(f)A.confete(t,34);juntos(A,t,e,{desce:cl((t-2.4)/.85),festa:f});if(f)A.texto('FIM!',540,420,210*A.quica((t-3.3)/.6),'#ffd23f')}}];

@@ -21,3 +21,13 @@
 | 18 | Afunda ou boia? | ciência simples | testam objetos numa bacia; o pato de brinquedo mergulha e volta |
 | 19 | A corrida da preguiça | ritmo lento e rápido | corrida com uma preguiça que chega... no dia seguinte |
 | 20 | Guarda-brinquedos | rotina | arrumam o quarto e guardam o Jajá junto sem querer |
+| 21 | O bocejo que pega | humor, sono | o bocejo passa por todos até a lua |
+| 22 | De quem são as pegadas? | adivinhação por formato | as pegadas são deles mesmos; tartaruguinha atrás |
+| 23 | O balde furado do Jajá | causa e efeito | o balde furado vira regador |
+| 24 | Conta as conchas de 1 a 6 | contar | uma concha anda: é um caranguejo |
+| 25 | A sombra do Jajá | ciência simples, humor | foge da própria sombra e dança com ela |
+| 26 | Castelo de areia | recomeçar | a onda desmancha; Fubá de chapéu de areia |
+| 27 | Fantasminha na praia? | rotina, protetor solar | branquinhos, não se reconhecem; Vovó Tita |
+| 28 | Alto ou baixo? | opostos e movimento | siri e gaivota querem trocar de lugar |
+| 29 | O picolé apressado do Fubá | ciência simples | derrete antes da mordida e vira suco |
+| 30 | O som da concha | escutar e imaginar | o ronco vem da barriga do Jajá |

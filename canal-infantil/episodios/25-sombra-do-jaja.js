@@ -56,10 +56,10 @@ const cenas=[
 {quem:'jaja',fala:'Oba! A minha sombra sumiu!',min:3.4,pausa:.6,sons:[['vup',.1],['plim',1.1],['boing',2.2]],desenha(A,t,e){praca(A,t);const q=sv(t/1);
  turma(A,0,[['jaja',mix(900,X,q),Y,.85,{t,boca:e.boca,andar:t<1,vira:t<1,olharX:t<1?.8:S(t*3)*.6,olharY:t>1?.8:.2,braco:t<1?-.4:-.7+S(t*6)*.25,emocao:t>2.2?'rindo':'feliz',pulo:t>2.1?abs(S((t-2.1)*6))*26:0}]],sombraGS,()=>guardaSol(A))}},
 // 8. pergunta
-{quem:'narrador',fala:'Onde a sombra do Jajá se escondeu?',pausa:2.6,sons:[['pop',.1]],desenha(A,t,e){praca(A,t+4);turma(A,0,[['jaja',X,Y,.85,{t,olharX:S(t*1.7),olharY:.9,braco:[.5,.5],giro:S(t*1.7)*.05}]],sombraGS,()=>guardaSol(A));if(!e.falando&&t>1)A.texto('ONDE?',800,690,150*(1+S(t*5)*.03),'#ffd23f')}},
+{quem:'narrador',fala:'Onde a sombra do Jajá se escondeu?',pausa:2.6,sons:[['pop',.1]],desenha(A,t,e){praca(A,t+4);turma(A,0,[['jaja',X,Y,.85,{t,olharX:S(t*1.7),olharY:.9,braco:[.5,.5],giro:S(t*1.7)*.05}]],sombraGS,()=>guardaSol(A));if(!e.falando&&t>1)A.texto('ONDE?',775,690,134*(1+S(t*5)*.03),'#ffd23f')}},
 // 9. ele sai e ela reaparece
 {quem:'pipa',fala:'Na sombra do guarda-sol! Olhe só!',min:4.1,pausa:.95,sons:[['pop',.1],['vup',1.9],['boing',2.8]],desenha(A,t,e){praca(A,t+9);const q=sv((t-1.7)/1.1),an=t>1.7&&t<2.8,p=t>2.85&&t<3.4?S((t-2.85)/.55*PI)*90:0;
- turma(A,0,[['pipa',125,1250,.56,{t,boca:e.boca,olharX:.8,olharY:.5,braco:[.7,-.1+S(t*6)*.2]}],['jaja',mix(X+20,860,q),Y,.85,{t:t+2,andar:an,pulo:p,olharX:t<1.7?-.7:-.5,olharY:t>2.8?1:.2,emocao:t>2.8?'surpreso':'feliz',braco:t>2.8?-.6:.5}]],sombraGS,()=>guardaSol(A))}},
+ turma(A,0,[['pipa',190,1250,.47,{t,boca:e.boca,olharX:.8,olharY:.5,braco:[.7,-.1+S(t*6)*.2]}],['jaja',mix(X+20,860,q),Y,.85,{t:t+2,andar:an,pulo:p,olharX:t<1.7?-.7:-.5,olharY:t>2.8?1:.2,emocao:t>2.8?'surpreso':'feliz',braco:t>2.8?-.6:.5}]],sombraGS,()=>guardaSol(A))}},
 // 10. ela copia tudo: brincadeira com a criança
 {quem:'jaja',fala:'Ela copia tudo! Copie também!',pausa:2.5,sons:[['pop',.2],['boing',2.3],['boing',3.1],['boing',3.9],['boing',4.7],['boing',5.5]],desenha(A,t,e){praca(A,t);const m=t<2.2?0:1+(((t-2.2)/.8)|0)%4,u=A.quica(((t-2.2)%.8)/.4),b=[[.4,-.4+S(t*7)*.3],[-.75,-.75],[-.75,.75],[.75,-.75],[0,0]][m];
  turma(A,0,[['jaja',640,1240,1.02,{t,boca:e.boca,braco:b,giro:[0,0,.12,-.12,0][m],pulo:m?S(cl(((t-2.2)%.8)/.35)*PI)*45:0,emocao:m?'rindo':'feliz',olharY:m?0:.3}]]);if(m)A.texto('COPIE!',540,430,180*(1+.05*(1-cl(u))),'#a8f07a')}},
@@ -68,10 +68,10 @@ const cenas=[
 // 12. ele se acha comprido
 {quem:'jaja',fala:'Nossa! Como eu fiquei comprido!',min:3.4,pausa:.6,sons:[['pop',.2],['boing',1.9]],desenha(A,t,e){praca(A,t+4,1);const k=A.quica((t-1.8)/.6);turma(A,1,[['jaja',780,1200,.88,{t,boca:e.boca,olharX:-.7,olharY:t<1.8?.8:0,braco:[mix(.4,-.85,k),mix(.4,-.85,k)],giro:t>2?S(t*5)*.05:0,emocao:'feliz'}]])}},
 // 13. dança com todo mundo
-{quem:'narrador',fala:'Agora, dance com a sua sombra!',pausa:2.85,sons:[['plim',.1],['tum',2.1],['pop',2.4],['tum',2.7],['pop',3],['tum',3.3],['pop',3.6],['tum',3.9],['pop',4.2],['tum',4.5],['pop',4.8]],desenha(A,t,e){praca(A,t+8,1);turma(A,1,[['pipa',185,1170,.64,danca(t,1)],['jaja',550,1230,.76,danca(t)],['fuba',885,1170,.64,danca(t,2)]]);if(!e.falando&&t>1)A.texto('DANCE!',480,430,190*(1+S(t*10.4)*.04),'#ff9fc4')}},
+{quem:'narrador',fala:'Agora, dance com a sua sombra!',pausa:2.85,sons:[['plim',.1],['tum',2.1],['pop',2.4],['tum',2.7],['pop',3],['tum',3.3],['pop',3.6],['tum',3.9],['pop',4.2],['tum',4.5],['pop',4.8]],desenha(A,t,e){praca(A,t+8,1);turma(A,1,[['pipa',320,1180,.56,danca(t,1)],['jaja',620,1230,.68,danca(t)],['fuba',905,1180,.56,danca(t,2)]]);if(!e.falando&&t>1)A.texto('DANCE!',480,430,190*(1+S(t*10.4)*.04),'#ff9fc4')}},
 // 14. tchau: o sol se põe e a sombra vai embora com ele
 {quem:'jaja',fala:'Tchau, sombra! Até amanhã!',min:4.6,pausa:1.4,sons:[['pop',.2],['plim',3.2]],desenha(A,t,e){const h=1+sv((t-1)/3.2)*.95;praca(A,t+12,h);const f=t>3.2;
- turma(A,h,[['jaja',720,1240,1,{t,boca:e.boca,olharX:-.5,olharY:.7,braco:[-.85+S(t*8)*.35,.6],emocao:f?'rindo':'feliz'}]]);if(f)A.texto('FIM!',480,430,210*A.quica((t-3.2)/.6),'#ffd23f')}}];
+ turma(A,h,[['jaja',700,1200,.85,{t,boca:e.boca,olharX:-.5,olharY:.7,braco:[-.85+S(t*8)*.35,.6],emocao:f?'rindo':'feliz'}]]);if(f)A.texto('FIM!',480,430,210*A.quica((t-3.2)/.6),'#ffd23f')}}];
 module.exports={titulo:'A sombra do Jajá 🐊',
 descricao:'O Jajá descobriu a própria sombra e tentou fugir dela! Correu, andou na ponta dos pés e foi para o guarda-sol, mas ela copia tudo. Chame um adulto, procure a sua sombra no chão e dance com ela.\n#desenhoinfantil #sombra #turmadofubá',
 capa:{texto:'QUE SOMBRA!',t:1.72},musica:{bpm:116,tom:62,melodia:[0,null,3,null,7,null,3,null,5,7,8,7,5,null,2,null,0,null,3,null,7,null,10,null,8,7,5,2,0,null,null,null],baixo:[0,0,5,7,0,8,5,7]},cenas};

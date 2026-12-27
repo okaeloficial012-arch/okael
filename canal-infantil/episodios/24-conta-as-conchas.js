@@ -60,7 +60,7 @@ const cenas=[
 // 8. quem mora ali?
 {quem:'narrador',fala:'Quem será que mora aí dentro?',pausa:2.8,sons:[['pop',.1],['boing',2.8]],desenha(A,t,e){perto(A,t,{olharX:.0});const m=S(t*9)*.02*(t%1.6<.5);casa(A,m);const s=3.4,cx=490+39*s,cy=1660-35*s;if(t%2.2>.16)for(const q of[-21,21]){A.circulo(cx+q,cy-8,17,'#fff',0);A.circulo(cx+q+S(t*1.7)*5,cy-8,9,L,0)}if(!e.falando&&t>1)A.texto('QUEM É?',540,440,170*(1+S(t*5)*.03),'#ffd23f')}},
 // 9. o eremita
-{quem:'narrador',fala:'É um caranguejo eremita bem simpático!',min:3.9,pausa:.8,sons:[['boing',.35],['plim',.7],['pop',2.6]],desenha(A,t,e){perto(A,t,{s:t<1.5?'surpreso':'rindo',pulo:t>1.5});const q=A.quica((t-.3)/.7);eremita(A,480,1660,3.4,{t:t+.3,sai:cl(q,0,1.08),garra:t>1?.6+S(t*8)*.5:.1,rindo:t>2.8,olharX:S(t*2)*.6,olharY:-.4});if(t>.9)A.texto('CARANGUEJO!',540,440,132*A.quica((t-.9)/.5),'#ffb08a')}},
+{quem:'narrador',fala:'É um carã guejo bem simpático!'/* grafia só para a voz não embolar */,min:3.9,pausa:.8,sons:[['boing',.35],['plim',.7],['pop',2.6]],desenha(A,t,e){perto(A,t,{s:t<1.5?'surpreso':'rindo',pulo:t>1.5});const q=A.quica((t-.3)/.7);eremita(A,480,1660,3.4,{t:t+.3,sai:cl(q,0,1.08),garra:t>1?.6+S(t*8)*.5:.1,rindo:t>2.8,olharX:S(t*2)*.6,olharY:-.4});if(t>.9)A.texto('CARANGUEJO!',540,440,132*A.quica((t-.9)/.5),'#ffb08a')}},
 // 10. ele fala
 {quem:'nico',fala:'Olá! Esta concha é a minha casa!',min:3.8,pausa:.5,sons:[['pop',.1]],desenha(A,t,e){perto(A,t+4,{});eremita(A,480,1660,3.4,{t:t+.3,sai:1,boca:e.boca,garra:.4+S(t*6)*.4,olharY:-.1,pulo:abs(S(t*5))*18})}},
 // 11. todos contam

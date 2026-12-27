@@ -98,3 +98,53 @@ Em todos: marcar "conteúdo para crianças".
 ## 20
 **Título:** Guarda-brinquedos: cadê o Jajá? 🧸
 **Descrição:** O quarto está uma bagunça! Ajude a turma a escolher o cesto certo para os blocos, as pelúcias e as bolas. Mas, na pressa, alguém foi guardado junto com os ursinhos. Será que você descobre quem? #desenhoinfantil #guardarbrinquedos #turmadofubá
+
+## 21
+**Título:** O bocejo que pega 🥱
+**Descrição:** O Fubá bocejou na praia e o bocejo saiu voando! Ele passa pelo Jajá, pela Pipa, pelo siri e vai subindo até o céu. Tente segurar o seu e depois boceje bem grande, com um adulto pertinho, na hora de descansar.
+#desenhoinfantil #bocejo #turmadofubá
+
+## 22
+**Título:** De quem são as pegadas? 👣
+**Descrição:** A turma achou pegadas misteriosas na areia. Uma tem garras, outra parece de passarinho, e uma é bem redonda. Olhe o formato, siga as pistas e descubra de quem são! Na praia de verdade, passeie sempre com um adulto.
+#desenhoinfantil #adivinhação #turmadofubá
+
+## 23
+**Título:** O balde furado do Jajá 🪣
+**Descrição:** O Jajá quer levar água para a florzinha da restinga, mas o balde sempre chega vazio. Ajude a descobrir por onde a água foge e veja no que o balde furado se transforma! Na praia e perto da água, brinque sempre com um adulto por perto.
+#desenhoinfantil #praia #turmadofubá
+
+## 24
+**Título:** Conta as conchas de 1 a 6 🐚
+**Descrição:** O Fubá achou seis conchas na praia, mas a conta não fecha: uma concha sai andando! Conte de 1 a 6 com a turma e descubra quem mora na concha roxa. Na praia, vá com um adulto e deixe as conchas na areia, porque elas podem ser a casa de alguém.
+#desenhoinfantil #contar #turmadofubá
+
+## 25
+**Título:** A sombra do Jajá 🐊
+**Descrição:** O Jajá descobriu a própria sombra e tentou fugir dela! Correu, andou na ponta dos pés e foi para o guarda-sol, mas ela copia tudo. Chame um adulto, procure a sua sombra no chão e dance com ela.
+#desenhoinfantil #sombra #turmadofubá
+
+## 26
+**Título:** Castelo de areia 🏖️
+**Descrição:** Uma torre redonda, uma quadrada e uma pontuda viram um castelo só. A onda mansa desmancha tudo, a turma ri e faz outro, agora com um caminho para a água passar. Na praia, brinque na areia sempre com um adulto por perto.
+#desenhoinfantil #praia #turmadofubá
+
+## 27
+**Título:** Fantasminha na praia? 🧴
+**Descrição:** Saiu creme demais do frasco, e o Fubá e o Jajá ficaram tão branquinhos que um não reconheceu o outro! Ajude a Vovó Tita a achar onde ainda falta espalhar o protetor. Na praia, quem passa o protetor solar é o adulto, sempre longe dos olhos.
+#desenhoinfantil #praia #turmadofubá
+
+## 28
+**Título:** Alto ou baixo? 🦀
+**Descrição:** A gaivota voa alto e o siri anda baixo, mas cada um queria estar no lugar do outro! Levante os braços e abaixe junto com a turma para descobrir quem está no alto. Na praia, brinque sempre com um adulto por perto.
+#desenhoinfantil #opostos #turmadofubá
+
+## 29
+**Título:** O picolé apressado do Fubá 🍓
+**Descrição:** O picolé de morango do Fubá derrete mais rápido do que ele consegue morder! Ele tenta a sombra, o abano e até virar de lado. Descubra por que o picolé derrete e chame um adulto para fazer o seu, de fruta, em casa.
+#desenhoinfantil #picolé #turmadofubá
+
+## 30
+**Título:** O som da concha 🐚
+**Descrição:** O Fubá achou uma concha enorme na praia e cada um imagina um som diferente: o mar, uma festa, um trator... Faça silêncio, escute e descubra de onde vem o ronco! Na praia, fique sempre perto de um adulto.
+#desenhoinfantil #praia #turmadofubá
