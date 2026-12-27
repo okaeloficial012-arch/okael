@@ -21,3 +21,9 @@ Voz neural Piper `cadu` (pt_BR, dados CC0), com um tom por personagem. Falas de 
 - `personagem('fuba')` sempre tem uma laranja na cabeça.
 - Duração 45 a 58 s. Rode `python3 conferir.py NOME` (com HF_HUB_OFFLINE=1) até dar OK.
 - Preencha `titulo` (até 40 caracteres com emoji) e `descricao` (2 ou 3 frases honestas, mais 3 hashtags) no episódio.
+- A vez da criança dura de 2,5 a 3,5 s de verdade, também quando ela canta, bate palma ou imita.
+- Nada cai na cabeça de ninguém. Objeto em movimento passa por trás ou ao lado do rosto. Caudas, asas, bicos e braços ficam dentro da tela e não encostam no rosto do vizinho.
+- Água, mar, sol e cozinha: sempre com adulto citado na fala ou na descrição, só pés na areia molhada, ninguém nadando.
+- O que a fala descreve tem de bater com o desenho (cor, número, quem faz).
+- `titulo` só com a primeira palavra e nomes próprios em maiúscula, um emoji no fim, até 40 caracteres. `descricao` termina com as hashtags em outra linha.
+- Rode cada render em comando de menos de 2 minutos, no máximo 1 por vez por produtor.
