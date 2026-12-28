@@ -27,3 +27,8 @@ Voz neural Piper `cadu` (pt_BR, dados CC0), com um tom por personagem. Falas de 
 - O que a fala descreve tem de bater com o desenho (cor, número, quem faz).
 - `titulo` só com a primeira palavra e nomes próprios em maiúscula, um emoji no fim, até 40 caracteres. `descricao` termina com as hashtags em outra linha.
 - Rode cada render em comando de menos de 2 minutos, no máximo 1 por vez por produtor.
+- Surpresa final: não repita no mesmo lote o mesmo bicho ou truque. Se a pauta já deu um final, use esse.
+- Quando a fala diz onde alguém está (no alto, atrás, dentro), o desenho mantém essa posição durante a fala toda.
+- Quem anda sobre a própria trilha olha para a frente do caminho, nunca de volta para ela.
+- Palavras que a voz embola: siri, gaivota, caranguejo, areia, Oba, palito, dragão. Prefira outra palavra ou frase e confira na transcrição.
+- Texto grande na tela entre x=80 e x=1000.
