@@ -148,3 +148,53 @@ Em todos: marcar "conteúdo para crianças".
 **Título:** O som da concha 🐚
 **Descrição:** O Fubá achou uma concha enorme na praia e cada um imagina um som diferente: o mar, uma festa, um trator... Faça silêncio, escute e descubra de onde vem o ronco! Na praia, fique sempre perto de um adulto.
 #desenhoinfantil #praia #turmadofubá
+
+## 31
+**Título:** A corrida de gotinhas 🌧️
+**Descrição:** Num dia de chuva, a turma olha a janela e torce por três gotinhas: a vermelha, a amarela e a roxa. Escolha a sua e chame bem alto para ela descer! No fim, a corrida tem uma surpresa. Em dia de chuva, olhe a janela fechada com um adulto por perto.
+#desenhoinfantil #chuva #turmadofubá
+
+## 32
+**Título:** Tem outro Fubá na poça? 💦
+**Descrição:** Depois da chuva, o Fubá encontra um amigo que imita tudo o que ele faz. Quem será? Responda às perguntas, faça a sua careta e procure o seu reflexo numa poça bem rasinha, sempre com um adulto por perto.
+#desenhoinfantil #reflexo #turmadofubá
+
+## 33
+**Título:** O guarda-chuva de todos ☔
+**Descrição:** Começou uma chuvinha leve, e o Fubá tem um guarda-chuva bem grande. A cada amigo que chega, responda com a gente: cabe mais um? No final, conte as dez formiguinhas em fila. Em dia de chuva, brinque sempre com um adulto por perto.
+#desenhoinfantil #amizade #turmadofubá
+
+## 34
+**Título:** As botas trocadas do Jajá 🥾
+**Descrição:** O Jajá calçou as botas nos pés trocados e só anda torto, em círculos! Ajude a achar o par e o lado certo: o coração só fica inteiro quando cada bota está no pé dela. E a Pipa? Ela inventou outro jeito de usar botas.
+#desenhoinfantil #aprenderbrincando #turmadofubá
+
+## 35
+**Título:** A minhoca passeadora 🌈
+**Descrição:** Depois da chuva, chegou uma minhoca tão comprida que o rabinho ainda está vindo! Siga o corpo dela pela árvore e pelas pedras e ajude a turma a achar a ponta. No jardim de verdade, olhe as minhocas com carinho, sem puxar, e com um adulto por perto.
+#desenhoinfantil #natureza #turmadofubá
+
+## 36
+**Título:** A sopa de todos 🥕
+**Descrição:** A sopa de faz de conta começou só com água e pedrinhas de brinquedo. Diga o nome de cada legume e veja a panela ficar colorida, porque todos ajudaram! É tudo brincadeira: pedrinha e brinquedo não se comem, e na cozinha de verdade só com um adulto junto.
+#desenhoinfantil #legumes #turmadofubá
+
+## 37
+**Título:** O sapinho que canta diferente 🐸
+**Descrição:** O sapinho canta de um jeito só dele e ficou com vergonha. Ele tentou cantar igual ao passarinho e ao grilo, até a turma descobrir que faltava justamente o som dele na música! Cante junto no lugar vazio. Perto de rio ou lagoa, fique sempre com um adulto.
+#desenhoinfantil #música #turmadofubá
+
+## 38
+**Título:** O barquinho de papel do Fubá ⛵
+**Descrição:** A folha vira telhadinho, vira chapéu e vira barquinho! Adivinhe cada dobra com a turma. Só que o Jajá gostou tanto do chapéu que não quer devolver. Para brincar com o barquinho na bacia, use só um pouquinho de água e fique sempre com um adulto por perto.
+#desenhoinfantil #dobradura #turmadofubá
+
+## 39
+**Título:** Que cheiro é esse? 👃
+**Descrição:** Depois da chuva, a turma fecha os olhos e tenta adivinhar cada cheiro com duas pistas. Responda antes deles, mas prepare o nariz: o último cheiro é bem esquisito! No bolo da história, quem cuida do forno é a Vovó Tita, que é adulta.
+#desenhoinfantil #adivinhação #turmadofubá
+
+## 40
+**Título:** O arco-íris de giz da turma 🌈
+**Descrição:** Depois da chuva, a turma pinta um arco-íris de giz no chão, uma cor por vez, de 1 a 7. Ajude a dizer a próxima cor e descubra o que aparece no céu, do lado oposto ao sol! Para brincar de giz em casa, chame um adulto e escolha um lugar longe dos carros.
+#desenhoinfantil #cores #turmadofubá

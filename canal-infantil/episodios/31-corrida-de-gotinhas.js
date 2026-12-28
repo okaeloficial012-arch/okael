@@ -86,7 +86,7 @@ const cenas=[
 // 8. a folha vira escorregador
 {quem:'pipa',fala:'A roxa vai escorregar na folhinha!',min:3.5,pausa:.9,sons:[['pop',1.05],['vup',1.4],['boing',2.8]],desenha(A,t,e){const p=e.p;perto(A,t,3+p,600,780,[{emo:'dorme',rot:.12},{olharX:1},{emo:p>.3&&p<.8?'ri':'feliz',rot:p>.3&&p<.72?-.3:0}],'pipa',{boca:e.boca,olharX:-(pos(2,3+p)[0]-760)/100*.8,braco:p>.3?-.7:.4,emocao:p>.8?'rindo':'feliz'})}},
 // 9. torcida
-{quem:'narrador',fala:'Chame bem alto: desce, gotinha!',pausa:2.8,sons:[['tum',.2]],desenha(A,t,e){const g=!e.falando&&t>1,f=g?S(t*30)*4:0;plano(A,t,4,[{emo:g?'feliz':'dorme',rot:g?0:.12,dx:f,ly:g?1:0},{dx:-f,lx:-.6,ly:g?1:0},{dx:f,ly:g?1:0}],{todos:g?{...torce(t),boca:.35+.35*S(t*9)}:{}});if(g)A.texto('DESCE, GOTINHA!',540,275,122*(1+S(t*9)*.04),'#ffd23f')}},
+{quem:'narrador',fala:'Chame a gotinha bem alto: desce!',pausa:2.8,sons:[['tum',.2]],desenha(A,t,e){const g=!e.falando&&t>1,f=g?S(t*30)*4:0;plano(A,t,4,[{emo:g?'feliz':'dorme',rot:g?0:.12,dx:f,ly:g?1:0},{dx:-f,lx:-.6,ly:g?1:0},{dx:f,ly:g?1:0}],{todos:g?{...torce(t),boca:.35+.35*S(t*9)}:{}});if(g)A.texto('DESCE, GOTINHA!',540,275,122*(1+S(t*9)*.04),'#ffd23f')}},
 // 10. pergunta final
 {quem:'narrador',fala:'Quem você acha que vai ganhar?',pausa:2.6,sons:[['vup',.4]],desenha(A,t,e){const p=e.p;cam(A,1.25,540,900,880,()=>{sala(A,t,5+p);folha(A,FOL[0],FOL[1],.86,FOL[2]);gotas(A,t,5+p,[{emo:'feliz',lx:p>.5?1:0},{lx:p>.5?-1:0},{lx:p>.6?-1:0}])});[['jaja',190,.74],['pipa',890,.74],['fuba',580,.74]].forEach(([n,x,s],i)=>A.personagem(n,x,1890,s,{t:t+i,vira:n==='jaja',olharY:-1,braco:.3+S(t*8+i)*.2,pulo:abs(S(t*4+i))*12}));if(!e.falando&&t>1)A.texto('QUEM GANHA?',540,315,130*(1+S(t*5)*.03),'#ffd23f')}},
 // 11. juntas!
@@ -98,5 +98,5 @@ const cenas=[
 // 14. gotona de cabinho verde: igual à laranja do Fubá
 {quem:'fuba',fala:'Agora parece a minha laranja!',min:3.7,pausa:1.2,sons:[['plim',.2],['plim',2.45]],desenha(A,t,e){const f=t>2.4;sala(A,t,8.999);if(f)A.confete(t,40);gotas(A,t,8.999,[{},{},{emo:'ri',lx:-1,dy:f?-abs(S(t*6))*26:0},{emo:'ri'}]);folha(A,...folhaFim(.999));turma(A,t,{todos:f?{...torce(t),emocao:'rindo'}:{olharX:.1,braco:.3},fuba:{boca:e.boca,emocao:!e.falando&&f?'rindo':'feliz',braco:f?-.8:[.5,-1.1+S(t*8)*.12],pulo:f?abs(S(t*6))*26:0}});if(f)A.texto('FIM!',540,275,190*A.quica((t-2.4)/.5),'#ffd23f')}}];
 module.exports={titulo:'A corrida de gotinhas 🌧️',
-descricao:'Num dia de chuva, a turma olha a janela e torce por três gotinhas: a vermelha, a amarela e a roxa. Escolha a sua e chame bem alto para ela descer! No fim, a corrida tem uma surpresa.\n#desenhoinfantil #chuva #turmadofubá',
+descricao:'Num dia de chuva, a turma olha a janela e torce por três gotinhas: a vermelha, a amarela e a roxa. Escolha a sua e chame bem alto para ela descer! No fim, a corrida tem uma surpresa. Em dia de chuva, olhe a janela fechada com um adulto por perto.\n#desenhoinfantil #chuva #turmadofubá',
 capa:{texto:'QUAL GANHA?',t:40.2},musica:{bpm:122,tom:60,melodia:[7,null,4,7,9,null,7,null,5,4,2,null,4,null,null,null,7,null,4,7,11,null,9,null,7,5,2,4,0,null,null,null],baixo:[0,5,7,0,0,9,7,0]},cenas};

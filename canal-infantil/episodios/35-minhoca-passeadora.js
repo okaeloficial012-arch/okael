@@ -5,8 +5,8 @@ const tx=(A,s,x,y,tam,cor)=>A.texto(s,x,y,tam,cor,870);
 const chuvinha=(A,x,y,t,i)=>{const q=mod(t*.9+i*.37,1.6);if(q<1)A.elipse(x,lp(y,y+150,q*q),5,9,'#7fd0f2',0)};
 // quintal depois da chuva. rola>0: a câmera anda para a direita
 function quintal(A,t,rola=0){const c=A.c,g=c.createLinearGradient(0,0,0,1100);g.addColorStop(0,'#8fd3f5');g.addColorStop(1,'#eefbf4');c.fillStyle=g;c.fillRect(0,0,1080,1920);
- A.grupo(890,250,1,t*.15,()=>{for(let i=0;i<12;i++){c.rotate(PI/6);A.caixa(-11,120,22,46,11,'#ffc93c',0)}});A.circulo(890,250,98,'#ffd95a',0);
- c.save();c.globalAlpha=.55;['#ff7d86','#ffb057','#ffe36b','#86d982','#6fc3f5','#b795f2'].forEach((k,i)=>{c.beginPath();c.arc(430,1120,640-i*30,PI,2*PI);c.strokeStyle=k;c.lineWidth=31;c.stroke()});c.restore();
+ // sem sol no quadro: arco-íris só aparece do lado oposto ao sol
+ c.save();c.globalAlpha=.55;['#ff7d86','#ffb057','#ffe36b','#86d982','#6fc3f5','#6f83dc','#b795f2'].forEach((k,i)=>{c.beginPath();c.arc(430,1120,640-i*30,PI,2*PI);c.strokeStyle=k;c.lineWidth=31;c.stroke()});c.restore();
  for(const[x,y,s,v]of[[180,300,.9,14],[700,560,.6,9]])A.grupo(mod(t*v+x-rola*.05,1400)-160,y,s,0,()=>{c.fillStyle='#fff';c.beginPath();c.arc(-70,10,50,0,7);c.arc(0,-20,70,0,7);c.arc(75,10,52,0,7);c.fill();c.fillRect(-75,5,150,57)});
  const faixa=(y,h,k,f,p,d)=>{c.beginPath();c.moveTo(0,1920);for(let x=0;x<=1080;x+=20)c.lineTo(x,y+S((x+rola*p)/d+f)*h);c.lineTo(1080,1920);c.fillStyle=k;c.fill()};
  faixa(930,45,'#b4e39a',1,.15,230);
@@ -61,11 +61,11 @@ function encontro(A,t,o){quintal(A,t+3,-900);A.personagem('jaja',190,1290,.6,{t,
 const cenas=[
 // 1. gancho: a cabeça chega
 {quem:'minhoca',fala:'Olá, turma! A chuva passou e eu vim passear!',min:4.4,sons:[['vup',0],['boing',1.9]],desenha(A,t,e){quintal(A,t);const q=su((t+.45)/2.3),hx=lp(-60,800,q);const olha=cl((hx-540)/300,-1,1);
- A.personagem('jaja',190,1450,.72,{t,olharX:olha>0?.8:-.4,olharY:.8,emocao:t>1.9?'surpreso':'feliz',braco:.5});A.personagem('fuba',525,1400,.78,{t:t+1,olharX:olha*.8,olharY:.8,emocao:'feliz',braco:t>1.9?-.5+S(t*8)*.2:.6});A.personagem('pipa',885,1450,.7,{t:t+2,vira:true,olharX:-olha*.7,olharY:.8});
+ A.personagem('jaja',190,1450,.72,{t,olharX:olha>0?.8:-.4,olharY:.8,emocao:t>1.9?'surpreso':'feliz',braco:.5});A.personagem('fuba',525,1400,.78,{t:t+1,olharX:olha*.8,olharY:.8,emocao:'feliz',braco:t>1.9?-.5+S(t*8)*.2:.6});A.personagem('pipa',905,1450,.7,{t:t+2,vira:true,olharX:-olha*.7,olharY:.8});
  corpo(A,erguida(hx),{r:47,t,v:q<1?380:120,livre:90});cabeca(A,hx+4,chao(hx)-190+abs(S(t*6))*-10,86,{t,boca:e.boca,ol:[-.2,-.7],giro:S(t*3)*.07})}},
 // 2. o corpo não acaba
 {quem:'fuba',fala:'Que minhoca comprida! Cadê o rabinho dela?',pausa:.6,sons:[['pop',.1],['boing',2.4]],desenha(A,t,e){quintal(A,t+4);const o=S(t*2.6);
- A.personagem('pipa',200,1440,.7,{t:t+2,olharX:o*.8,olharY:.8});A.personagem('jaja',885,1440,.72,{t,olharX:o*.8,olharY:.8,emocao:'surpreso'});A.personagem('fuba',540,1430,.95,{t,boca:e.boca,olharX:o*.9,olharY:.7,braco:t>2.2?-.3:.5,giro:o*.04});
+ A.personagem('pipa',200,1440,.7,{t:t+2,olharX:o*.8,olharY:.8});A.personagem('jaja',885,1440,.72,{t,olharX:o*.8,olharY:.8,emocao:'surpreso'});A.personagem('fuba',540,1430,.82,{t,boca:e.boca,olharX:o*.9,olharY:.7,braco:t>2.2?-1.1:.95,giro:o*.04});
  corpo(A,u=>{const x=lp(1160,-100,u);return[x,chao(x)-10-60*Math.pow(cl(S(x/170+t*1.5)),2)]},{r:50,t,v:430});if(t>2.3)tx(A,'CADÊ O RABINHO?',540,440,125*A.quica((t-2.3)/.5),'#ffd23f')}},
 // 3. o corpo vem lá do morro
 {quem:'minhoca',fala:'O meu rabinho ainda está vindo!',min:3.6,sons:[['pop',.1],['plim',2]],desenha(A,t,e){quintal(A,t+8);const y=1330+S(t*2)*8;
@@ -97,7 +97,7 @@ const cenas=[
 {quem:'minhoca',fala:'Então eu sou a minha melhor amiga!',min:4.7,sons:[['plim',.2],['plim',2.45],['boing',3]],desenha(A,t,e){const f=su((t-2)/.5);roda(A,t+6,e,{conf:t>2.4,emo:'rindo',junta:f,pulo:t>2.4?abs(S(t*6))*26:0,cab:{boca:e.boca,ol:[.7,-.2],emo:t>2.3?'rindo':'feliz'}});if(t>2.1)for(let i=0;i<3;i++){const q=mod(t*.55+i/3,1);A.c.save();A.c.globalAlpha=cl((1-q)*3);coracao(A,560+(i-1)*70+S(t*3+i)*14,1400-q*150,.65*cl(q*5));A.c.restore()}if(t>2.7)tx(A,'FIM!',540,440,210*A.quica((t-2.7)/.6),'#ffd23f')}}];
 function trio(A,t,o,b=0){A.personagem('jaja',190,1150,.62,{...o,t});A.personagem('pipa',890,1150,.62,{...o,t:t+2,vira:true,olharX:-(o.olharX||0)});A.personagem('fuba',540,1110,.66,{...o,t:t+1,boca:b})}
 function roda(A,t,e,o){quintal(A,t+40,-1900);if(o.conf)A.confete(t,34);const j=o.junta||0,x1=lp(395,452,j),x2=lp(700,640,j),bal=S(t*5)*10*(1+j);anel(A,t,x1,x2,{v:o.v||0,inc:j*18+bal,y2:-10});
- A.personagem('jaja',285,1440,.6,{t,emocao:o.emo,olharX:.5,olharY:.8,pulo:o.pulo||0});A.personagem('pipa',800,1440,.6,{t:t+2,vira:true,emocao:o.emo,olharX:.5,olharY:.8,pulo:o.pulo||0});A.personagem('fuba',540,1405,.68,{t:t+1,boca:o.fuba||0,emocao:o.emo,olharY:.8,pulo:o.pulo||0,braco:o.conf?-.6:.5});
+ A.personagem('jaja',285,1440,.6,{t,emocao:o.emo,olharX:.5,olharY:.8,pulo:o.pulo||0});A.personagem('pipa',835,1440,.6,{t:t+2,vira:true,emocao:o.emo,olharX:.5,olharY:.8,pulo:o.pulo||0});A.personagem('fuba',540,1405,.68,{t:t+1,boca:o.fuba||0,emocao:o.emo,olharY:.8,pulo:o.pulo||0,braco:o.conf?-1.1:1});
  cabeca(A,x1,1555,84,{t,...o.cab,giro:.08*j+S(t*4)*.05})}
 module.exports={titulo:'A minhoca passeadora 🌈',
 descricao:'Depois da chuva, chegou uma minhoca tão comprida que o rabinho ainda está vindo! Siga o corpo dela pela árvore e pelas pedras e ajude a turma a achar a ponta. No jardim de verdade, olhe as minhocas com carinho, sem puxar, e com um adulto por perto.\n#desenhoinfantil #natureza #turmadofubá',

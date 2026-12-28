@@ -49,9 +49,10 @@ const arco=(a,b,q,h)=>[lp(a[0],b[0],q),lp(a[1],b[1],q)-S(q*PI)*h];
 const CORES=['#8fdcf5','#ffc36b','#ffd98a','#ff9cc4'];
 const COM=[['cenoura',2.5,.85,0],['batata',.3,.8,0],['beterraba',4.6,.75,.4]];
 // cena de resposta: quem joga, o legume voa, cai e a sopa muda de cor. n = quantos legumes já estão dentro
-function joga(A,t,e,q,leg,n,txt,cor){sala(A,t);const T0=1.05,T1=1.75,k=cl((t-T0)/(T1-T0)),l=q==='pipa'?-1:1,P=POS[q],gx=q==='jaja'?349:704,ini=[gx,930],o=i=>({olharX:q===i?(i==='pipa'?-.8:.8):(P[0]-POS[i][0])/500,olharY:t>T0?.7:.1,emocao:t>T1+.1&&!(q===i&&e.falando)?'rindo':'feliz',boca:q===i?e.boca:0,pulo:t>T1?abs(S((t-T1)*7))*22:0,braco:t>T1?-.5:.6});
- for(const i of['jaja','pipa','fuba'])boneco(A,i,t,o(i));const c0=CORES[n],c1=CORES[n+1],pr=su((t-T1)/.7);const D=COM.slice(0,n),h=t<T0?[ini[0],ini[1]+S(t*7)*10]:[lp(gx,gx+(gx<540?12:-8),k*k*k),lp(930,PY+30,k*k)-S(cl(k*2)*PI)*60];
- if(t<T0)mao(A,q,l,h[0],h[1]+(leg==='batata'?72:100));
+function joga(A,t,e,q,leg,n,txt,cor){sala(A,t);const T0=1.05,T1=1.75,k=cl((t-T0)/(T1-T0)),l=q==='pipa'?-1:1,P=POS[q],gx=q==='jaja'?349:712,DX=(q==='jaja'?35:-45)*su(t/.4),ini=[gx,930],o=i=>({dx:i==='fuba'?DX:0,olharX:q===i?(i==='pipa'?-.8:.8):(P[0]-POS[i][0])/500,olharY:t>T0?.7:.1,emocao:t>T1+.1&&!(q===i&&e.falando)?'rindo':'feliz',boca:q===i?e.boca:0,pulo:t>T1?abs(S((t-T1)*7))*22:0,braco:t>T1?-.5:.6});
+ const c0=CORES[n],c1=CORES[n+1],pr=su((t-T1)/.7);const D=COM.slice(0,n),h=t<T0?[ini[0],ini[1]+S(t*7)*10]:[lp(gx,gx+(gx<540?12:-20),k*k*k),lp(930,PY+30,k*k)-S(cl(k*2)*PI)*60];
+ const mo=()=>t<T0&&mao(A,q,l,h[0],h[1]+(leg==='batata'?72:100),{dx:q==='fuba'?DX:0});if(q==='pipa')mo();for(const i of['jaja','pipa','fuba'])boneco(A,i,t,o(i));if(q!=='pipa')mo(); // o braço da Pipa passa atrás do bico
+
  panela(A,t,{cor:mix(c0,c1,pr),dentro:t>T1?[...D,COM[n]]:D,meio:()=>{if(k<1){legume(A,leg,h[0],h[1],lp(.8,.5,k),k*.3*l)}}});if(k<1&&h[1]<PY-90)legume(A,leg,h[0],h[1],lp(.8,.5,k),k*.3*l);
  pinga(A,(t-T1)/.7,c0);if(t>.35)tx(A,txt,540,440,165*A.quica((t-.35)/.5),cor)}
 // cena de pergunta: de perto, o personagem mostra o legume
@@ -71,8 +72,8 @@ const cenas=[
  panela(A,t,{dentro:PED.filter((_,i)=>t<TT[i])});cesto(A,900,1740,()=>TT.forEach((T,i)=>{const k=cl((t-T)/.6);if(k>=1)pedrinha(A,900+(i-1)*62,1668-(i===1?16:0),.72,i)}));TT.forEach((T,i)=>{const k=cl((t-T)/.6);if(k>0&&k<1){const[x,y]=arco([PX+60,PY],[900+(i-1)*62,1655],k,150);pedrinha(A,x,y,.72,i,k*5)}});if(t>.6)tx(A,'NÃO SE COME!',540,440,150*A.quica((t-.6)/.5),'#ff9d9d')}},
 {quem:'narrador',fala:'Qual é este legume laranja?',pausa:2.7,sons:[['plim',.1]],desenha(A,t,e){mostra(A,t,e,'jaja','cenoura','QUAL É?')}},
 {quem:'jaja',fala:'É a cenoura! Ela é de brinquedo!',min:3.5,sons:[['plim',.35],['vup',1.05],['tum',1.75],['pop',1.8]],desenha(A,t,e){joga(A,t,e,'jaja','cenoura',0,'CENOURA!','#ffb45c')}},
-{quem:'narrador',fala:'Este parece uma pedra! O que é?',pausa:2.7,sons:[['plim',.1]],desenha(A,t,e){mostra(A,t,e,'pipa','batata','O QUE É?')}},
-{quem:'pipa',fala:'É a batata! Lá vai ela!',min:3.4,sons:[['plim',.35],['vup',1.05],['tum',1.75],['pop',1.8]],desenha(A,t,e){joga(A,t,e,'pipa','batata',1,'BATATA!','#f3cf8f')}},
+{quem:'narrador',fala:'Parece uma pedrinha, mas o que é?',pausa:2.7,sons:[['plim',.1]],desenha(A,t,e){mostra(A,t,e,'pipa','batata','O QUE É?')}},
+{quem:'pipa',fala:'É uma batata! Ela vai para a panela!',min:3.4,sons:[['plim',.35],['vup',1.05],['tum',1.75],['pop',1.8]],desenha(A,t,e){joga(A,t,e,'pipa','batata',1,'BATATA!','#f3cf8f')}},
 {quem:'narrador',fala:'E como se chama este legume roxo?',pausa:2.7,sons:[['plim',.1]],desenha(A,t,e){mostra(A,t,e,'fuba','beterraba','COMO SE CHAMA?')}},
 {quem:'fuba',fala:'Beterraba! Olhe, a sopa ficou rosa!',min:3.7,sons:[['plim',.35],['vup',1.05],['tum',1.75],['pop',1.8],['plim',2.3]],desenha(A,t,e){joga(A,t,e,'fuba','beterraba',2,'BETERRABA!','#ff9cc4')}},
 // 10. mexer
@@ -83,14 +84,14 @@ const cenas=[
 {quem:'pipa',fala:'Ficou linda porque todos ajudaram!',min:3.7,sons:[['plim',.2],['plim',1.9]],desenha(A,t,e){sala(A,t);if(t>1.7)A.confete(t,30);for(const i of['jaja','pipa','fuba'])boneco(A,i,t,{boca:i==='pipa'?e.boca:0,olharX:0,olharY:.1,emocao:i==='pipa'&&e.falando?'feliz':'rindo',braco:-.6+S(t*7)*.15,pulo:t>1.7?abs(S(t*6))*26:0});panela(A,t,{cor:CORES[3],dentro:COM});if(t>1.7)tx(A,'TODOS JUNTOS!',540,440,140*A.quica((t-1.7)/.5),'#ffd23f')}},
 // 12. o tempero do Jajá
 {quem:'jaja',fala:'Falta só o meu tempero secreto!',min:4.3,sons:[['pop',.1],['vup',2.4],['tum',3.05],['boing',3.15]],desenha(A,t,e){sala(A,t);const T0=2.4,T1=3.05,pg=su((t-1.4)/.4),k=cl((t-T0)/(T1-T0)),a=[170,1530-606*.74],m=[349,1010],h=t<T0?[lp(a[0],m[0],pg),lp(a[1],m[1],pg)-S(pg*PI)*40]:[lp(m[0],HX,k*k*k),lp(m[1],PY+40,k*k)-S(cl(k*2)*PI)*60];
- for(const i of['jaja','pipa','fuba'])boneco(A,i,t,{semChapeu:true,boca:i==='jaja'?e.boca:0,olharX:i==='jaja'?.8:t>1.5?-.7:-.5,olharY:t>T0?.8:.1,emocao:t>T1&&i!=='jaja'?'surpreso':i==='jaja'&&t>T1?'rindo':'feliz',braco:t>T1&&i!=='jaja'?-.7:.6});
+ for(const i of['jaja','pipa','fuba'])boneco(A,i,t,{semChapeu:true,dx:i==='fuba'?45*su(t/.5):0,boca:i==='jaja'?e.boca:0,olharX:i==='jaja'?.8:t>1.5?-.7:-.5,olharY:t>T0?.8:.1,emocao:t>T1&&i!=='jaja'?'surpreso':i==='jaja'&&t>T1?'rindo':'feliz',braco:t>T1&&i!=='jaja'?-.7:.6});
  if(t>.9&&t<T0)mao(A,'jaja',1,lp(330,h[0]+4,su((t-1.4)/.4)),lp(1330,h[1]+6,su((t-.9)/.5)));if(k<1&&h[1]<PY-60)chapeu(A,h[0],h[1],lp(.7,.62,k),k*.4);
  panela(A,t,{cor:CORES[3],dentro:COM,meio:()=>{if(k<1)chapeu(A,h[0],h[1],.62,k*.4);else chapeu(A,HX,PY+46-abs(S((t-T1)*5))*18*cl(1-(t-T1)),.7,S(t*3)*.1)}});pinga(A,(t-T1)/.7,CORES[3],10);if(t>T1+.1)tx(A,'PLOFT!',540,440,180*A.quica((t-T1-.1)/.5),'#ff9cc4')}},
 // 13. fim
-{quem:'fuba',fala:'Jajá, chapéu não é tempero!',min:4.6,sons:[['pop',.1],['vup',1.7],['boing',2.5],['plim',2.8]],desenha(A,t,e){sala(A,t);const f=t>2.5,q=cl((t-1.7)/.8);if(f)A.confete(t,36);const pj=f?abs(S(t*6))*24:0,gj=f?S(t*6)*.05:0;for(const i of['jaja','pipa','fuba'])boneco(A,i,t,{semChapeu:true,boca:i==='fuba'?e.boca:0,olharX:i==='fuba'?-.7:i==='jaja'?.5:-.7,olharY:i==='jaja'&&!f?.6:.1,emocao:f?'rindo':i==='jaja'?'surpreso':'feliz',braco:f?-.6:i==='fuba'?[.2,.7]:.6,pulo:pj,giro:i==='jaja'?gj:0});
+{quem:'fuba',fala:'Jajá, chapéu não é tempero!',min:4.6,sons:[['pop',.1],['vup',1.7],['boing',2.5],['plim',2.8]],desenha(A,t,e){sala(A,t);const f=t>2.5,q=cl((t-1.7)/.8);if(f)A.confete(t,36);const pj=f?abs(S(t*6))*24:0,gj=f?S(t*6)*.05:0;for(const i of['jaja','pipa','fuba'])boneco(A,i,t,{semChapeu:true,dx:i==='fuba'?45:0,boca:i==='fuba'?e.boca:0,olharX:i==='fuba'?-.7:i==='jaja'?.5:-.7,olharY:i==='jaja'&&!f?.6:.1,emocao:f?'rindo':i==='jaja'?'surpreso':'feliz',braco:f?-.6:i==='fuba'?[.2,.7]:.6,pulo:pj,giro:i==='jaja'?gj:0});
  const fim=[170+S(gj)*448,1530-C(gj)*448-pj],q1=su(q/.5),q2=su((q-.5)/.5),v=q<.5?[lp(HX,349,q1),lp(PY+40,950,q1)]:[lp(349,fim[0],q2),lp(950,fim[1],q2)-S(q2*PI)*50],K='#ff9cc4';panela(A,t,{cor:CORES[3],dentro:COM,meio:()=>{if(v[1]>PY-70)chapeu(A,v[0],v[1]+S(t*3)*5,.7,S(t*3)*.1,mix('#ffffff',K,t/1.6))}});if(v[1]<=PY-70)chapeu(A,v[0],v[1],.7,q<1?-S(q*PI)*.4:gj,K);if(q>=1)for(const d of[-1,1]){const g=mod(t*.9+d*.2,1);A.c.save();A.c.globalAlpha=1-g;A.circulo(170+d*150,1080+g*170,9,K,5);A.c.restore()}
  if(t>2.75)tx(A,'FIM!',540,440,210*A.quica((t-2.75)/.6),'#ffd23f')}}];
 function cesto(A,x,y,f){A.elipse(x,y-88,140,34,'#b0763f',9);f();const c=A.c;c.beginPath();c.moveTo(x-140,y-88);c.ellipse(x,y-88,140,34,0,PI,0,true);c.lineTo(x+108,y+8);c.quadraticCurveTo(x,y+34,x-108,y+8);c.closePath();c.fillStyle='#dca364';c.fill();c.strokeStyle=L;c.lineWidth=9;c.lineJoin='round';c.stroke();for(const q of[-70,0,70])A.linha([[x+q,y-46],[x+q*.85,y+10]],'#b0763f',7);A.linha([[x-122,y-26],[x,y-8],[x+122,y-26]],'#b0763f',7)}
 module.exports={titulo:'A sopa de todos 🥕',
 descricao:'A sopa de faz de conta começou só com água e pedrinhas de brinquedo. Diga o nome de cada legume e veja a panela ficar colorida, porque todos ajudaram! É tudo brincadeira: pedrinha e brinquedo não se comem, e na cozinha de verdade só com um adulto junto.\n#desenhoinfantil #legumes #turmadofubá',
-capa:{texto:'QUE SOPA!',t:50},musica:{bpm:112,tom:60,melodia:[0,4,7,null,9,null,7,null,5,9,12,null,7,null,null,null,5,null,9,5,4,null,7,4,2,4,5,2,0,null,null,null],baixo:[0,0,5,0,5,0,7,0]},cenas};
+capa:{texto:'QUE SOPA!',t:49.6},musica:{bpm:112,tom:60,melodia:[0,4,7,null,9,null,7,null,5,9,12,null,7,null,null,null,5,null,9,5,4,null,7,4,2,4,5,2,0,null,null,null],baixo:[0,0,5,0,5,0,7,0]},cenas};

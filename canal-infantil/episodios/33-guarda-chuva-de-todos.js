@@ -7,8 +7,8 @@ const ES=.76,HW=450,BY=-610,DH=250,CH=1480; // escala da turma, meia largura do 
 const cupula=x=>BY-DH*Math.sqrt(Math.max(0,1-(x/HW)**2));
 // ---- cenário: sol = 0 chuvinha .. 1 sol
 function parque(A,t,sol=0,dx=0){const c=A.c,g=c.createLinearGradient(0,0,0,1200);g.addColorStop(0,mix('#86aed2','#7fd3ff',sol));g.addColorStop(1,mix('#d3e4ee','#e9fbff',sol));c.fillStyle=g;c.fillRect(0,0,1080,1920);
- if(sol>0){c.save();c.globalAlpha=sol;A.grupo(890,250,1,t*.15,()=>{for(let i=0;i<12;i++){c.rotate(PI/6);A.caixa(-10,112,20,46,10,'#ffc93c',0)}});A.circulo(890,250,95,'#ffd95a',0);
-  c.globalAlpha=sol*.75;['#ff8a8a','#ffb866','#ffe27a','#9be08a','#7cc8f5','#b9a0f0'].forEach((k,i)=>{c.beginPath();c.arc(430,1200,760-i*34,PI,2*PI);c.strokeStyle=k;c.lineWidth=35;c.stroke()});c.restore()}
+ if(sol>0){c.save();c.globalAlpha=sol;// o sol fica atrás de quem olha: arco-íris só aparece do lado oposto a ele
+  c.globalAlpha=sol*.75;['#ff8a8a','#ffb866','#ffe27a','#9be08a','#7cc8f5','#7b8be0','#b9a0f0'].forEach((k,i)=>{c.beginPath();c.arc(430,1200,760-i*34,PI,2*PI);c.strokeStyle=k;c.lineWidth=35;c.stroke()});c.restore()}
  const nv=(x,y,s,k)=>A.grupo(x,y,s,0,()=>{c.fillStyle=k;c.beginPath();for(const[a,b,r]of[[-120,15,62],[-45,-30,80],[45,-20,76],[120,18,58]]){c.moveTo(a+r,b);c.arc(a,b,r,0,7)}c.fill();c.fillRect(-120,10,240,67)});
  c.save();if(sol<1)for(let i=0;i<5;i++)nv(mod(i*290+t*9-dx*.05,1500)-200,190+(i%2)*70-sol*480,1.15,mix(i%2?'#eef4f9':'#dde8f1','#ffffff',sol));c.restore();
  const mo=(y,h,k,f,p)=>{c.beginPath();c.moveTo(0,1920);for(let x=0;x<=1080;x+=30)c.lineTo(x,y+S((x+dx*p)/240+f)*h);c.lineTo(1080,1920);c.fillStyle=k;c.fill()};
@@ -62,8 +62,7 @@ const P=[0,1.08],P3=[-55,1],JW=[205,.8],PW=[-200,.8],OW=[175,.78],cam=(a,b,k)=>[
 // tempo de cada número dentro da fala (a voz pode mudar de duração)
 const conta=(t,e,pausa,n)=>{const d=e.dur-pausa-.15,r=[];for(let i=0;i<n;i++)r.push(t-(.12+d*(i+.12)/n));return r};
 function fila(A,t,e,i0,pan){const T=t+i0*2;turma(A,T,{n:4,cam:[pan*120,.86],ch:1290,ve:'fjpo',f:{olharX:.2,olharY:1},j:{olharX:-.2,olharY:1},p:{olharX:.3,olharY:1,vira:true},o:{olharY:1}});
- const q=i0?[0,1,2,3,4].map(i=>t-(e.dur-3.3+i*.58)):conta(t,e,.55,5);for(let i=0;i<10;i++){const x=150+i*196-pan*980,u=i<i0?9:i<i0+5?q[i-i0]:-1;if(x<-120||x>1200)continue;poca(A,x+90,1700,46,T+i);formiga(A,x+8,1640,1.34,{t:T+i,cima:u>0,pulo:u>0&&u<.4?S(u/.4*PI)*46:0,rindo:u>0&&u<.7});if(u>0)A.texto(i+1+'',x-34,1450,135*A.quica(u/.35),i<5?'#ffd23f':'#a8f07a')}
- chuva(A,T,0,1080,1200,(X,i)=>1690+rnd(i)*90,9)}
+ chuva(A,T,0,1080,1200,(X,i)=>1690+rnd(i)*90,9);const q=i0?[0,1,2,3,4].map(i=>t-(e.dur-3.3+i*.58)):conta(t,e,.55,5);for(let i=0;i<10;i++){const x=150+i*196-pan*980,u=i<i0?9:i<i0+5?q[i-i0]:-1;if(x<-120||x>1200)continue;poca(A,x+90,1700,46,T+i);formiga(A,x+8,1640,1.34,{t:T+i,cima:u>0,pulo:u>0&&u<.4?S(u/.4*PI)*46:0,rindo:u>0&&u<.7});if(u>0)A.texto(i+1+'',x-34,1450,135*A.quica(u/.35),i<5?'#ffd23f':'#a8f07a')}}
 const cenas=[
 // 1. gancho: o guarda-chuva enorme abre
 {quem:'fuba',fala:'Meu guarda-chuva é bem grandão!',min:3.3,sons:[['pop',.15],['boing',.55],['plim',1]],desenha(A,t,e){const ab=t<.5?0:A.quica((t-.5)/.6);turma(A,t+.4,{n:1,cam:P,ab:cl(ab,0,1.12),f:{boca:e.boca,emocao:t>.5&&t<1.1?'surpreso':'feliz',olharY:t<1.4?-1:0,olharX:t<1.4?.6:.2,pulo:t>.5&&t<1?S((t-.5)*2*PI)*45:0}});if(t<.55)chuva(A,t+3,0,1080,-20,(X,i)=>abs(X-420)<150?null:1500+rnd(i)*200,22)}},
@@ -90,8 +89,8 @@ const cenas=[
 {quem:'narrador',fala:'A chuva parou, e ninguém quis sair!',min:4.4,sons:[['plim',.6],['boing',2.6],['plim',3.4]],desenha(A,t,e){formigas(A,t+48,99,{sol:su((t-.1)/1.3),f:{olharY:t<2?-.8:0},ol:t<2?-.8:0,ri:t>2.6,pula:t>3.2,txt:t>3.3?['FIM!',540,400,200*A.quica((t-3.3)/.6),'#ffd23f']:null})}}];
 // turma apertada + as dez formiguinhas: u = tempo desde que começam a entrar (0 = todas lá na frente)
 function formigas(A,t,u,o){const r=o.ri?{emocao:'rindo'}:{},p=o.pula?pul(t,6,20):0;turma(A,t,{n:4,cam:[0,1.02],ve:'fjpo',sol:o.sol,ch:1420,bate:u>2.3&&u<9?u-2.3:-1,f:{pulo:p,...o.f,...(u>9?r:{})},j:{olharY:o.ol,pulo:p,...r},p:{vira:true,olharY:o.ol,pulo:p,...r},o:{olharY:o.ol,emo:o.ri?'rindo':'feliz',pulo:p},txt:o.txt});
- for(let i=0;i<10;i++){const k=su((u-.4-i*.2)/.55),fx=(i-4.5)/4.5,x=540+(i-4.5)*lp(98,90,k),y=lp(1690,1540-fx*fx*46,k);formiga(A,x,y,.7,{t:t+i*.3,cima:!o.ri,andar:k>0&&k<1,rindo:o.ri,pulo:(k>0&&k<1?S(k*PI)*36:0)+(o.pula?pul(t+i*.13,6,22):0)})}
- if(u<2.4)chuva(A,t,40,1040,1560,(X,i)=>1705+rnd(i)*70,u?6:12)}
+ if(u<2.4)chuva(A,t,40,1040,1560,(X,i)=>1705+rnd(i)*70,u?6:12); // chuva atrás das formigas, para dar para contar
+ for(let i=0;i<10;i++){const k=su((u-.4-i*.2)/.55),fx=(i-4.5)/4.5,x=540+(i-4.5)*lp(101,92,k),y=lp(1690,1540-fx*fx*46,k);formiga(A,x,y,.66,{t:t+i*.3,cima:!o.ri,andar:k>0&&k<1,rindo:o.ri,pulo:(k>0&&k<1?S(k*PI)*36:0)+(o.pula?pul(t+i*.13,6,22):0)})}}
 module.exports={titulo:'O guarda-chuva de todos ☔',
 descricao:'Começou uma chuvinha leve, e o Fubá tem um guarda-chuva bem grande. A cada amigo que chega, responda com a gente: cabe mais um? No final, conte as dez formiguinhas em fila. Em dia de chuva, brinque sempre com um adulto por perto.\n#desenhoinfantil #amizade #turmadofubá',
 capa:{texto:'CABE MAIS UM?',t:33.2},musica:{bpm:108,tom:60,melodia:[0,null,4,7,null,4,9,null,7,null,5,4,null,2,4,null,0,null,4,7,null,9,12,null,9,7,5,2,0,null,null,null],baixo:[0,9,5,7,0,9,7,0]},cenas};

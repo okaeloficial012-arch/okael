@@ -22,7 +22,9 @@ function parque(A,t){const c=A.c,g=c.createLinearGradient(0,0,0,1000);g.addColor
  poca(c,1.07,4);c.fillStyle='#b98a5c';c.fill();poca(c,1.035,2);c.fillStyle='#9a6f47';c.fill()}
 // figs: [{y, f(A,refl)}]; w: tremor 0..1; an: anéis [x,y,início]
 function agua(A,t,figs,w=0,an=[],fx=540){const c=A.c;c2.clearRect(0,0,1080,AL);for(const q of figs){c2.save();c2.translate(0,(q.y??Y0)-TOPO);c2.scale(1,-FR);c2.translate(0,-(q.y??Y0));q.f(B,true);c2.restore()}
- c.save();poca(c);c.clip();const g=c.createLinearGradient(0,1090,0,1690);g.addColorStop(0,'#c9efff');g.addColorStop(1,'#6cc3ee');c.fillStyle=g;c.fillRect(0,1060,1080,700);nuvem(A,mod(t*14+330,1400)-160,1575,.8,'#c3e8fb');
+ c.save();poca(c);c.clip();const g=c.createLinearGradient(0,1090,0,1690);g.addColorStop(0,'#dcf5ff');g.addColorStop(1,'#a3def5');c.fillStyle=g;c.fillRect(0,1060,1080,700);
+ // poça rasinha: beirada de terra e pedrinhas do fundo aparecem na água
+ for(const[w,a]of[[150,.16],[95,.2],[45,.26]]){poca(c);c.strokeStyle=`rgba(190,145,95,${a})`;c.lineWidth=w;c.stroke()}c.save();c.globalAlpha=.4;for(let i=0;i<16;i++)A.elipse(100+(i*317)%880,1440+(i*89)%225,16+i%3*6,8+i%3*3,['#a89a8c','#c9b79c','#8f95a5'][i%3],0);c.restore();nuvem(A,mod(t*14+330,1400)-160,1575,.8,'#c3e8fb');
  for(let y=0;y<AL;y+=3){const k=cl((y-40)/130),dx=((3+w*34)*S(y*.034+t*(3+w*5))+w*15*S(y*.083-t*10))*k,sx=1+w*.2*S(y*.021+t*5.3)*k;c.drawImage(c2v,0,y,1080,3.4,fx+(0-fx)*sx+dx,TOPO+y,1080*sx,3.4)}
  c.fillStyle='rgba(90,185,235,.09)';c.fillRect(0,1060,1080,700);
  for(let i=0;i<7;i++){const x=90+(i*173)%880,y=1180+(i*83)%470;A.linha([[x+S(t+i)*12,y],[x+70+S(t+i)*12,y]],'rgba(255,255,255,.5)',7)}
@@ -49,7 +51,7 @@ const cenas=[
 // 3. mexe a boca e não responde
 {quem:'fuba',fala:'Ele mexe a boca e não responde!',min:3.1,sons:[['boing',.2]],desenha(A,t,e){cena(A,t,{dt:8,z:1.14,cy:1080,sy:1000,figs:[F(X,E,{t:t+2.2,boca:e.boca,olharY:.9,giro:S(t*2.2)*.09,braco:[-.05+S(t*3)*.15,-.05-S(t*3)*.15],emocao:e.falando||t<.5?'feliz':'surpreso'})]})}},
 // 4. previsão da criança
-{quem:'narrador',fala:'E se o Fubá levantar os braços?',pausa:2.7,sons:[['pop',.1]],desenha(A,t,e){cena(A,t,{dt:12,figs:[F(X,E,{t:t+1,olharX:S(t*1.7)*.5,olharY:e.falando?.2:.7,braco:.85})]});if(!e.falando&&t>1)A.texto('O QUE ELE FAZ?',540,420,125*(1+S(t*5)*.03),'#ffd23f')}},
+{quem:'narrador',fala:'E se o Fubá levantar os braços?',pausa:2.7,sons:[['pop',.1]],desenha(A,t,e){cena(A,t,{dt:12,figs:[F(X,E,{t:t+1,olharX:S(t*1.7)*.5,olharY:e.falando?.2:.7,braco:.85})]});if(!e.falando&&t>1)A.texto('E O AMIGO?',540,420,125*(1+S(t*5)*.03),'#ffd23f')}},
 // 5. levantou junto
 {quem:'fuba',fala:'Ele levantou os braços também!',min:2.9,sons:[['vup',.1],['plim',.45]],desenha(A,t,e){const k=A.quica(t/.5),u=S(cl((t-.05)/.5)*PI);cena(A,t,{dt:18,figs:[F(X,E,{t:t+2,boca:e.boca,olharY:.9,braco:lp(.85,-.82,k)+(t>.8?S(t*9)*.14:0),pulo:u*50+(t>1.6?abs(S((t-1.6)*6))*26:0),emocao:'feliz'})]})}},
 // 6. convida para brincar
@@ -68,7 +70,7 @@ const cenas=[
 // 12. o reflexo treme e vira careta
 {quem:'fuba',fala:'A água tremeu e fez uma careta!',min:4.3,pausa:1,sons:[['boing',.1],['boing',1.2],['boing',2.3],['plim',3]],desenha(A,t,e){const w=.27+.09*S(t*2.4)+.35*Math.exp(-t*2.5);cena(A,t,{dt:47,w,an:[[850,1240,-.4,1.3],[850,1240,1.2,1.3]],figs:[P(175,.62,{t,olharY:1,emocao:t>2.6?'rindo':'feliz',braco:.5},r=>r?1:0),F(480,.72,{t:t+1,boca:e.boca,olharY:1,emocao:!e.falando&&t>1?'rindo':'feliz',braco:e.falando?[-.2,.6]:-.6,pulo:!e.falando&&t>1?abs(S(t*7))*20:0},r=>r?1:0),J(850,1235,.66,{t,olharX:-.8,olharY:1,emocao:t>2.6?'rindo':'feliz',braco:.4},r=>r?1:0)]})}},
 // 13. a vez da criança
-{quem:'narrador',fala:'Agora, faça a sua careta também!',pausa:2.7,sons:[['pop',.1],['boing',2.3],['boing',3.3],['boing',4.3]],desenha(A,t,e){const v=!e.falando&&t>1,k=v?1:0,g=i=>v?S(t*6+i)*.09:0;cena(A,t,{dt:52,w:.12,an:[[850,1240,.2,1]],figs:[P(175,.62,{t,olharX:-.4,giro:g(0),braco:v?-.8:.6},()=>k),F(480,.72,{t:t+1,giro:g(2),braco:v?-.8+S(t*8)*.2:.6},()=>k),J(850,1235,.66,{t:t+2,giro:g(4),braco:v?-.8:.6},()=>k)]});if(v)A.texto('CARETA!',540,420,180*(1+S(t*9)*.04),'#ffd23f')}},
+{quem:'narrador',fala:'Faça a sua careta também!',pausa:2.7,sons:[['pop',.1],['boing',2.3],['boing',3.3],['boing',4.3]],desenha(A,t,e){const v=!e.falando&&t>1,k=v?1:0,g=i=>v?S(t*6+i)*.09:0;cena(A,t,{dt:52,w:.12,an:[[850,1240,.2,1]],figs:[P(175,.62,{t,olharX:-.4,giro:g(0),braco:v?-.8:.6},()=>k),F(480,.72,{t:t+1,giro:g(2),braco:v?-.8+S(t*8)*.2:.6},()=>k),J(850,1235,.66,{t:t+2,giro:g(4),braco:v?-.8:.6},()=>k)]});if(v)A.texto('CARETA!',540,420,180*(1+S(t*9)*.04),'#ffd23f')}},
 // 14. tchau
 {quem:'fuba',fala:'Tchau, amigo! Até a próxima chuva!',min:4.4,pausa:1.3,sons:[['pop',.2],['plim',3.9]],desenha(A,t,e){const f=!e.falando&&t>1.5;cena(A,t,{dt:58,w:f?.05:0,festa:f,figs:[P(175,.62,{t,olharY:f?0:.9,emocao:f?'rindo':'feliz',braco:[-.8-S(t*9)*.3,.6]}),F(480,.72,{t:t+1,boca:e.boca,olharY:f?0:.9,emocao:f?'rindo':'feliz',braco:[.6,-.85+S(t*9)*.35],pulo:f?abs(S(t*6))*24:0}),J(850,1235,.66,{t:t+2,olharY:f?0:.9,emocao:f?'rindo':'feliz',braco:[.6,-.8+S(t*9)*.3]})]});if(f)A.texto('FIM!',540,420,200*A.quica(cl((t-3.8)/.5)),'#ffd23f')}}];
 module.exports={titulo:'Tem outro Fubá na poça? 💦',

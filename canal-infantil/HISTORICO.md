@@ -31,3 +31,13 @@
 | 28 | Alto ou baixo? | opostos e movimento | siri e gaivota querem trocar de lugar |
 | 29 | O picolé apressado do Fubá | ciência simples | derrete antes da mordida e vira suco |
 | 30 | O som da concha | escutar e imaginar | o ronco vem da barriga do Jajá |
+| 31 | A corrida de gotinhas | torcida, escolha | duas gotas se juntam numa gotona e as duas ganham |
+| 32 | Tem outro Fubá na poça? | ciência simples, reflexo | o reflexo treme e vira careta |
+| 33 | O guarda-chuva de todos | dividir, contar até 10 | cabem até dez formiguinhas; a chuva para e ninguém sai |
+| 34 | As botas trocadas do Jajá | pares, lado certo | coração que se completa; a Pipa calça nas asas |
+| 35 | A minhoca passeadora | busca, natureza | a cabeça e a ponta se cumprimentam como duas |
+| 36 | A sopa de todos | cooperação, legumes | faz de conta; o tempero é o chapéu do Jajá |
+| 37 | O sapinho que canta diferente | música, autoestima | faltava o cróc dele; o passarinho imita |
+| 38 | O barquinho de papel do Fubá | dobradura, adivinhação | o Jajá não devolve o chapéu; o barco vira chapéu |
+| 39 | Que cheiro é esse? | adivinhação por cheiro | o cheiro esquisito é a meia do Jajá |
+| 40 | O arco-íris de giz da turma | cores, contar até 7 | todos terminam coloridos de giz |

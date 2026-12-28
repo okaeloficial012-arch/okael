@@ -53,7 +53,7 @@ function ave(A,x,y,s,o={}){const c=A.c,t=o.t||0,q=o.boca||0,p=o.papo||0;A.grupo(
  A.grupo(-22,-88,1,(o.asa||0),()=>{A.elipse(-18,10,42,27,'#f2a623',8,.3)})})}
 function grilo(A,x,y,s,o={}){const c=A.c,t=o.t||0,v=o.toca?S(t*42)*.13:0,K='#d9a05b',K2='#b97b3c';A.grupo(x,y-(o.pulo||0),[s*(o.vira?-1:1),s],o.giro||0,()=>{
  for(const[a,b]of[[-20,-8],[24,30]])A.linha([[a,-46],[b,-4]],L,9);
- for(const k of[0,1]){c.beginPath();c.moveTo(48,-150);c.quadraticCurveTo(70+k*26,-236,18+k*92,-246+S(t*3+k)*8-(o.vento||0)*0);tr(c,L,7)}
+ for(const k of[0,1]){c.beginPath();c.moveTo(48,-150);c.quadraticCurveTo(70+k*26,-236,18+k*92-(o.antena||0),-246+S(t*3+k)*8-(o.vento||0)*0);tr(c,L,7)}
  A.elipse(-34,-66,88,36,K,9,-.1);for(const k of[-84,-56,-28])A.linha([[k,-84],[k-6,-44]],K2,7);
  A.linha([[-24,-62],[-92,-138],[-116,-6],[-92,-4]],L,24);A.linha([[-24,-62],[-92,-138],[-116,-6],[-92,-4]],K2,11);
  A.grupo(28,-94,1,-.06-v,()=>{A.elipse(-70,-8,78,20,'#f7e3b0',8);A.linha([[-130,-8],[-20,-8]],'#d8bd7c',5)});A.grupo(28,-94,1,.16+v,()=>{A.elipse(-66,-6,74,19,'#fff3cf',8);A.linha([[-120,-6],[-18,-6]],'#d8bd7c',5)});
@@ -64,16 +64,16 @@ const galho=(A,t)=>{const c=A.c;for(const[k,w]of[[L,54],['#9a6b45',36]]){c.begin
 const turma=(A,t,o={})=>{for(const[n,x]of[['jaja',215],['fuba',540],['pipa',850]])A.personagem(n,x,1135,.66,{t:t+x,braco:.55,olharX:(540-x)/420,olharY:.8,...o,...(o[n]||{})})};
 const palavra=(A,s,t,t0,k,y=430,tam=190)=>{if(t>t0)A.texto(s,540,y,tam*A.quica((t-t0)/.35),k)};
 // ---- a música nas quatro folhas: passarinho, grilo, Jajá batendo o pé e o lugar do sapinho
-const PX=[242,410,655,880],PYS=[1415,1700,1415,1700],NOME=['FIU!','CRI!','TUM!','CRÓC!'],CR=['#ffe45e','#ffc58a','#8fe8ff','#b8f76a'];
+const PX=[242,410,655,860],PYS=[1415,1700,1415,1700],NOME=['FIU!','CRI!','TUM!','CRÓC!'],CR=['#ffe45e','#ffc58a','#8fe8ff','#b8f76a'];
 function musica(A,t,o){const b0=(t-(o.ini||0))/B,ativo=b0>=0&&(o.fim==null||b0<o.fim),k=ativo?Math.floor(b0)%4:-1,u=(b0%1)*B,com=o.sapo,pu=i=>k===i?S(cl(u/.42)*PI)*46:0;
  lagoa(A,t,{limpo:1,semTaboa:1});if(o.festa)A.confete(t+4,34);turma2(A,t,o,k,u);
  for(let i=0;i<4;i++)if(k===i&&(i<3||com)){rings(A,PX[i],PYS[i]+40,0,u,1)}
  for(let i=0;i<4;i++)folha(A,PX[i],PYS[i]-pu(i)*.15,165,[2.2,.8,2.4,.9][i],k===i&&(i<3||com)?'#6ddb8f':'#3fae78');
  if(!com){const c=A.c;c.save();c.setLineDash([26,22]);c.lineDashOffset=-t*30;c.beginPath();c.ellipse(PX[3],PYS[3]-175,125*(1+S(t*5)*.04),155*(1+S(t*5)*.04),0,0,2*PI);c.fillStyle='rgba(255,255,255,.45)';c.fill();tr(c,L,9);c.restore();A.texto('?',PX[3],PYS[3]-165,210*(k===3?1.15:1),'#ffd23f')}
- ave(A,PX[0]-12,PYS[0]+4,1.6,{t,boca:k===0?abs(S(u*12)):0,pulo:pu(0),asa:k===0?-S(u*20)*.5:0,giro:k===0?-.12:0});
- grilo(A,PX[1]+5,PYS[1]+4,1.45,{t,toca:k===1,pulo:pu(1)});
+ ave(A,PX[0]+8,PYS[0]+4,1.48,{t,boca:k===0?abs(S(u*12)):0,pulo:pu(0),asa:k===0?-S(u*20)*.5:0,giro:k===0?-.12:0});
+ grilo(A,PX[1]-12,PYS[1]+4,1.4,{t,antena:45,toca:k===1,pulo:pu(1)});
  A.personagem('jaja',PX[2],PYS[2]+6,.64,{t,boca:o.quem==='jaja'?o.boca:0,braco:k===2?-.7:.6,pulo:k===2?S(cl((u+.0)/.3)*PI)*22:k===1&&u>B*.55?S(cl((u-B*.55)/(B*.45))*PI/2)*24:0,olharX:com?0:.7,emocao:o.festa?'rindo':'feliz'});
- if(com){const a=canta(k===3?u:k===2?u-B:-9,0,.6),z=com===1?1:com;sapo(A,mix(PX[3]+420,PX[3],z),PYS[3]+4,.98,{t,...a,braco:k===3?-.6:null,pulo:pu(3)*.6+(z<1?S(z*PI)*260:0),olhos:a.olhos||(o.festa?'ri':undefined)})}
+ if(com){const a=canta(k===3?u:k===2?u-B:-9,0,.6),z=com===1?1:com;sapo(A,mix(PX[3]+420,PX[3],z),PYS[3]+4,.86,{t,...a,braco:k===3?-.6:null,pulo:pu(3)*.6+(z<1?S(z*PI)*260:0),olhos:a.olhos||(o.festa?'ri':undefined)})}
  if(k>=0&&!o.mudo){if(k<3||com)A.texto(NOME[k],540,430,200*A.quica(u/.25),CR[k]);else A.texto('?',540,430,230,'#fff')}}
 const turma2=(A,t,o,k,u)=>{const p=o.danca?abs(S(t/B*PI/2))*20:0;A.personagem('fuba',400,1125,.6,{t,boca:o.quem==='fuba'?o.boca:0,braco:o.danca?-.5+S(t/B*PI)*.3:.5,pulo:p,emocao:o.festa&&o.quem!=='fuba'?'rindo':'feliz',olharX:.3,olharY:.6});A.personagem('pipa',885,1125,.6,{t,boca:o.quem==='pipa'?o.boca:0,braco:o.danca?-.5-S(t/B*PI)*.3:.5,pulo:p,emocao:o.festa&&o.quem!=='pipa'?'rindo':'feliz',olharX:.3,olharY:.7})};
 // sapinho espiando atrás da folha em pé
@@ -90,7 +90,7 @@ const cenas=[
 {quem:'narrador',fala:'O sapinho tentou cantar igual.',...pq(8),sons:[['vup',.5],['vup',1.3],...croc(3.05),['pop',3.9]],desenha(A,t,e){const tc=3.05,v=vibra(t,tc);lagoa(A,t,{limpo:1,semTaboa:1});galho(A,t);ave(A,765,985,1.8,{t,vira:1,pulo:v*70,asa:v?S(t*40)*.5:0});rings(A,430,1700,tc,t,4);folha(A,430,1680,330,1.7);const es=su((t-.4)/.5)*.5+su((t-1.2)/.5)*.5,a=canta(t,tc,.5),so=t<tc;
  sapo(A,430,1685,1.42,{t,...a,papo:so?a.papo*.6:a.papo,larg:so?1-es*.17:a.larg,alt:so?1+es*.3:a.alt,bico:so&&t>1.2,olhos:so?(t>1.6?'fecha':undefined):t>tc+.55?'grande':'fecha',olharX:.6,olharY:-.9,pulo:v*40,cora:t>tc+.5?1:0,timido:t>tc+.55,braco:so&&t>.6?[-.5,-.5].map(q=>q+S(t*9)*.12):null});palavra(A,'CRÓC!',t,tc,'#b8f76a')}},
 // 5. o grilo
-{quem:'narrador',fala:'O grilo canta bem rapidinho.',...pq(6),sons:[...cri(4*B),...cri(5*B)],desenha(A,t,e){lagoa(A,t+9,{limpo:1});const u=t>=4*B;folha(A,680,1450,330,2.2,'#4dbb84');grilo(A,700,1455,2.5,{t,vira:1,toca:u,pulo:u?abs(S((t-4*B)/B*2*PI))*16:0});folha(A,250,1740,215,1.7);sapo(A,250,1745,1.02,{t,olharX:.9,olharY:-.7});if(u)palavra(A,'CRI CRI CRI!',t,4*B,'#ffc58a',430,160)}},
+{quem:'narrador',fala:'Agora é o grilo que canta.',...pq(6),sons:[...cri(4*B),...cri(5*B)],desenha(A,t,e){lagoa(A,t+9,{limpo:1});const u=t>=4*B;folha(A,680,1450,330,2.2,'#4dbb84');grilo(A,700,1455,2.5,{t,vira:1,toca:u,pulo:u?abs(S((t-4*B)/B*2*PI))*16:0});folha(A,250,1740,215,1.7);sapo(A,250,1745,1.02,{t,olharX:.9,olharY:-.7});if(u)palavra(A,'CRI CRI CRI!',t,4*B,'#ffc58a',430,160)}},
 // 6. pergunta: que som vai sair?
 {quem:'narrador',fala:'Que som vai sair agora?',...pq(10),sons:[['pop',2.2],['pop',2.8],['pop',3.4],['pop',4],...croc(4.75)],desenha(A,t,e){const tc=4.75,v=vibra(t,tc),es=t>.8&&t<tc;lagoa(A,t+9,{limpo:1});folha(A,850,1420,200,2.2,'#4dbb84');grilo(A,860,1425,1.45,{t,vira:1,pulo:v*110,giro:v*.12});rings(A,430,1710,tc,t,4);folha(A,430,1690,330,1.7);const a=canta(t,tc,2.4),r=S(t*16)*.35;
  sapo(A,430,1695,1.45,{t,...a,giro:es?S(t*8)*.035:0,braco:es?[.1+r,.1-r]:null,olhos:t>tc+.6?'grande':a.olhos,olharX:.7,olharY:-.3,cora:t>tc+.5?1:0,timido:t>tc+.5,pulo:v*36});if(!e.falando&&t>1&&t<tc-.05)A.texto('QUE SOM?',540,430,170*(1+S(t*5)*.03),'#ffd23f');palavra(A,'CRÓC!',t,tc,'#b8f76a')}},
@@ -99,7 +99,7 @@ const cenas=[
 // 8. a música tem um lugar vazio
 {quem:'pipa',fala:'Na nossa música falta um som!',...pq(8),sons:comp(4*B),desenha(A,t,e){musica(A,t,{ini:4*B,quem:'pipa',boca:e.boca})}},
 // 9. pergunta
-{quem:'narrador',fala:'Que som cabe no lugar vazio?',...pq(8),sons:[['pop',.1]],desenha(A,t,e){musica(A,t,{ini:99});if(!e.falando&&t>1)A.texto('QUE SOM?',540,430,170*(1+S(t*5)*.03),'#ffd23f')}},
+{quem:'narrador',fala:'Que som falta aqui?',...pq(8),sons:[['pop',.1]],desenha(A,t,e){musica(A,t,{ini:99});if(!e.falando&&t>1)A.texto('QUE SOM?',540,430,170*(1+S(t*5)*.03),'#ffd23f')}},
 // 10. é o cróc!
 {quem:'fuba',fala:'É o som do nosso sapinho!',...pq(8),sons:[['vup',1.3],['plim',1.85],...comp(4*B,1)],desenha(A,t,e){const z=t<1.25?0:su((t-1.25)/.6);musica(A,t,{ini:4*B,quem:'fuba',boca:e.boca,sapo:z,danca:t>4*B})}},
 // 11. coral com a criança
@@ -107,7 +107,7 @@ const cenas=[
 // 12. agora é o passarinho que quer imitar
 {quem:'narrador',fala:'E o passarinho quis cantar igual!',...pq(8),sons:[['vup',1.4],...croc(2.7),['plim',3.7]],desenha(A,t,e){const tc=2.7,v=vibra(t,tc),f=t>3.7;lagoa(A,t,{semTaboa:1,limpo:1});if(f)A.confete(t,30);const ri=t>tc+.5;turma(A,t,{emocao:ri?'rindo':t>tc?'surpreso':'feliz',pulo:f?abs(S(t*6))*18:0,braco:f?-.6:.5});
  folha(A,275,1700,250,1.7);folha(A,790,1690,215,2.2);sapo(A,275,1705,1.15,{t,olharX:.9,olharY:-.2,olhos:ri?'ri':undefined,cora:ri?1:0,braco:ri?-.5:null,pulo:ri?abs(S(t*6))*26:0});const p=t<tc?su((t-1.3)/1.2):1-su((t-tc)/.3);rings(A,790,1700,tc,t,3);
- ave(A,785,1695,1.95,{t,vira:1,papo:p*1.1,boca:t>tc&&t<tc+.55?1:0,pulo:v*80,giro:t>1.5&&t<tc?.1:0,asa:v?S(t*40)*.5:0,ri:t>tc+.6});if(!f)palavra(A,'CRÓC!',t,tc,'#ffe45e');else palavra(A,'FIM!',t,3.7,'#ffd23f',430,210)}}];
+ ave(A,780,1695,1.75,{t,vira:1,papo:p*1.1,boca:t>tc&&t<tc+.55?1:0,pulo:v*80,giro:t>1.5&&t<tc?.1:0,asa:v?S(t*40)*.5:0,ri:t>tc+.6});if(!f)palavra(A,'CRÓC!',t,tc,'#ffe45e');else palavra(A,'FIM!',t,3.7,'#ffd23f',430,210)}}];
 const ME=[0,null,4,7,9,7,null,null, 5,null,9,7,5,4,null,null, 2,null,5,9,7,5,null,null, 4,null,2,4,0,-3,null,null];
 module.exports={titulo:'O sapinho que canta diferente 🐸',
 descricao:'O sapinho canta de um jeito só dele e ficou com vergonha. Ele tentou cantar igual ao passarinho e ao grilo, até a turma descobrir que faltava justamente o som dele na música! Cante junto no lugar vazio. Perto de rio ou lagoa, fique sempre com um adulto.\n#desenhoinfantil #música #turmadofubá',

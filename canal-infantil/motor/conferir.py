@@ -7,7 +7,7 @@ falas=lambda n:json.loads(subprocess.run(['node','-e',f"const e=require({json.du
 sh=lambda *a:subprocess.run(a,capture_output=True,text=True)
 from faster_whisper import WhisperModel
 m=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=int(os.environ.get('FIOS','2')),download_root=A+'/vozes/whisper')
-NUM={'1':'um','2':'dois','3':'tres','4':'quatro','5':'cinco'};ruim=False
+NUM={'1':'um','2':'dois','3':'tres','4':'quatro','5':'cinco','6':'seis','7':'sete','8':'oito','9':'nove','10':'dez'};ruim=False
 todos=[os.path.basename(f)[:-3] for f in sorted(glob.glob(A+'/../episodios/*.js'))]
 for n in sys.argv[1:]:
     f=f'{A}/../videos/{n}.mp4';p=[]
