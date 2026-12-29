@@ -32,3 +32,8 @@ Voz neural Piper `cadu` (pt_BR, dados CC0), com um tom por personagem. Falas de 
 - Quem anda sobre a própria trilha olha para a frente do caminho, nunca de volta para ela.
 - Palavras que a voz embola: siri, gaivota, caranguejo, areia, Oba, palito, dragão. Prefira outra palavra ou frase e confira na transcrição.
 - Texto grande na tela entre x=80 e x=1000.
+- Sol e arco-íris nunca aparecem juntos no mesmo quadro: ficam em lados opostos.
+- Ninguém dá a resposta na fala antes da pergunta, nem o objeto aparece duas vezes na cena (na cabeça e na mão, por exemplo).
+- Coisas para contar ficam separadas, grandes e sem nada passando na frente. A contagem com a criança leva pelo menos meio segundo por número.
+- Rabo do Jajá e bico da Pipa inteiros na tela, também na capa.
+- Palavras que a voz também embola: grilo, gotinha no fim da frase, pedra, careta, flor, pé.
