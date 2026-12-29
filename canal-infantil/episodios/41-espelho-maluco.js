@@ -46,8 +46,8 @@ const DEF=[k=>({kx:lp(1,.66,k),ky:lp(1,1.64,k)}),k=>({kx:lp(1,1.5,k),ky:lp(1,.92
 function sala(A,t,o){const c=A.c,cam=o.cam??o.i*1080;parque(A,t,cam);
  for(let j=0;j<4;j++){const X=j*1080-cam;if(X<-1079||X>1079)continue;c.save();c.translate(X,0);const m=M[j],q=o[j];if(j<3){const p=q&&q.op;espelho(A,m,t,q?{...DEF[j](q.k),w:q.w||0}:{},p&&(q.ref??1)?eu(q.n,E*(q.re||1),{...p,vira:!p.vira}):null)}else if(q&&q.atras)q.atras(A);
   moldura(A,m,t);if(q&&q.op)A.personagem(q.n,q.x??PX,CH,E*1.04,q.op);if(q&&q.frente)q.frente(A);c.restore()}}
-const perg=(A,s,t,e,tam=140)=>{if(!e.falando&&t>1)A.texto(s,540,410,tam*(1+S(t*5)*.03),'#ffd23f')};
-const diz=(A,s,t,t0,k,tam=170)=>{if(t>t0)A.texto(s,540,410,tam*A.quica((t-t0)/.45),k)};
+const perg=(A,s,t,e,tam=140)=>{if(!e.falando&&t>1)A.texto(s,540,410,tam*(1+S(t*5)*.03),'#ffd23f',900)};
+const diz=(A,s,t,t0,k,tam=170)=>{if(t>t0)A.texto(s,540,410,tam*A.quica((t-t0)/.45),k,900)};
 const dec=(t,t0)=>t<t0?0:Math.exp(-(t-t0)*3.2);
 const imit=(t)=>{const f=[[.7,.7],[.7,-.9],[-.9,.7],[-.9,-.9]],i=t<0?0:Math.floor(t/.8),k=su((t-i*.8)/.28),a=f[i%4],b=f[(i+3)%4];return i<=0?f[0]:[lp(b[0],a[0],k),lp(b[1],a[1],k)]};
 const cenas=[
@@ -75,5 +75,5 @@ const cenas=[
  sala(A,t+54,{i:3,3:{n:'jaja',x:lp(PX,180,k),op:{t,olharX:.8,olharY:.2,braco:t>.4?-.4:.6,emocao:t>.4&&t<1.9?'surpreso':d?'rindo':'feliz',pulo:t>.9&&t<1.4?S((t-.9)/.5*PI)*36:d?abs(S(t*5.2+.6))*24:0},
   atras:A=>{if(f>0){A.personagem('fuba',lp(1130,M[3].x+30,f),1462,.8,{t,andar:f<1,braco:f<1?.5:[-.6,-.6+S(t*9)*.3],emocao:d?'rindo':'feliz',olharX:-.4})}if(!fr)pp(A)},frente:A=>fr&&pp(A)}});diz(A,'FIM!',t,3.4,'#ffd23f',200)}}];
 module.exports={titulo:'O espelho maluco do parque 🪞',
-descricao:'No parque, cada espelho faz uma surpresa: um deixa comprido, outro deixa largo e outro vira tudo de cabeça para baixo. Diga em voz alta como cada amigo ficou! E o último espelho, será que é espelho mesmo?\n#desenhoinfantil #opostos #turmadofubá',
+descricao:'No parque, cada espelho faz uma surpresa: um deixa comprido, outro deixa largo e outro vira tudo de cabeça para baixo. Diga em voz alta como cada amigo ficou! E o último espelho, será que é espelho mesmo? Passeie no parque sempre com um adulto por perto.\n#desenhoinfantil #opostos #turmadofubá',
 capa:{texto:'COMO FICOU?',t:2.9},musica:{bpm:112,tom:62,melodia:[0,null,4,null,7,9,7,null,5,null,9,null,7,null,4,null,2,null,5,null,9,7,5,null,4,2,0,null,7,null,0,null],baixo:[0,0,5,0,2,7,0,7]},cenas};

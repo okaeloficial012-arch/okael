@@ -1,4 +1,4 @@
-// A bola que não para: ela pula por todos os cantos do parque e ninguém segura. Quando todos desistem, ela volta sozinha para o bambolê e dorme.
+// A bola que não para: ela pula por todos os cantos do parque e ninguém segura. Quando todos desistem, ela volta sozinha para o bambolê e para... e aí quem não para de pular é a turma.
 // Bola: caminho feito de toques no chão [t, x, y do chão, altura do pulo até o próximo toque]. Ela passa na altura das pernas, atrás ou ao lado, nunca no rosto.
 const L='#3b2a3f',PI=Math.PI,S=Math.sin,C=Math.cos,abs=Math.abs;
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lp=(a,b,p)=>a+(b-a)*p,su=p=>{p=cl(p);return p*p*(3-2*p)},mod=(v,n)=>((v%n)+n)%n;
@@ -31,7 +31,7 @@ function balde(A,x,y,s,rot,dentro){const c=A.c;A.grupo(x,y,s,rot,()=>{A.elipse(0
 // sentado: o corpo baixa e as perninhas ficam para a frente
 const sentado=(A,n,x,y,s,o)=>{A.grupo(x,y,[1.03,.93],0,()=>A.personagem(n,0,0,s,o));const k={fuba:'#8a5a3a',jaja:'#3d9a45',pipa:'#ff9f2e'}[n];for(const d of[-1,1]){A.elipse(x+d*92*s,y-8*s,50*s,62*s,k,8,d*.25);A.elipse(x+d*96*s,y-2*s,24*s,32*s,'rgba(255,255,255,.35)',0,d*.25)}};
 const olha=(x,q,k=420)=>cl((q.x-x)/k,-1,1),TX=(A,s,t,t0,tam=190,k='#ffd23f',y=430)=>{if(t>t0)A.texto(s,540,y,tam*A.quica((t-t0)/.35),k)};
-const perg=(A,s,t,e,tam=150)=>{if(!e.falando&&t>1)A.texto(s,540,440,tam*(1+S(t*5)*.03),'#ffd23f')};
+const perg=(A,s,t,e,tam=136)=>{if(!e.falando&&t>1)A.texto(s,540,440,tam*(1+S(t*5)*.03),'#ffd23f')};
 const cai=(ps)=>ps.map(p=>p[0]);
 // caminhos
 const P1=[...pula(-.2,540,1650,250,.62,4),[2.28,540,1650,300],[3.25,1330,1650,0]];
@@ -61,13 +61,13 @@ const cenas=[
  balde(A,bx,by,1.08,h?S(t*11)*.08:0,den?()=>bolaD(A,0,-205-(h?12*S(t*23):0),74,t*2):null);
  if(t>=4.05){const u=(t-4.05)/1.05,k=onde(t,[[4.05,300,1370,150],[4.5,90,1600,190],[5.1,-240,1600,0]]);bola(A,k)}}},
 // 5. pergunta: para onde ela vai?
-{quem:'narrador',fala:'Para onde ela vai? Árvore ou escorregador?',pausa:3.1,sons:[['pop',.1]],desenha(A,t,e){cam(A,t+20,110,()=>{arvore(A,165,1430,t);escorrega(A,EX,EY);const q=onde(t,P5(e.dur));
- A.c.save();A.c.globalAlpha=.9;const m=S(t*5)*12;for(const d of[-1,1])A.grupo(430+d*(118+m),1590,[d,1],0,()=>A.poli([[-30,-20],[22,-20],[22,-46],[72,0],[22,46],[22,20],[-30,20]],'#ffd23f',8));A.c.restore();bola(A,q,78,S(t*2.9)*.6)},.78);perg(A,'PARA ONDE?',t,e,165)}},
+{quem:'narrador',fala:'Para onde ela vai? Para a árvore ou para o escorregador?',pausa:3.1,sons:[['pop',.1]],desenha(A,t,e){cam(A,t+20,110,()=>{arvore(A,165,1430,t);escorrega(A,EX,EY);const q=onde(t,P5(e.dur));
+ A.c.save();A.c.globalAlpha=.9;const m=S(t*5)*12;for(const d of[-1,1])A.grupo(430+d*(118+m),1590,[d,1],0,()=>A.poli([[-30,-20],[22,-20],[22,-46],[72,0],[22,46],[22,20],[-30,20]],'#ffd23f',8));A.c.restore();A.personagem('fuba',82,1800,.55,{t,olharX:.8,olharY:-.7,braco:[.6,.2+S(t*4)*.15]});A.personagem('jaja',960,1800,.55,{t,vira:true,olharX:.9,olharY:-.7,braco:[.6,.2-S(t*4)*.15]});bola(A,q,78,S(t*2.9)*.6)},.78);perg(A,'PARA ONDE?',t,e,150)}},
 // 6. escada acima
-{quem:'pipa',fala:'Ela foi para o escorregador!',min:3.4,sons:[['boing',.05],['boing',.55],['boing',1.05],['boing',1.55],['boing',2.05],['pop',2.5]],desenha(A,t,e){const k=su((t-.2)/2);cam(A,t+27,lp(110,620,k),()=>{arvore(A,165,1430,t);escorrega(A,EX,EY);bola(A,onde(t,P6),72);A.personagem('pipa',1475,1530,.76,{t,vira:true,boca:e.boca,braco:t>1.6?-.7:.2+S(t*8)*.2,olharX:.9,olharY:-.7})},lp(.78,1,k))}},
+{quem:'pipa',fala:'Ela foi para o escorregador!',min:3.4,sons:[['boing',.05],['boing',.55],['boing',1.05],['boing',1.55],['boing',2.05],['pop',2.5]],desenha(A,t,e){const k=su((t-.2)/2);cam(A,t+27,lp(110,620,k),()=>{arvore(A,165,1430,t);escorrega(A,EX,EY);A.personagem('fuba',82,1800,.55,{t,olharX:.9,olharY:-.8,braco:.6});A.personagem('jaja',960,1800,.55,{t,olharX:.4,olharY:-.9,braco:.6,emocao:t>1.6?'surpreso':'feliz'});bola(A,onde(t,P6),72);A.personagem('pipa',1475,1530,.76,{t,vira:true,boca:e.boca,braco:t>1.6?-.7:.2+S(t*8)*.2,olharX:.9,olharY:-.7})},lp(.78,1,k))}},
 // 7. por baixo da Pipa
 {quem:'pipa',fala:'Agora ela não escapa de mim!',min:4.2,sons:[['vup',1.5],['boing',1.95],['boing',2.65],['pop',3.3]],desenha(A,t,e){const T0=1.5,q=t<T0?onde(t,[...pula(0,EX+215,EY-415,70,.38,4),[T0,EX+255,EY-426,0]]):t<2.3?rampa(EX,EY,su((t-T0)/.8)*.5+cl((t-T0)/.8)*.5):onde(t,[[2.3,EX+720,EY-66,0],[2.4,EX+760,1560,40],[2.65,1475,1575,25],[3,1650,1575,120],[3.6,2150,1575,0]]);
- const dx=620,j=t>1.95&&t<3.25?S((t-1.95)/1.3*PI)*330:0;cam(A,t+31,dx,()=>{arvore(A,165,1430,t);escorrega(A,EX,EY);bola(A,q,72,q.x/60);A.personagem('pipa',1475,1530,.76,{t,vira:t<2.75,boca:e.boca,pulo:j,braco:j?-.9:t<1.95?[-.5+S(t*7)*.12,-.5-S(t*7)*.12]:.6,olharX:.9,olharY:t<2?-.4:1,emocao:t>2.3&&t<3.6?'surpreso':'feliz'})})}},
+ const dx=620,j=t>1.95&&t<3.25?S((t-1.95)/1.3*PI)*330:0;cam(A,t+31,dx,()=>{arvore(A,165,1430,t);escorrega(A,EX,EY);A.personagem('jaja',960,1800,.55,{t,olharX:.8,olharY:-.4,braco:.6,emocao:t>2.6&&!(t>3.8)?'rindo':'feliz'});bola(A,q,72,q.x/60);A.personagem('pipa',1475,1530,.76,{t,vira:t<2.75,boca:e.boca,pulo:j,braco:j?-.9:t<1.95?[-.5+S(t*7)*.12,-.5-S(t*7)*.12]:.6,olharX:.9,olharY:t<2?-.4:1,emocao:t>2.3&&t<3.6?'surpreso':'feliz'})})}},
 // 8. todos juntos
 {quem:'fuba',fala:'Todos juntos! Um, dois, três!',min:5.4,sons:[['boing',.5],['boing',1],['boing',1.5],['boing',2],['boing',2.5],['vup',3.2],['pop',3.4],['boing',3.8],['boing',4.35]],desenha(A,t,e){parque(A,t+37);const G=3.2,k=su((t-G)/.28),pu=t>G&&t<G+.3?S((t-G)/.3*PI)*60:0;
  const q=onde(t,[...pula(0,540,1600,130,.5,6),[3,540,1600,70],[3.4,540,1600,120],[3.8,330,1640,190],[4.35,120,1640,190],[4.95,-240,1640,0]]),o={t,pulo:pu,pisca:t>G?false:undefined},b=[lp(-.5,2.2,k)],em=t>3.4&&t<4.2?'rindo':t>=4.2?'surpreso':'feliz',oy=t<G?1:.6;
@@ -76,12 +76,13 @@ const cenas=[
 // 9. cansaram
 {quem:'jaja',fala:'Estou cansado! Vou descansar um pouco.',min:3.5,sons:[['tum',.35],['tum',.5],['tum',.65]],desenha(A,t,e){parque(A,t+43);const q=onde(t,[...pula(0,95,1690,150,.6,9)]);senta(A,t,su(t/.45),{j:{boca:e.boca},b:{olharX:0,olharY:.3}});bola(A,q);}},
 // 10. pergunta: será que ela para?
-{quem:'narrador',fala:'E agora? Será que a bola vai parar?',pausa:2.9,sons:[['boing',.6],['boing',1.2],['boing',1.8]],desenha(A,t,e){parque(A,t+48);const n=Math.ceil(e.dur/.6)+1,xs=[95,95,200,370,540,720,880,960,820,680,540],P=xs.map((x,i)=>[i*.6,x,1690,170]);P.push([xs.length*.6,540,1690,170],[(xs.length+1)*.6,540,1690,170]);const q=onde(t,P);const f=n=>({olharX:olha(n,q,300),olharY:1});bambole(A,540,1690);senta(A,t,1,{f:f(540),j:f(840),p:{olharX:-olha(215,q,300),olharY:1}});bola(A,q);perg(A,'ELA VAI PARAR?',t,e)}},
+{quem:'narrador',fala:'E agora? Será que a bola vai parar?',pausa:2.9,sons:[['boing',.6],['boing',1.2],['boing',1.8]],desenha(A,t,e){parque(A,t+48);const n=Math.ceil(e.dur/.6)+1,xs=[95,95,200,370,540,720,880,960,820,680,540],P=xs.map((x,i)=>[i*.6,x,1690,170]);P.push([xs.length*.6,540,1690,170],[(xs.length+1)*.6,540,1690,170]);const q=onde(t,P);const f=n=>({olharX:olha(n,q,300),olharY:1});bambole(A,540,1690);senta(A,t,1,{f:f(540),j:f(840),p:{olharX:-olha(215,q,300),olharY:1}});bola(A,q);perg(A,'ELA VAI PARAR?',t,e,118)}},
 // 11. parou
 {quem:'narrador',fala:'Ela voltou para casa e parou!',min:3.9,sons:[['boing',.5],['boing',.95],['pop',1.33],['pop',1.63],['pop',1.85],['plim',2.5]],desenha(A,t,e){parque(A,t+55);bambole(A,540,1690);const q=onde(t,[[0,540,1690,160],[.5,540,1690,115],[.95,540,1690,75],[1.33,540,1690,42],[1.63,540,1690,20],[1.85,540,1690,8],[2,540,1690,0],[99,540,1690,0]]),o={olharX:0,olharY:1,emocao:t>2&&t<2.9?'surpreso':'feliz'};senta(A,t,1,{f:o,j:{...o,olharX:-.8},p:{...o,olharX:-.8}});bola(A,q,78,lp(.6,0,su(t/2.2)));if(t>2.3)for(let i=0;i<6;i++)A.estrela(540+C(i*1.05+t)*150,1610+S(i*1.05+t)*105,18+5*S(t*5+i),['#fff','#ffd23f'][i%2],t+i)}},
-// 12. fim: ela também estava cansada
-{quem:'fuba',fala:'A bola também queria descansar!',min:4.4,sons:[['pop',.3],['plim',2.8]],desenha(A,t,e){parque(A,t+59);bambole(A,540,1690);const r=S(t*2.6);senta(A,t,1,{f:{boca:e.boca,olharY:t<2?1:0,emocao:t>2.6&&!e.falando?'rindo':'feliz',braco:[t>2.4?-.4+S(t*7)*.2:.85,.85]},j:{emocao:t>1.6?'dormindo':'feliz',giro:S(t*2.6)*.03},p:{emocao:t>2.6?'rindo':'feliz',olharX:-.6,olharY:1}});
- A.c.save();A.c.globalAlpha=.2;A.elipse(540,1694,80,16,'#000',0);A.c.restore();bolaD(A,540,1690-78*(1+r*.035),78,S(t*1.3)*.1,1-r*.03,1+r*.035);for(let i=0;i<3;i++){const u=mod(t*.42+i/3,1);A.c.save();A.c.globalAlpha=S(u*PI);A.texto('z',650+u*90+S(u*7)*14,1600-u*150,46+u*40,'#fff');A.c.restore()}if(t>2.7)A.texto('FIM!',540,430,220*A.quica((t-2.7)/.5),'#ffd23f')}}];
+// 12. fim: a bola parou, e agora quem não para é a turma
+{quem:'fuba',fala:'Agora quem pula somos nós!',min:4.4,sons:[['boing',.45],['boing',1.05],['boing',1.65],['boing',2.25],['plim',2.8],['boing',3.45],['boing',4.05]],desenha(A,t,e){parque(A,t+59);bambole(A,540,1690);if(t<.4)senta(A,t,1-su(t/.4),{f:{boca:e.boca,olharY:.6}});
+ else for(const[q,x,y,s,d]of[['pipa',215,1420,.76,.2],['jaja',840,1420,.76,.4],['fuba',540,1400,.8,0]]){const u=t-.45-d,h=u>0?abs(S(u/.6*PI)):0;A.personagem(q,x,y,s,{t:t+x,vira:q==='pipa',boca:q==='fuba'?e.boca:0,pulo:h*130,braco:lp(.7,-.6,h),emocao:q==='fuba'&&t<2.4?'feliz':'rindo'})}
+ bola(A,{x:540,g:1690,alt:0,am:0},78,0);if(t>2.7)A.texto('FIM!',540,430,220*A.quica((t-2.7)/.5),'#ffd23f')}}];
 function cam(A,t,dx,fn,z=1){parque(A,t,dx);A.grupo(540,1450,z,0,()=>{A.c.translate(-dx-540,-1450);fn()})}
 // a turma sentada na grama; k = 0 em pé .. 1 sentada
 function senta(A,t,k,o){for(const[n,q,x,y,s]of[['p','pipa',215,1420,.76],['j','jaja',840,1420,.76],['f','fuba',540,1400,.8]]){const a={t:t+x,braco:.85,vira:n==='p',...(o.b||{}),...(o[n]||{})};if(k<.6)A.personagem(q,x,y,s,{...a,pulo:(1-k)*40});else sentado(A,q,x,y,s,a)}}

@@ -37,3 +37,4 @@ Voz neural Piper `cadu` (pt_BR, dados CC0), com um tom por personagem. Falas de 
 - Coisas para contar ficam separadas, grandes e sem nada passando na frente. A contagem com a criança leva pelo menos meio segundo por número.
 - Rabo do Jajá e bico da Pipa inteiros na tela, também na capa.
 - Palavras que a voz também embola: grilo, gotinha no fim da frase, pedra, careta, flor, pé.
+- Nada de comida com risco de engasgo para crianças pequenas (pipoca, amendoim, uva inteira, bala, pirulito, salsicha em rodela), nem como piada.

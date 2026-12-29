@@ -62,7 +62,7 @@ const cenas=[
 {quem:'fuba',fala:'O lado mais pesado sempre desce!',min:3.7,sons:[['tum',.4],['plim',1.3]],desenha(A,t,e){praca(A,t+4);turma(A,t,[['fuba',XE,{boca:e.boca,olharX:.2,olharY:t>1?0:.7,braco:[.7,-.3+S(t*7)*.2]}],['pipa',535,{olharX:t<1.4?-.7:.6,olharY:.5}],['jaja',XD,{olharY:.7,olharX:-.2}]]);gangorra(A,-AM,['ab'],['tr']);
  const k=A.quica((t-.4)/.4),q=A.quica((t-1.3)/.4);if(t>.4){A.texto('PESADO',265,390,118*k,'#ffb35c',400);A.grupo(265,560,k,0,()=>seta(A,0,0,1,'#ff922e',t))}if(t>1.3){A.texto('LEVE',815,390,118*q,'#bfe4ff',400);A.grupo(815,560,q,0,()=>seta(A,0,0,-1,'#7cc8f5',t))}}},
 // 3. pergunta 1: duas abóboras iguais
-{quem:'pipa',fala:'E com duas abóboras iguais?',pausa:2.8,sons:[['pop',.2]],desenha(A,t,e){praca(A,t+8);turma(A,t,[['fuba',XE,{olharY:.6,olharX:.4}],['pipa',535,{boca:e.boca,olharX:.6,olharY:.4,braco:[.7,-.2+S(t*6)*.15]}],['jaja',XD,{braco:.25,olharX:-.5,olharY:.5,giro:S(t*3)*.02}]]);gangorra(A,-AM,['ab'],[]);obj(A,'ab',XD,TY-6+S(t*3)*3);perg(A,'E AGORA?',t,e,180)}},
+{quem:'pipa',fala:'E se forem duas abóboras iguais?',pausa:2.8,sons:[['pop',.2]],desenha(A,t,e){praca(A,t+8);turma(A,t,[['fuba',XE,{olharY:.6,olharX:.4}],['pipa',535,{boca:e.boca,olharX:.6,olharY:.4,braco:[.7,-.2+S(t*6)*.15]}],['jaja',XD,{braco:.25,olharX:-.5,olharY:.5,giro:S(t*3)*.02}]]);gangorra(A,-AM,['ab'],[]);obj(A,'ab',XD,TY-6+S(t*3)*3);perg(A,'E AGORA?',t,e,180)}},
 // 4. equilibra
 {quem:'jaja',fala:'As duas pesam igual e equilibram!',min:4.3,sons:[['tum',.6],['boing',.75],['boing',1.6],['plim',2.9]],desenha(A,t,e){const u=t-.6,a=oscila(u,-AM);praca(A,t+13);turma(A,t,[['fuba',XE,{olharY:.6,olharX:.4,emocao:t>.8&&t<2?'surpreso':t>3?'rindo':'feliz',braco:t>3?-.6:.8}],['pipa',535,{olharY:.6,olharX:S(u*4.6)*.8,braco:t>3?-.6:.8}],['jaja',XD,{boca:e.boca,olharX:-.3,olharY:.6,braco:t<.6?.25:t>3?-.6:.5}]]);
  gangorra(A,a,['ab'],t>=.6?['ab']:[]);if(t<.6)baixa(A,'ab',XD,TY-6,-AM,1,su(t/.58));if(t>2.9){A.texto('IGUAL!',540,390,190*A.quica((t-2.9)/.45),'#a8f07a')}}},
@@ -80,14 +80,14 @@ const cenas=[
  gangorra(A,-AM,['ab'],[]);const mx=FX+158,my=lp(y,968,k)-j*.35;obj(A,'el',lp(x,mx+78,k),my-j*.65-6,lp(-AM,0,k)+(t>1.1?S((t-1.1)*4.2)*.06:0),lp(1,1.08,k));
  A.personagem('fuba',FX,TY,ES,{t,boca:e.boca,braco:[.7,lp(.3,-.72,k)-j*.004],olharX:.7,olharY:k>.5?-.4:.4});if(t>1.3)A.texto('LEVE!',540,390,180*A.quica((t-1.3)/.4),'#bfe4ff',600)}},
 // 10. a criança faz força junto
-{quem:'narrador',fala:'Faça força e levante a abóbora!',pausa:3,sons:[['pop',.1],['tum',2.8],['tum',3.7],['tum',4.6]],desenha(A,t,e){const u=cl((t-(e.dur-3))/2.6),k=su(u)*.75+S(t*3)*.02,tre=u>0&&u<1?S(t*60)*3.5:0,Y=1500,s=.76;praca(A,t+41);const f=n=>({t:t+n,emocao:'feliz',braco:lp(1.05,.3,k)+(u>0?S(t*50)*.02:0),olharY:.7,giro:tre*.004});
+{quem:'narrador',fala:'Agora, faça força com o Fubá!',pausa:3,sons:[['pop',.1],['tum',2.8],['tum',3.7],['tum',4.6]],desenha(A,t,e){const u=cl((t-(e.dur-3))/2.6),k=su(u)*.75+S(t*3)*.02,tre=u>0&&u<1?S(t*60)*3.5:0,Y=1500,s=.76;praca(A,t+41);const f=n=>({t:t+n,emocao:'feliz',braco:lp(1.05,.3,k)+(u>0?S(t*50)*.02:0),olharY:.7,giro:tre*.004});
  A.personagem('pipa',190,Y-20,s,{...f(1),olharX:.7});A.personagem('jaja',835,Y-20,s,{...f(2),olharX:-.7});A.personagem('fuba',525,Y+40,s,f(0));A.grupo(525+tre,lp(Y+66,Y-22,k),1.1,0,()=>abobora(A));
  if(u>0&&u<1)for(let i=0;i<4;i++){const v=mod(t*1.3+i*.25,1),d=i%2?1:-1;A.c.save();A.c.globalAlpha=1-v;A.circulo(525+d*(165+v*50),Y-330-S(v*PI)*50-i*18,10,'#8ed6ff',5);A.c.restore()}
  if(u>0)A.texto('FORÇA!',540,390,(180+S(t*8)*6)*cl(A.quica(u*8),0,1.2),'#ffd23f')}},
 // 11. equilíbrio: silêncio
 {quem:'fuba',fala:'Agora, ninguém se mexe!',min:3.1,sons:[['pop',.2],['boing',1.9]],desenha(A,t,e){praca(A,t+47);turma(A,t,parados(t,{boca:e.boca}));gangorra(A,S(t*2.2)*.012,['ab'],['ab'])}},
 // 12. pergunta 3: chega a joaninha
-{quem:'narrador',fala:'A joaninha vai pousar. Qual lado desce agora?',pausa:2.8,sons:[['vup',.3],['vup',1.1],['pop',2]],desenha(A,t,e){praca(A,t+50);const[x,y]=voo(t),o={olharX:0};turma(A,t,parados(t,o,[x,y]));gangorra(A,S(t*2.2)*.012,['ab'],['ab']);joaninha(A,x,y,1.45,t,true);perg(A,'QUAL LADO?',t,e,152)}},
+{quem:'narrador',fala:'A joaninha vai pousar. Qual lado vai descer?',pausa:2.8,sons:[['vup',.3],['vup',1.1],['pop',2]],desenha(A,t,e){praca(A,t+50);const[x,y]=voo(t),o={olharX:0};turma(A,t,parados(t,o,[x,y]));gangorra(A,S(t*2.2)*.012,['ab'],['ab']);joaninha(A,x,y,1.45,t,true);perg(A,'QUAL LADO?',t,e,152)}},
 // 13. ela desempata
 {quem:'jaja',fala:'A joaninha desempatou a gangorra!',min:4.6,sons:[['pop',.55],['boing',1.1],['tum',2.15],['boing',2.4],['plim',3.4]],desenha(A,t,e){const u=t-.8,a=tomba(u,0,AM,1.35),ri=t>2.4,q=su(t/.55);praca(A,t+57);if(t>3.3)A.confete(t,26);
  turma(A,t,[['fuba',XE,{olharX:.8,olharY:.5,emocao:ri?'rindo':t>.9?'surpreso':'feliz',braco:ri?-.7:.8,pulo:ri?hop(t,6,24):0}],['pipa',535,{olharX:.7,olharY:.7,emocao:ri?'rindo':t>.9?'surpreso':'feliz',braco:ri?-.7:.8,pulo:ri?hop(t+.2,6,24):0}],['jaja',XD,{boca:e.boca,olharY:.8,emocao:ri&&!e.falando?'rindo':'feliz',braco:ri?-.7:.5,pulo:ri?hop(t+.4,6,20):0}]]);

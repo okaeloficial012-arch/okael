@@ -4,7 +4,7 @@
 const L='#3b2a3f',PI=Math.PI,S=Math.sin,C=Math.cos,abs=Math.abs;
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lp=(a,b,p)=>a+(b-a)*p,su=p=>{p=cl(p);return p*p*(3-2*p)},mod=(v,n)=>((v%n)+n)%n;
 const tr=(c,cor,w)=>{c.strokeStyle=cor;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.stroke()};
-const OFF=[[3,9],[13,19],[23,33],[53,56]],toca=T=>!OFF.some(([a,b])=>T>=a-1e-6&&T<b);
+const OFF=[[3,9],[14.5,20.5],[26,36],[56,59]],toca=T=>!OFF.some(([a,b])=>T>=a-1e-6&&T<b);
 // ---- praça. T manda nas notas musicais do rádio
 function praca(A,t,T,o={}){const c=A.c,g=c.createLinearGradient(0,0,0,1100);g.addColorStop(0,'#7dd0fa');g.addColorStop(1,'#e8f9ff');c.fillStyle=g;c.fillRect(0,0,1080,1920);
  A.grupo(170,270,1,t*.15,()=>{for(let i=0;i<12;i++){c.rotate(PI/6);A.caixa(-9,105,18,42,9,'#ffd76b',0)}});A.circulo(170,270,88,'#ffe07a',0);
@@ -61,7 +61,7 @@ const dancando=(d,T,e,quem,ex={})=>({pose:n=>danca(d,n,T),op:n=>({t:T,boca:n===q
 // congelado: entra na pose em 0,12 s e para; só os olhos espiam. tf = relógio parado (sem piscar)
 const gelo=(d0,k,t,T0,o={})=>({pose:n=>{const q=mix(danca(d0,n,T0-.001),POSE[k][n],su(t/.12)),w=o.treme?o.treme(n):0;return{...q,g:q.g+w}},op:n=>({t:1.2,pisca:false,emocao:t<.6?'surpreso':'feliz',...(o.op?o.op(n):{})}),ro:o.ro});
 const parou=(A,t,s='PAROU!',k='#ff8fa0')=>{if(t<1.9)A.texto(s,540,430,200*A.quica(t/.3),k)};
-const vez=(A,t,e,s,k=1)=>{if(!e.falando&&t>1.9)A.texto(s,540,430,150*A.quica((t-1.9)/.3),'#ffd23f')};
+const vez=(A,t,e,s,k=1)=>{if(!e.falando&&t>1.9)A.texto(s,540,430,150*A.quica((t-1.9)/.3),'#ffd23f',900)};
 const lado=(t,a,b,v)=>su((t-a)/.15)*(1-su((t-b)/.15))*v;
 // ---- borboleta
 function borb(A,x,y,s,r,t,pousada){const c=A.c,f=pousada?.62+S(t*5)*.22:.3+.7*abs(S(t*15));A.grupo(x,y,s,r,()=>{for(const d of[-1,1])A.grupo(0,0,[d*f,1],0,()=>{A.elipse(36,-46,38,32,'#8f7bf0',7,-.6);A.circulo(40,-50,12,'#ffe27a',0);A.elipse(28,-6,26,22,'#ff9fd0',7,.5);A.circulo(29,-6,8,'#fff',0)});for(const d of[-1,1]){c.beginPath();c.moveTo(0,-46);c.quadraticCurveTo(d*4,-70,d*18,-78);tr(c,L,6);A.circulo(d*18,-78,5,L,0)}A.linha([[0,-46],[0,10]],L,19);A.linha([[0,-44],[0,8]],'#6b4d86',8)})}
@@ -76,28 +76,28 @@ const cenas=[
 {quem:'fuba',fala:'Vamos brincar de estátua!',...D(3),desenha(A,t,e){cena(A,t,t,dancando(1,t,e,'fuba'))}},
 // 3-9 parada 1
 {quem:'narrador',fala:'A música parou, ninguém se mexe!',...D(6),sons:[['pop',3.9],['pop',4.9]],desenha(A,t,e){cena(A,t,3+t,gelo(1,1,t,3,{op:n=>({olharX:n==='jaja'?lado(t,3.9,5.6,.9):n==='pipa'?lado(t,4.9,5.6,-.9):0})}));parou(A,t);vez(A,t,e,'NÃO SE MEXA!')}},
-// 9-13 dança 2
-{quem:'pipa',fala:'Agora, dance com a gente!',...D(4),desenha(A,t,e){cena(A,t,9+t,dancando(2,9+t,e,'pipa'));if(!e.falando&&t>1)A.texto('DANCE!',540,430,190*(1+abs(S(t*2*PI))*.06),'#8ff08a')}},
-// 13-19 parada 2: num pé só; o Jajá quase cai
-{quem:'narrador',fala:'Parou outra vez! Vire uma estátua!',...D(6),sons:[['boing',3.5],['boing',4.3],['pop',5.2]],desenha(A,t,e){const w=u=>u<0?0:Math.exp(-u*3)*S(u*13)*.13;cena(A,t,13+t,gelo(2,2,t,13,{treme:n=>n==='jaja'?w(t-3.5)+w(t-4.3):0,op:n=>({olharX:n==='jaja'?(t>3.5&&t<5?S(t*9)*.8:0):t>4&&t<5.4?(n==='pipa'?-.9:-.8):0,emocao:n==='jaja'&&t>3.5&&t<5?'surpreso':t<.6?'surpreso':'feliz'})}));parou(A,t);vez(A,t,e,'ESTÁTUA!')}},
-// 19-23 dança 3
-{quem:'jaja',fala:'Agora, mexa bem os braços!',...D(4),desenha(A,t,e){cena(A,t,19+t,dancando(3,19+t,e,'jaja'));if(!e.falando&&t>1)A.texto('DANCE!',540,430,190*(1+abs(S(t*2*PI))*.06),'#8ff08a')}},
-// 23-27.5 parada 3: a mais engraçada, e chega a borboleta
-{quem:'narrador',fala:'Parou! E chegou uma borboleta!',...D(4.5),sons:[['vup',1.2],['vup',2.4],['plim',3.65]],desenha(A,t,e){const T=23+t,q=POSE[3].fuba,al=nariz(LUG.fuba[0],LUG.fuba[1],ES,q.g),k=su((t-.9)/2.7),X=lp(-90,al[0],k)+S(k*PI*2)*190,Y=lp(760,al[1],k)-S(k*PI)*230+S(t*7)*14*(1-k),po=k>=1;
- cena(A,t,T,{...gelo(3,3,t,23,{op:n=>n==='fuba'?{olharX:cl((X-540)/260,-1,1),olharY:-.4}:{olharX:n==='pipa'&&t>1.4?-.7:0},ro:n=>n==='jaja'?A=>{olhos(A,76,-565,41,.42,.1);lingua(A,0,-372,.1)}:n==='fuba'&&po?vesgo(su((t-3.6)/.2)):null}),extra:()=>borb(A,X,Y,po?.66:1.05-.39*su((t-2.8)/.8),po?q.g:S(t*4)*.25,t,po)});if(t<.9)parou(A,t)}},
-// 27.5-33 vai rir?
-{quem:'narrador',fala:'Será que o Fubá vai rir?',...D(5.5),sons:[['pop',.3],['boing',2.6],['boing',3.5],['boing',4.3],['pop',5]],desenha(A,t,e){const T=27.5+t,f=.15+.85*cl(t/5.5),imp=[2.6,3.5,4.3].reduce((a,b)=>a+(t>b?Math.exp(-(t-b)*4):0),0),g=.06+S(t*34)*.012*f+S(t*20)*.035*imp,x=540,y=1880,s=1.62;praca(A,T,T,{limpo:1});radio(A,175,1060,.8,T,t);
+// 9-14.5 dança 2 (2,8 s só de música para a criança dançar)
+{quem:'pipa',fala:'Agora, dance com a gente!',...D(5.5),desenha(A,t,e){cena(A,t,9+t,dancando(2,9+t,e,'pipa'));if(!e.falando&&t>1)A.texto('DANCE!',540,430,190*(1+abs(S(t*2*PI))*.06),'#8ff08a')}},
+// 14.5-20.5 parada 2: num pé só; o Jajá quase cai
+{quem:'narrador',fala:'Parou outra vez! Vire uma estátua!',...D(6),sons:[['boing',3.5],['boing',4.3],['pop',5.2]],desenha(A,t,e){const w=u=>u<0?0:Math.exp(-u*3)*S(u*13)*.13;cena(A,t,14.5+t,gelo(2,2,t,14.5,{treme:n=>n==='jaja'?w(t-3.5)+w(t-4.3):0,op:n=>({olharX:n==='jaja'?(t>3.5&&t<5?S(t*9)*.8:0):t>4&&t<5.4?(n==='pipa'?-.9:-.8):0,emocao:n==='jaja'&&t>3.5&&t<5?'surpreso':t<.6?'surpreso':'feliz'})}));parou(A,t);vez(A,t,e,'ESTÁTUA!')}},
+// 20.5-26 dança 3
+{quem:'jaja',fala:'Agora, mexa bem os braços!',...D(5.5),desenha(A,t,e){cena(A,t,20.5+t,dancando(3,20.5+t,e,'jaja'));if(!e.falando&&t>1)A.texto('DANCE!',540,430,190*(1+abs(S(t*2*PI))*.06),'#8ff08a')}},
+// 26-30.5 parada 3: a mais engraçada, e chega a borboleta
+{quem:'narrador',fala:'Parou! E chegou uma borboleta!',...D(4.5),sons:[['vup',1.2],['vup',2.4],['plim',3.65]],desenha(A,t,e){const T=26+t,q=POSE[3].fuba,al=nariz(LUG.fuba[0],LUG.fuba[1],ES,q.g),k=su((t-.9)/2.7),X=lp(-90,al[0],k)+S(k*PI*2)*190,Y=lp(760,al[1],k)-S(k*PI)*230+S(t*7)*14*(1-k),po=k>=1;
+ cena(A,t,T,{...gelo(3,3,t,26,{op:n=>n==='fuba'?{olharX:cl((X-540)/260,-1,1),olharY:-.4}:{olharX:n==='pipa'&&t>1.4?-.7:0},ro:n=>n==='jaja'?A=>{olhos(A,76,-565,41,.42,.1);lingua(A,0,-372,.1)}:n==='fuba'&&po?vesgo(su((t-3.6)/.2)):null}),extra:()=>borb(A,X,Y,po?.66:1.05-.39*su((t-2.8)/.8),po?q.g:S(t*4)*.25,t,po)});if(t<.9)parou(A,t)}},
+// 30.5-36 vai rir?
+{quem:'narrador',fala:'Será que o Fubá vai rir?',...D(5.5),sons:[['pop',.3],['boing',2.6],['boing',3.5],['boing',4.3],['pop',5]],desenha(A,t,e){const T=30.5+t,f=.15+.85*cl(t/5.5),imp=[2.6,3.5,4.3].reduce((a,b)=>a+(t>b?Math.exp(-(t-b)*4):0),0),g=.06+S(t*34)*.012*f+S(t*20)*.035*imp,x=540,y=1880,s=1.62;praca(A,T,T,{limpo:1});radio(A,175,1060,.8,T,t);
  bon(A,'fuba',x,y,s,{b:[.2,-1.05+S(t*30)*.03*f],g,p:imp*12,l:0,lx:0,ly:0},{t:1.2,pisca:false},segura(f,t));const al=nariz(x,y-imp*12,s,g);borb(A,al[0],al[1],1.12,g,t,true);if(!e.falando&&t>1)A.texto('VAI RIR?',540,430,170*(1+S(t*5)*.03),'#ffd23f')}},
-// 33-37 a gargalhada, e a música volta
-{quem:'fuba',fala:'A borboleta me fez cócegas!',...D(4),sons:[['boing',.05],['vup',.2],['boing',2.9],['boing',3.4]],desenha(A,t,e){const T=33+t,al=nariz(LUG.fuba[0],1665,ES,.1),k=su(t/1.6);cena(A,t,T,{pose:n=>{const i=ORD.indexOf(n),r=t<(n==='fuba'?0:.9)?POSE[3][n]:{...N0,b:[-.1+S(t*13+i)*.35,-.1-S(t*13+i)*.35],g:S(t*8+i)*.1,p:abs(S(t*7+i))*34};return n==='fuba'?r:mix(POSE[3][n],r,su((t-.9)/.2))},op:n=>n==='fuba'?{t:T,boca:Math.max(e.boca,e.falando?0:.45+.3*S(t*22)),emocao:'rindo'}:{t:T,emocao:t<.9?'surpreso':'rindo',boca:t>1?.4+.3*S(t*20+(n==='pipa'?1:0)):0,olharX:n==='jaja'?.8:-.8},extra:()=>borb(A,lp(al[0],930,k)+S(t*5)*20,lp(al[1],560,k)-S(k*PI)*260+S(t*6)*14,lp(.66,.95,k),S(t*4)*.25,t)})}},
-// 37-41 todos dançam, o coala não
-{quem:'pipa',fala:'Olhem, o coala nem piscou!',...D(4),sons:[['pop',.2],['plim',2.2]],desenha(A,t,e){const T=37+t,c=A.c,k=su((t-.9)/1.3),z=lp(1,1.45,k),fx=lp(540,760,k),fy=lp(960,985,k);c.save();c.translate(540,960);c.scale(z,z);c.translate(-cl(fx,540/z,1080-540/z),-fy);const q=dancando(1,T,e,'pipa');cena(A,t,T,{pose:q.pose,op:n=>({...q.op(n),emocao:'feliz',vira:n==='pipa',olharX:n==='pipa'?-.4:.8,olharY:-1})});c.restore()}},
-// 41-46 pergunta
-{quem:'narrador',fala:'Por que ele não se mexe?',...D(5),sons:[['pop',.1],['pop',3]],desenha(A,t,e){perto(A,t,41+t,0,{});if(!e.falando&&t>1)A.texto('POR QUÊ?',540,400,165*(1+S(t*5)*.03),'#ffd23f')}},
-// 46-50 a resposta
-{quem:'jaja',fala:'Ele é uma estátua mesmo!',...D(4),sons:[['vup',.15],['tum',2.2],['tum',2.5],['plim',2.9]],desenha(A,t,e){perto(A,t,46+t,su((t-.1)/1),{ri:t>2.8,su:t>.7&&t<2.2,boca:e.boca,toc:t>2&&t<2.75?abs(S((t-2.05)/.3*PI)):0})}},
-// 50-56 todos fazem a pose do coala
-{quem:'narrador',fala:'Agora, faça a pose do coala!',...D(6),sons:[['plim',3.05],['pop',4.4]],desenha(A,t,e){const T=50+t,g=t>=3,po=n=>g?mix(danca(2,n,52.999),POSE[4][n],su((t-3)/.12)):danca(2,n,T);praca(A,T,T,{limpo:1});if(!g||t<5.9)A.confete(T,26);radio(A,165,1050,.62,T,t);coala(A,560,1175,.72,{vaso:1});
+// 36-40 a gargalhada, e a música volta
+{quem:'fuba',fala:'Que cócegas no meu nariz!',...D(4),sons:[['boing',.05],['vup',.2],['boing',2.9],['boing',3.4]],desenha(A,t,e){const T=36+t,al=nariz(LUG.fuba[0],1665,ES,.1),k=su(t/1.6);cena(A,t,T,{pose:n=>{const i=ORD.indexOf(n),r=t<(n==='fuba'?0:.9)?POSE[3][n]:{...N0,b:[-.1+S(t*13+i)*.35,-.1-S(t*13+i)*.35],g:S(t*8+i)*.1,p:abs(S(t*7+i))*34};return n==='fuba'?r:mix(POSE[3][n],r,su((t-.9)/.2))},op:n=>n==='fuba'?{t:T,boca:Math.max(e.boca,e.falando?0:.45+.3*S(t*22)),emocao:'rindo'}:{t:T,emocao:t<.9?'surpreso':'rindo',boca:t>1?.4+.3*S(t*20+(n==='pipa'?1:0)):0,olharX:n==='jaja'?.8:-.8},extra:()=>borb(A,lp(al[0],930,k)+S(t*5)*20,lp(al[1],560,k)-S(k*PI)*260+S(t*6)*14,lp(.66,.95,k),S(t*4)*.25,t)})}},
+// 40-44 todos dançam, o coala não
+{quem:'pipa',fala:'Olhem, o coala nem piscou!',...D(4),sons:[['pop',.2],['plim',2.2]],desenha(A,t,e){const T=40+t,c=A.c,k=su((t-.9)/1.3),z=lp(1,1.45,k),fx=lp(540,760,k),fy=lp(960,985,k);c.save();c.translate(540,960);c.scale(z,z);c.translate(-cl(fx,540/z,1080-540/z),-fy);const q=dancando(1,T,e,'pipa');cena(A,t,T,{pose:q.pose,op:n=>({...q.op(n),emocao:'feliz',vira:n==='pipa',olharX:n==='pipa'?-.4:.8,olharY:-1})});c.restore()}},
+// 44-49 pergunta
+{quem:'narrador',fala:'Por que ele não se mexe?',...D(5),sons:[['pop',.1],['pop',3]],desenha(A,t,e){perto(A,t,44+t,0,{});if(!e.falando&&t>1)A.texto('POR QUÊ?',540,400,165*(1+S(t*5)*.03),'#ffd23f')}},
+// 49-53 a resposta
+{quem:'jaja',fala:'Ele é uma estátua mesmo!',...D(4),sons:[['vup',.15],['tum',2.2],['tum',2.5],['plim',2.9]],desenha(A,t,e){perto(A,t,49+t,su((t-.1)/1),{ri:t>2.8,su:t>.7&&t<2.2,boca:e.boca,toc:t>2&&t<2.75?abs(S((t-2.05)/.3*PI)):0})}},
+// 53-59 todos fazem a pose do coala
+{quem:'narrador',fala:'Agora, faça a pose do coala!',...D(6),sons:[['plim',3.05],['pop',4.4]],desenha(A,t,e){const T=53+t,g=t>=3,po=n=>g?mix(danca(2,n,55.999),POSE[4][n],su((t-3)/.12)):danca(2,n,T);praca(A,T,T,{limpo:1});if(!g||t<5.9)A.confete(T,26);radio(A,165,1050,.62,T,t);coala(A,560,1175,.72,{vaso:1});
  for(const n of ORD){const[x,y]={jaja:[190,1640],pipa:[850,1640],fuba:[525,1735]}[n];bon(A,n,x,y,.72,po(n),g?{t:1.2,pisca:false,olharX:lado(t,4.4,5.5,n==='jaja'?.7:n==='pipa'?-.7:0),olharY:0}:{t:T,emocao:t>1.9?'rindo':'feliz'})}if(g)A.texto('FIM!',540,400,200*A.quica((t-3)/.4),'#ffd23f')}}];
 // plano do coala de perto, com a turma em volta. v = vaso saindo
 function perto(A,t,T,v,o){praca(A,T,T,{limpo:1});radio(A,150,1055,.62,T,t);const h=abs(S(T*PI*2))*8,m=n=>({t:T+(n==='pipa'?1:0),emocao:o.ri?'rindo':o.su?'surpreso':'feliz'}),p=o.ri?abs(S(T*2*PI))*26:h;
@@ -106,9 +106,9 @@ function perto(A,t,T,v,o){praca(A,T,T,{limpo:1});radio(A,150,1055,.62,T,t);const
  bon(A,'fuba',165,1700,.72,{...N0,b:[.6,lp(.3,-.3+nw*.35,nw?1:0)],p:p*.8},{...m('fuba'),olharX:.8,olharY:-.8});bon(A,'pipa',905,1740,.7,{...N0,b:[.5,.5],p:p*.9},{...m('pipa'),vira:true,olharX:.7,olharY:-.9})}
 // guarda: se a voz mudar e ficar mais longa que a cena, a música sairia do lugar
 for(const s of cenas){const d=s.desenha;s.desenha=(A,t,e)=>{if(e.dur>s.min+.01)throw Error('fala mais longa que a cena ('+e.dur.toFixed(2)+' s): "'+s.fala+'"');d(A,t,e)}}
-// ---- música: 224 passos de 0,25 s = 56 s; muda nos trechos OFF
+// ---- música: 236 passos de 0,25 s = 59 s; muda nos trechos OFF
 const ME=[0,4,7,4,9,7,4,null,5,9,12,9,7,null,4,null,2,5,9,5,7,4,0,null,7,7,9,11,12,null,7,null],BA=[0,5,7,0,2,7,0,7],MU=-Infinity; // MU = frequência zero, sem som
-const melodia=[...Array(224)].map((_,i)=>toca(i/4)&&toca((i+1)/4)?ME[i%32]:null),baixo=[...Array(56)].map((_,i)=>toca(i)?BA[i%8]:MU);
+const melodia=[...Array(236)].map((_,i)=>toca(i/4)&&toca((i+1)/4)?ME[i%32]:null),baixo=[...Array(59)].map((_,i)=>toca(i)&&toca(i+.5)?BA[i%8]:MU);
 module.exports={titulo:'Estátua! A música parou 🦋',
 descricao:'A música toca e todo mundo dança. A música para e ninguém se mexe! Brinque junto: dance, vire uma estátua e tente não rir quando a borboleta pousar no nariz do Fubá. Descubra também por que o coala é tão bom nessa brincadeira.\n#desenhoinfantil #brincadeira #turmadofubá',
-capa:{texto:"",t:16.8},musica:{bpm:120,tom:60,melodia,baixo},cenas};
+capa:{texto:"",t:18.3},musica:{bpm:120,tom:60,melodia,baixo},cenas};

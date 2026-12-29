@@ -28,7 +28,7 @@ const meioY=(th)=>G+8+R*S(th)*.5-R*(1-C(th));
 const corda=(A,a,b,th)=>fita(A,u=>{const w=1-Math.pow(abs(2*u-1),2.6);return[lp(a[0],b[0],u),lp(lp(a[1],b[1],u),meioY(th),w)]});
 const MAO={fuba:[130,235,'#c98a55'],jaja:[112,240,'#5fcb62'],pipa:[120,250,'#4d568c']},ST=.66,SP=.76;
 // quem bate a corda; lado -1 esquerda, 1 direita. devolve a posição da mão de dentro
-function batedor(A,nome,lado,ph,t,o={}){const v=nome==='jaja'?lado<0:nome==='pipa'?lado>0:false,x=540+lado*(nome==='jaja'?335:400),a=-.5+.2*S(PI*ph)*(o.amp??1),i=(lado<0)===v?0:1,b=[1.15,1.15];b[i]=a;const pu=o.pulo||0;
+function batedor(A,nome,lado,ph,t,o={}){const v=nome==='jaja'?lado<0:nome==='pipa'?lado>0:false,x=540+lado*(nome==='jaja'?335:400),a=.42+.14*S(PI*ph)*(o.amp??1),i=(lado<0)===v?0:1,b=[1.15,1.15];b[i]=a;const pu=o.pulo||0;
  A.personagem(nome,x,G-20,ST,{t:t+lado,vira:v,olharX:-lado*(v?-1:1)*.9,olharY:o.olharY??.1,boca:o.boca||0,emocao:o.emocao||'feliz',braco:b,pulo:pu});
  const[mx,my,k]=MAO[nome],h=[x-lado*(mx+C(a)*112)*ST,G-20-pu+(-my+S(a)*112)*ST];return{h,k}}
 const punho=(A,{h,k},lado)=>{A.grupo(h[0],h[1],1,lado*-.35,()=>A.caixa(-13,-34,26,68,12,'#ffd23f',7));A.circulo(h[0],h[1],20,k,7)};
@@ -74,13 +74,13 @@ const cenas=[
 // 2. a vez das palmas
 {quem:'narrador',fala:'Agora bata palmas com a corda!',...N(10),sons:bat(10),desenha(A,t,e){roda(A,t,e,{pula:'fuba',esq:'jaja',dir:'pipa',emoP:t>4?'rindo':'feliz'});TX(A,'PALMAS!',t,3*B)}},
 // 3. versinho do Fubá: vai para lá
-{quem:'pipa',fala:'Vem pulando o seu Fubá, um pulinho para lá!',...N(10),sons:bat(10),desenha(A,t,e){roda(A,t,e,{pula:'fuba',esq:'jaja',dir:'pipa',boca:{pipa:V(e)},dx:passo(t,5,48),ox:t>2.6?.8:0,emoP:t>4?'rindo':'feliz'});TX(A,'PARA LÁ!',t,5*B-.1)}},
+{quem:'pipa',fala:'Vai pulando o seu Fubá, um pulinho para lá!',...N(10),sons:bat(10),desenha(A,t,e){roda(A,t,e,{pula:'fuba',esq:'jaja',dir:'pipa',boca:{pipa:V(e)},dx:passo(t,5,48),ox:t>2.6?.8:0,emoP:t>4?'rindo':'feliz'});TX(A,'PARA LÁ!',t,5*B-.1)}},
 // 4. versinho do Jajá: vem para cá
-{quem:'fuba',fala:'Vai pulando o seu Jajá, um pulinho para cá!',...N(10),sons:bat(10),desenha(A,t,e){roda(A,t,e,{pula:'jaja',esq:'fuba',dir:'pipa',boca:{fuba:V(e)},dx:passo(t,5,-48),ox:t>2.6?-.8:0,emoP:t>4?'rindo':'feliz'});TX(A,'PARA CÁ!',t,5*B-.1,'#a8f07a')}},
+{quem:'fuba',fala:'Vem pulando o seu Jajá, um pulinho para cá!',...N(10),sons:bat(10),desenha(A,t,e){roda(A,t,e,{pula:'jaja',esq:'fuba',dir:'pipa',boca:{fuba:V(e)},dx:passo(t,5,-48),ox:t>2.6?-.8:0,emoP:t>4?'rindo':'feliz'});TX(A,'PARA CÁ!',t,5*B-.1,'#a8f07a')}},
 // 5. pergunta: rima
 {quem:'narrador',fala:'Que nome rima com Jajá?',...N(8),sons:[['plim',.1]],desenha(A,t,e){praca(A,e.T);const p=[['pipa',175,.68],['fuba',905,.68]];for(const[n,x,s]of p)A.personagem(n,x,1390,s,{t:e.T+x,olharX:n==='pipa'?.6:-.6,olharY:.3,braco:.8,pulo:alto(dist(t+B/2),24)});A.personagem('jaja',530,1610,.92,{t:e.T,braco:[-.1+S(t*4)*.2,-.1-S(t*4)*.2],pulo:alto(dist(t),30)});if(!e.falando&&t>1)A.texto('RIMA COM JAJÁ?',540,470,118*(1+S(t*5)*.03),'#ffd23f')}},
 // 6. Fubá rima com Jajá
-{quem:'narrador',fala:'Fubá rima com Jajá!',...N(5),sons:[['plim',.15],['pop',2*B],['pop',3*B],['pop',4*B]],desenha(A,t,e){praca(A,e.T);A.confete(t,34);const h=alto(dist(t),70);A.personagem('fuba',345,1560,.98,{t:e.T,pulo:h,emocao:'rindo',braco:[.7,-.6]});A.personagem('jaja',770,1560,.98,{t:e.T,pulo:h,emocao:'rindo',braco:[-.6,.7]});TX(A,'FUBÁ!',t,.15,'#ffc27a',190,440);TX(A,'JAJÁ!',t,2*B,'#a8f07a',190,650)}},
+{quem:'narrador',fala:'Jajá rima com Fubá!',...N(5),sons:[['plim',.15],['pop',2*B],['pop',3*B],['pop',4*B]],desenha(A,t,e){praca(A,e.T);A.confete(t,34);const h=alto(dist(t),70);A.personagem('fuba',345,1560,.98,{t:e.T,pulo:h,emocao:'rindo',braco:[.7,-.6]});A.personagem('jaja',770,1560,.98,{t:e.T,pulo:h,emocao:'rindo',braco:[-.6,.7]});TX(A,'JAJÁ!',t,.15,'#a8f07a',190,440);TX(A,'FUBÁ!',t,2*B,'#ffc27a',190,650)}},
 // 7. versinho da Pipa: todos
 {quem:'jaja',fala:'Vem pulando a dona Pipa, toda a turma participa!',...N(11),sons:bat(11),desenha(A,t,e){roda(A,t,e,{pula:'pipa',esq:'fuba',dir:'jaja',boca:{jaja:V(e)},todos:t>4*B+.35,festa:t>4*B,emoP:t>4*B?'rindo':'feliz',emo:t>5.4?'rindo':'feliz'});TX(A,'TODA A TURMA!',t,5*B-.1,'#ffd23f',122)}},
 // 8. a corda vai parando

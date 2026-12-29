@@ -198,3 +198,53 @@ Em todos: marcar "conteúdo para crianças".
 **Título:** O arco-íris de giz da turma 🌈
 **Descrição:** Depois da chuva, a turma pinta um arco-íris de giz no chão, uma cor por vez, de 1 a 7. Ajude a dizer a próxima cor e descubra o que aparece no céu, do lado oposto ao sol! Para brincar de giz em casa, chame um adulto e escolha um lugar longe dos carros.
 #desenhoinfantil #cores #turmadofubá
+
+## 41
+**Título:** O espelho maluco do parque 🪞
+**Descrição:** No parque, cada espelho faz uma surpresa: um deixa comprido, outro deixa largo e outro vira tudo de cabeça para baixo. Diga em voz alta como cada amigo ficou! E o último espelho, será que é espelho mesmo? Passeie no parque sempre com um adulto por perto.
+#desenhoinfantil #opostos #turmadofubá
+
+## 42
+**Título:** Estátua! A música parou 🦋
+**Descrição:** A música toca e todo mundo dança. A música para e ninguém se mexe! Brinque junto: dance, vire uma estátua e tente não rir quando a borboleta pousar no nariz do Fubá. Descubra também por que o coala é tão bom nessa brincadeira.
+#desenhoinfantil #brincadeira #turmadofubá
+
+## 43
+**Título:** A fila do escorregador 🐌
+**Descrição:** O Jajá está com muita pressa, mas no escorregador cada um tem a sua vez. Conte os degraus, cante baixinho e diga de quem é a vez! No final, chega a hora do caracol mais educado do parquinho. No parque, brinque sempre com um adulto por perto.
+#desenhoinfantil #esperaravez #turmadofubá
+
+## 44
+**Título:** Gangorra equilibrada ⚖️
+**Descrição:** Abóbora, travesseiro e um elefantinho de pelúcia enorme: qual lado da gangorra vai descer? A turma descobre que o mais pesado desce, que pesos iguais equilibram e que tamanho não é peso. Responda antes de a tábua mexer e brinque no parque com um adulto por perto.
+#desenhoinfantil #ciênciaparacrianças #turmadofubá
+
+## 45
+**Título:** O balanço da Pipa esquecida 🫧
+**Descrição:** Lá na frente, a Pipa vê uma coisa de longe. Quando o balanço volta, ela já esqueceu! Balance o corpo junto, para frente e para trás, siga as pistas e adivinhe o que era. No balanço, sente, segure firme e tenha sempre um adulto por perto; brincadeira com sabão também é com o adulto.
+#desenhoinfantil #adivinha #turmadofubá
+
+## 46
+**Título:** Esconde-esconde do Jajá 🐊
+**Descrição:** O Jajá escondeu a cabeça e jura que ninguém está vendo o resto! Ajude o Fubá e a Pipa a achar o Jajá em cada esconderijo e, no final, descubra quem se escondeu sem querer. Para brincar em casa, escolham lugares abertos e seguros, com um adulto por perto.
+#desenhoinfantil #escondeesconde #turmadofubá
+
+## 47
+**Título:** Amarelinha: que número sumiu? 🍊
+**Descrição:** A turma pula amarelinha de 1 a 8, e cada um pula do seu jeito. Conte os pulos com o Fubá e descubra que número sumiu. No final, alguém bem redondinho também quer pular até o céu! Para brincar em casa, chame um adulto e escolha um chão liso, longe da rua.
+#desenhoinfantil #números #turmadofubá
+
+## 48
+**Título:** A bola que não para de pular 🔴
+**Descrição:** Uma bola sai pulando pelo parque e ninguém consegue segurar: nem com abraço, nem com balde. Diga pega quando ela passar e adivinhe para onde ela vai. Brinque de bola sempre longe da rua e com um adulto por perto.
+#desenhoinfantil #brincadeira #turmadofubá
+
+## 49
+**Título:** Pular corda batendo palmas 👏
+**Descrição:** A corda bate no chão, a turma pula e você marca o ritmo com palmas! O Fubá, o Jajá e a Pipa ganham versinhos com rima, até a corda ficar cansada e parar. Na brincadeira de verdade, corda é sempre com um adulto por perto, bem baixinha e só no chão.
+#desenhoinfantil #ritmo #turmadofubá
+
+## 50
+**Título:** Não senta! Tinta fresca no banco 🎨
+**Descrição:** A placa avisa que a tinta do banco está fresca, mas ninguém lê! Ajude a turma: avise bem alto antes de cada um sentar e lembre quem ficou com cada cor. Quem pintou foi a Vovó Tita, que é adulta, com tinta lavável que sai com água.
+#desenhoinfantil #cores #turmadofubá

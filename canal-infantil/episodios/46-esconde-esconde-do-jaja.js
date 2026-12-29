@@ -43,7 +43,7 @@ const cenas=[
 // 1. gancho: enfia só a cabeça
 {quem:'jaja',fala:'Aqui ninguém vai me ver!',min:3.2,sons:[['vup',.6],['boing',.95],['boing',2.1]],desenha(A,t,e){moitaCena(A,t,()=>{if(t<.62)P(A,'jaja',MO-130,CH+10,.9,{t,boca:e.boca,vira:true,olharX:-.7,braco:[-.3,-.3],emocao:'rindo'});else{const k=su((t-.62)/.3);bumbum(A,lp(MO-230,MO-110,k),CH+16,1,t)}},t>.7&&t<1.4?1:0)}},
 // 2. o Fubá conta
-{quem:'fuba',fala:'Um, dois, três! Lá vou eu!',min:3.2,pausa:.35,sons:[['pop',.2],['pop',.65],['pop',1.1],['plim',1.8]],desenha(A,t,e){const d=e.dur-.5,a=t>d*.55;mundo(A,t+4,-1250,()=>{P(A,'fuba',-1250,CH,1.12,{t:t+4,boca:e.boca,emocao:a?'feliz':'dormindo',braco:a?[-.9,-.9]:[.9,.9],giro:a?0:S(t*7)*.03,pulo:a?riso(t,6,26):0,olharX:a?.6:0})})}},
+{quem:'fuba',fala:'Um, dois, três! Agora eu vou procurar!',min:3.2,pausa:.35,sons:[['pop',.2],['pop',.65],['pop',1.1],['plim',1.8]],desenha(A,t,e){const d=e.dur-.5,a=t>d*.5;mundo(A,t+4,-1250,()=>{P(A,'fuba',-1250,CH,1.12,{t:t+4,boca:e.boca,emocao:a?'feliz':'dormindo',braco:a?[-.9,-.9]:[.9,.9],giro:a?0:S(t*7)*.03,pulo:a?riso(t,6,26):0,olharX:a?.6:0})})}},
 // 3. pergunta 1
 {quem:'narrador',fala:'Onde o Jajá se escondeu?',pausa:2.6,sons:[['boing',2.2],['boing',3.2]],desenha(A,t,e){moitaCena(A,t+8,()=>{P(A,'fuba',MO+330,1262,.68,{t:t+8,olharX:.9,olharY:-.2,braco:[.6,-1+S(t*3)*.1],vira:t%2.6>1.3});bumbum(A,MO-110,CH+16,1,t+8)});perg(A,'CADÊ ELE?',t,e)}},
 // 4. achou
@@ -70,7 +70,7 @@ const cenas=[
 // 15. fim
 {quem:'fuba',fala:'Eu me escondi sem querer!',min:3.9,pausa:1.9,sons:[['vup',.1],['boing',.35],['plim',2.4],['pop',2.7]],desenha(A,t,e){const T=t+63,k=su(t/.45),f=t>2.3;final(A,T,{festa:f,f:[350,{boca:e.boca,emocao:!e.falando&&t>1?'rindo':'feliz',pulo:150*k+S(k*PI)*40+(f?riso(t,5,16):0),braco:-.5},-70],desce:1-k,j:[-130,{emocao:t>.5?'rindo':'surpreso',pulo:t>.6?riso(t,5.5,20):0,braco:[.8,-.8]},40],p:[-385,{emocao:'rindo',pulo:riso(t+.3,5.5,20)}],mexe:t<.5?1:0,folha:k});if(f)A.texto('FIM!',540,400,210*A.quica((t-2.3)/.6),'#ffd23f')}}];
 function lencol(A,T,o){mundo(A,T,LE,()=>{varal(A,LE,CH-10,T,0);if(o.rabo>0)rabo(A,LE+20,CH+lp(VA+260,VA-5,o.rabo),.95,PI/2-.15+S(T*7)*.22,T);if(o.sai>0&&o.sai<1)P(A,'jaja',LE+lp(0,20,o.sai),CH-20,.8,{t:T});varal(A,LE,CH-10,T,1);
- if(o.sai>0)A.grupo(0,0,1,0,()=>{const c=A.c;c.save();c.beginPath();c.rect(LE-600,0,1200,CH-10+VA-4);c.clip();P(A,'jaja',LE,CH-20,.8,{t:T,vira:true,emocao:o.sai>=1?'rindo':'feliz',pulo:lp(60,345,o.sai)});c.restore();for(const d of[-1,1])if(o.sai>.8)A.elipse(LE+d*185,CH-10+VA,34,24,'#5fcb62',8)});
+ if(o.sai>0)A.grupo(0,0,1,0,()=>{const c=A.c;c.save();c.beginPath();c.rect(LE-600,0,1200,CH-10+VA-4);c.clip();P(A,'jaja',LE,CH-20,.8,{t:T,vira:true,emocao:o.sai>=1?'rindo':'feliz',pulo:lp(60,345,o.sai)+(o.sai>=1?riso(T,5,26):0)});c.restore()});
  P(A,'fuba',LE-375,CH+70,.6,{t:T,...o.f});P(A,'pipa',LE+385,CH+70,.58,{t:T,...o.p})})}
 // cena final: Pipa, Fubá, Jajá e a moita; Fubá e Jajá podem ficar atrás dela
 // desce = 0 em pé .. 1 agachado atrás da moita (só a laranja aparece)

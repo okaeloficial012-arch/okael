@@ -64,7 +64,7 @@ function cena(A,t,o){const c=A.c,[cx,z]=o.cam;parque(A,t,cx*z);A.grupo(540,G,z,0
  if(o.car)caracol(A,D[0],8,.84,{t,olharX:.6,...o.car});
  for(const[n,x,op={}]of o.frente||[])A.personagem(n,x,160,ES,{t:t+x*.01,...op});o.fx&&o.fx()});moita(A,cx*z);
  o.txt&&A.texto(...o.txt)}
-const perg=(s,t,e,tam=170)=>!e.falando&&t>1?[s,540,400,tam*(1+S(t*5)*.03),'#ffd23f']:null;
+const perg=(s,t,e,tam=170,x=540)=>!e.falando&&t>1?[s,x,400,tam*(1+S(t*5)*.03),'#ffd23f']:null;
 const cam=(a,b,k)=>[lp(a[0],b[0],su(k)),lp(a[1],b[1],su(k))],hop=(t,v=6,h=26)=>abs(S(t*v))*h;
 const TODO=[-185,.49],FILA=[-705,.92],SC=[445,.87],PERTO=[-375,1.05];
 const JV=x=>-x; // o Jajá está virado: olhar para a direita da tela é negativo
@@ -97,7 +97,7 @@ const cenas=[
 // 9. jeito 2: cantar baixinho com a criança
 {quem:'jaja',fala:'Agora eu canto bem baixinho!',pausa:2.6,sons:[['pop',.1]],desenha(A,t,e){const u=t-(e.dur-2.6),b=u>0?abs(S(u*PI/.6)):0;cena(A,t+42,{cam:cam([-510,1.05],[-505,1.3],t/.8),fila:[['jaja',D[1]-20,{boca:e.boca||b*.3,olharX:JV(.4),giro:S(t*3.5)*.06,braco:[.2+S(t*3.5)*.25,.2-S(t*3.5)*.25],emocao:u>0?'dormindo':'feliz'}]],car:{ri:u>0,giro:S(t*3.5)*.04,olharX:-.6,olharY:-.4},fx:()=>{if(u>0)for(let i=0;i<5;i++){const v=(u-i*.55)/1.6;if(v>0&&v<1){A.c.save();A.c.globalAlpha=v>.75?(1-v)*4:1;nota(A,-510+(i%3)*60+S(v*6+i)*22,-300-v*260,1.15*A.quica(v*4),CD[i%4],S(v*5)*.2);A.c.restore()}}},txt:u>0?['LÁ, LÁ, LÁ',540,400,130*(1+S(t*5.2)*.04),'#fff']:null})}},
 // 10. pergunta 3
-{quem:'narrador',fala:'De quem é a vez agora?',pausa:2.5,sons:[['pop',.1]],desenha(A,t,e){cena(A,t+48,{cam:cam([-505,1.3],[-440,1.1],t/.6),fila:[['jaja',D[1]-20,{olharX:0,braco:.5,pulo:hop(t,4,10)}]],car:{olharX:.1},txt:perg('DE QUEM É?',t,e,150)})}},
+{quem:'narrador',fala:'De quem é a vez agora?',pausa:2.5,sons:[['pop',.1]],desenha(A,t,e){cena(A,t+48,{cam:cam([-505,1.3],[-440,1.1],t/.6),fila:[['jaja',D[1]-20,{olharX:0,braco:.5,pulo:hop(t,4,10)}]],car:{olharX:.1},txt:perg('DE QUEM É?',t,e,135,465)})}},
 // 11. o caracol cede a vez (3)
 {quem:'caracol',fala:'É a minha! Mas o Jajá pode ir!',min:3.8,sons:[['plim',.2],['boing',1.2],['tum',2.1],['tum',2.4],['tum',2.7]],desenha(A,t,e){const T0=1.9,q=passa(t,T0,D[1]-20),h=S(cl((t-1.1)/1.4)*PI);const s=t>3.05?su((t-3.05)/.6)*DEG:0,na=q.x>degX(0)-2;cena(A,t+53,{cam:[-440,1.1],sobe:na?{n:'jaja',h:s,op:{vira:true,braco:[-.5,-.8],olharY:-.6,emocao:'rindo'}}:null,fila:na?[]:[['jaja',q.x,{andar:q.anda,pulo:S(su((t-T0)/1)*PI)*70,olharX:JV(.8),olharY:t<2?.5:0,emocao:t>1.2&&t<2?'surpreso':'feliz',braco:q.anda?-.4:-.1}]],car:{boca:e.boca,chapeu:h,olharX:t<2.3?-.8:.4,olharY:-.4}})}},
 // 12. o Jajá desce

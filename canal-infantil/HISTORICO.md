@@ -41,3 +41,13 @@
 | 38 | O barquinho de papel do Fubá | dobradura, adivinhação | o Jajá não devolve o chapéu; o barco vira chapéu |
 | 39 | Que cheiro é esse? | adivinhação por cheiro | o cheiro esquisito é a meia do Jajá |
 | 40 | O arco-íris de giz da turma | cores, contar até 7 | todos terminam coloridos de giz |
+| 41 | O espelho maluco do parque | opostos, humor | o último espelho é só uma moldura com a Pipa imitando |
+| 42 | Estátua! A música parou | música, movimento | borboleta no nariz; o coala era estátua mesmo |
+| 43 | A fila do escorregador | esperar a vez | o caracol cede a vez e desce devagarinho |
+| 44 | Gangorra equilibrada | ciência simples, peso | pelúcia enorme e leve; a joaninha desempata |
+| 45 | O balanço da Pipa esquecida | adivinhação por pistas | era o carrinho de bolhas de sabão; o Fubá também esquece |
+| 46 | Esconde-esconde do Jajá | busca, humor | só esconde a cabeça; o Fubá some sem querer |
+| 47 | Amarelinha: que número sumiu? | contar até 8 | o Jajá tampa o 6; a laranja pula sozinha |
+| 48 | A bola que não para de pular | humor físico | a bola para e quem pula é a turma |
+| 49 | Pular corda batendo palmas | ritmo, rimas | a corda cansa e dorme de touca |
+| 50 | Não senta! Tinta fresca no banco | cores, avisar | time listrado; a Vovó Tita com listras no casco |

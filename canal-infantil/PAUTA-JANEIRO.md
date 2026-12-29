@@ -70,7 +70,7 @@ Cada linha é um ponto de partida: o produtor pode melhorar a piada, nunca copia
 80. Ovo misterioso: quem vai nascer? é uma tartaruguinha
 ## Dia 9
 81. Sanduíche em camadas: em cima de quê? pilha engraçada
-82. A pipoca saltitante: adulto na panela, criança pula
+82. A massa que cresce: a massa do pão dorme no pano e acorda enorme; adulto no forno
 83. Salada de frutas: descobrir pelo formato
 84. A banana ao telefone: conversa de faz de conta
 85. O macarrão comprido: os dois lados têm um amigo
