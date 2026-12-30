@@ -248,3 +248,53 @@ Em todos: marcar "conteúdo para crianças".
 **Título:** Não senta! Tinta fresca no banco 🎨
 **Descrição:** A placa avisa que a tinta do banco está fresca, mas ninguém lê! Ajude a turma: avise bem alto antes de cada um sentar e lembre quem ficou com cada cor. Quem pintou foi a Vovó Tita, que é adulta, com tinta lavável que sai com água.
 #desenhoinfantil #cores #turmadofubá
+
+## 51
+**Título:** Três presentes no Dia de Reis 🎁
+**Descrição:** No Dia de Reis, 6 de janeiro, a turma leva três presentes feitos à mão para a Vovó Tita. Descubra de quem é cada um pela pista e dance junto! No fim, a Vovó mostra a surpresa que ela mesma costurou.
+#desenhoinfantil #diadereis #turmadofubá
+
+## 52
+**Título:** A estrela que mostra o caminho ⭐
+**Descrição:** A turma quer chegar à festa e segue uma estrela risonha, sempre junto com a Vovó Tita e a lanterna dela. Em cada encruzilhada, aponte na tela onde a estrela está: direita ou esquerda? No fim, a estrela conta um segredo engraçado.
+#desenhoinfantil #direitaeesquerda #turmadofubá
+
+## 53
+**Título:** O bolo sem forma da turma 🎂
+**Descrição:** A massa está pronta, mas ninguém decide a forma do bolo! Diga o nome de cada uma e descubra que bicho aparece quando os três bolos se juntam. Quem cuida do forno é a Vovó Tita, que é adulta, e a turma espera longe.
+#desenhoinfantil #formas #turmadofubá
+
+## 54
+**Título:** A coroa de papel: quem manda? 👑
+**Descrição:** Quem usa a coroa de papel manda por um minuto e inventa uma dança! Bata os pés, gire bem devagar e mexa a barriga com a turma. Mas o vento leva a coroa até alguém que ninguém esperava. Para girar, escolha um lugar livre, com um adulto por perto.
+#desenhoinfantil #dança #turmadofubá
+
+## 55
+**Título:** Contar de dois em dois com meias 🧦
+**Descrição:** As meias da turma andam em dupla: dois, quatro, seis... e uma meia verde ficou sozinha! Chame um adulto para brincar junto, ajude a procurar o par e conte de dois em dois até oito com a centopeia Bia. No final, ela chega a dez com um par de sapatos bem pesado.
+#desenhoinfantil #contar #turmadofubá
+
+## 56
+**Título:** O tambor da folia: forte ou fraco? 🥁
+**Descrição:** TUM é forte, tim é fraquinho! Um tambor enorme chegou na praça e a turma aprende dois ritmos. Bata palmas, bata nas pernas e descubra quem continua batendo quando o tambor para. Chame um adulto da família para batucar junto!
+#desenhoinfantil #ritmo #turmadofubá
+
+## 57
+**Título:** Bandeirinhas: qual cor vem depois? 🎏
+**Descrição:** O vento misturou as bandeirinhas da praça! Descubra com a Turma do Fubá qual cor vem depois, primeiro com duas cores e depois com três, e ache a que ficou fora de ordem. Quem prende tudo no alto é a Vovó Tita, que é adulta.
+#desenhoinfantil #cores #turmadofubá
+
+## 58
+**Título:** Que presente difícil de embrulhar! 🎁
+**Descrição:** Como se embrulha um guarda-chuva aberto? Ajude a Turma do Fubá a escolher o papel do tamanho certo e a guardar a surpresa do Jajá. A tesoura fica só com a Vovó Tita, que é adulta. No fim, será que alguém adivinha o presente?
+#desenhoinfantil #tamanhos #turmadofubá
+
+## 59
+**Título:** Um cartão para a Vovó Tita 💌
+**Descrição:** A turma faz um cartão surpresa, e cada um desenha uma parte do retrato da Vovó Tita. Olhe a vovó pela janela e diga o que falta! O retrato fica torto, engraçado e cheio de carinho, e a vovó também tem uma surpresa.
+#desenhoinfantil #desenhar #turmadofubá
+
+## 60
+**Título:** Cada enfeite na sua caixa ⭐
+**Descrição:** A festa acabou e a turma guarda os enfeites. Olhe o desenho da etiqueta e escolha a caixa: estrela, sino ou laço? Um laço roxo não quer ficar guardado, descubra por quê! Na escada só sobe a Vovó Tita, que é adulta.
+#desenhoinfantil #organizar #turmadofubá

@@ -72,7 +72,7 @@ const imita=(t,de,k,t0=.7,d=.6)=>{const p=su((t-t0)/d);return{[de]:1-p,[k]:(1-p?
 const balao=(A,x,y,k,t,sz=1)=>A.grupo(x,y+S(t*2.4+x)*8,sz,0,()=>{const c=A.c;const b=[[-70,-20,72],[0,-62,76],[72,-18,72],[45,48,68],[-48,50,68]];for(const q of b)A.circulo(...q,'#fff',16);for(const q of b)A.circulo(q[0],q[1],q[2],'#fff',0);A.circulo(0,0,90,'#fff',0);A.circulo(10,150,17,'#fff',7);forma(A,k,0,-6,72,{sombra:0,rot:S(t*3)*.08})});
 const cenas=[
 // 1. gancho: a massa mole dança na mesa
-{quem:'narrador',fala:'Olhe, este bolo está sem forma!',min:3.1,pausa:.3,sons:[['boing',.1],['pop',.8],['boing',1.4],['pop',2.2]],desenha(A,t,e){parede(A,t);trio(A,t,n=>({emocao:t<1.9?'surpreso':'rindo',olharY:.9,olharX:n==='fuba'?.5:n==='pipa'?-.6:0,braco:t<1.9?-.3:.5+S(t*8)*.2}));mesa(A,MY);const k=S(t*8)*.09;massa(A,540+S(t*3)*36,1590,215*(1+.12*S(t*2.1)),{m:1},t*1.6,{s:[1+k,1-k]})}},
+{quem:'narrador',fala:'Este bolo ainda está sem forma!',min:3.1,pausa:.3,sons:[['boing',.1],['pop',.8],['boing',1.4],['pop',2.2]],desenha(A,t,e){parede(A,t);trio(A,t,n=>({emocao:t<1.9?'surpreso':'rindo',olharY:.9,olharX:n==='fuba'?.5:n==='pipa'?-.6:0,braco:t<1.9?-.3:.5+S(t*8)*.2}));mesa(A,MY);const k=S(t*8)*.09;massa(A,540+S(t*3)*36,1590,215*(1+.12*S(t*2.1)),{m:1},t*1.6,{s:[1+k,1-k]})}},
 // 2 e 3. quadrado
 {quem:'fuba',fala:'Eu quero assim! Que forma é?',pausa:2.7,sons:[['pop',.1],['boing',.8]],desenha(A,t,e){quer(A,t,e,'q',{w:imita(t,'m','q')});PG(A,'QUE FORMA?',t,e,150)}},
 {quem:'fuba',fala:'É um quadrado, com quatro lados!',min:3.3,pausa:.25,sons:[['plim',.15],['pop',1.2],['pop',1.6],['pop',2],['pop',2.4]],desenha(A,t,e){quer(A,t,e,'q',{resp:1,fn:R=>{const a=R*.87,p=[[-a,-a],[a,-a],[a,a],[-a,a]];for(let i=0;i<4;i++){const k=su((t-1.2-i*.4)/.3);if(k>0){const u=p[i],v=p[(i+1)%4],w=[lp(u[0],v[0],k),lp(u[1],v[1],k)];A.linha([u,w],L,34);A.linha([u,w],'#fff27a',18)}}}});TX(A,'QUADRADO!',t,.15,'#ff9ba7',165)}},
@@ -80,7 +80,7 @@ const cenas=[
 {quem:'jaja',fala:'O meu rola! Que forma é?',pausa:2.7,sons:[['vup',.1],['tum',1.1],['boing',1.2]],desenha(A,t,e){quer(A,t,e,'r',{w:imita(t,'q','r')});PG(A,'E ESTA?',t,e,170)}},
 {quem:'jaja',fala:'É redondo, igual a uma roda!',min:3.1,sons:[['plim',.15],['vup',1.1]],desenha(A,t,e){quer(A,t,e,'r',{resp:1,fn:R=>{const k=su((t-1)/1.1);if(k>0)for(const[q,w]of[[L,34],['#fff27a',18]]){A.c.beginPath();A.c.arc(0,0,R,-PI/2,-PI/2+k*2*PI);tr(A.c,q,w)}}});TX(A,'REDONDO!',t,.15,'#7cc8f5',170)}},
 // 6 e 7. estrela
-{quem:'pipa',fala:'E que forma é esta minha?',pausa:2.7,sons:[['pop',.1],['boing',.8]],desenha(A,t,e){quer(A,t,e,'e',{w:imita(t,'r','e')});PG(A,'E A DELA?',t,e,170)}},
+{quem:'pipa',fala:'E a minha? Que forma é?',pausa:2.7,sons:[['pop',.1],['boing',.8]],desenha(A,t,e){quer(A,t,e,'e',{w:imita(t,'r','e')});PG(A,'E A DELA?',t,e,170)}},
 {quem:'pipa',fala:'É uma estrela bem pontuda!',min:3.1,sons:[['plim',.15],['pop',.7],['pop',1.05],['pop',1.4],['pop',1.75],['pop',2.1]],desenha(A,t,e){quer(A,t,e,'e',{resp:1,fn:R=>{for(let i=0;i<5;i++){const a=-PI/2+i*PI*.4,k=(t-.7-i*.35)/.35;if(k>0)A.circulo(C(a)*R*1.13,S(a)*R*1.13,30*A.quica(k),'#fff27a',8)}}});TX(A,'ESTRELA!',t,.15,'#ffd23f',180)}},
 // 8. ninguém decide
 {quem:'jaja',fala:'Quadrado, redondo ou estrela?',pausa:2.6,sons:[['pop',.2],['pop',.9],['pop',1.6],['boing',2.6],['boing',3.6]],desenha(A,t,e){parede(A,t);const T0=[.15,.85,1.55],K3=['q','r','e'];trio(A,t,(n,x,i)=>({boca:n==='jaja'?e.boca:0,olharY:-.7,olharX:e.falando?0:S(t*3+i)*.7,braco:-.2+S(t*7+i)*.25,pulo:abs(S(t*5+i*1.1))*16}));K3.forEach((k,i)=>{if(t>T0[i])balao(A,[190,540,875][i],690,k,t,A.quica((t-T0[i])/.45))});mesa(A,MY);
@@ -95,7 +95,7 @@ const cenas=[
 // 10. o forno é da Vovó; a turma espera longe, atrás da mesinha
 {quem:'tita',fala:'O forno é quente! Quem mexe é a vovó!',min:3.45,sons:[['tum',.1],['plim',2.9]],desenha(A,t,e){forno(A,t,e)}},
 // 11. junta os três bolos já frios
-{quem:'fuba',fala:'Os bolos esfriaram! Vamos juntar!',min:4.1,sons:[['vup',1.3],['pop',1.8],['vup',2.1],['pop',2.6],['vup',2.9],['pop',3.4],['plim',3.7]],desenha(A,t,e){parede(A,t);trio(A,t,(n,x,i)=>({boca:n==='fuba'?e.boca:0,olharY:.9,olharX:(540-x)/500,braco:t>3.5?-.5:.5,pulo:t>3.5?abs(S(t*7+i))*20:0}));mesa(A,MY);const R=235,m=(t0)=>su((t-t0)/.55),a=m(1.3),b=m(2.1),d=m(2.9),h=p=>S(p*PI)*120;
+{quem:'fuba',fala:'Agora os bolos estão frios! Vamos juntar!',min:4.1,sons:[['vup',1.3],['pop',1.8],['vup',2.1],['pop',2.6],['vup',2.9],['pop',3.4],['plim',3.7]],desenha(A,t,e){parede(A,t);trio(A,t,(n,x,i)=>({boca:n==='fuba'?e.boca:0,olharY:.9,olharX:(540-x)/500,braco:t>3.5?-.5:.5,pulo:t>3.5?abs(S(t*7+i))*20:0}));mesa(A,MY);const R=235,m=(t0)=>su((t-t0)/.55),a=m(1.3),b=m(2.1),d=m(2.9),h=p=>S(p*PI)*120;
  const Q=()=>bolo(A,'q',lp(205,540,a),lp(1580,1590,a)-h(a)*.3,lp(118,R*1.2,a),a),E=()=>bolo(A,'e',lp(540,540,b),lp(1580,1590-R*.02,b)-h(b),lp(118,R*1.06,b),b,{sombra:b>.9?0:1}),D=()=>bolo(A,'r',lp(875,540,d),lp(1580,1590+R*.16,d)-h(d),lp(118,R*.67,d),d,{sombra:d>.9?0:1});
  Q();E();D()}},
 // 12. pergunta final

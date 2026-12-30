@@ -51,3 +51,13 @@
 | 48 | A bola que não para de pular | humor físico | a bola para e quem pula é a turma |
 | 49 | Pular corda batendo palmas | ritmo, rimas | a corda cansa e dorme de touca |
 | 50 | Não senta! Tinta fresca no banco | cores, avisar | time listrado; a Vovó Tita com listras no casco |
+| 51 | Três presentes no Dia de Reis | adivinhação, carinho | presentes feitos à mão; camiseta para três |
+| 52 | A estrela que mostra o caminho | direita e esquerda | a estrela também estava seguindo a turma |
+| 53 | O bolo sem forma da turma | formas | os três bolos viram uma tartaruga |
+| 54 | A coroa de papel: quem manda? | dança, vez de cada um | a galinha manda descansar; pintinho de coroa de casca |
+| 55 | Contar de dois em dois com meias | contar em pares | a meia que falta está na centopeia Bia |
+| 56 | O tambor da folia | ritmo forte e fraco | a batida que continua é o coração do Fubá |
+| 57 | Bandeirinhas: qual cor vem depois? | padrão de cores | a turma vira varal |
+| 58 | Que presente difícil de embrulhar! | tamanhos | o embrulho fica com o formato do guarda-chuva |
+| 59 | Um cartão para a Vovó Tita | o que falta? desenho | o retrato que ela fez deles é mais maluco |
+| 60 | Cada enfeite na sua caixa | organizar por desenho | o laço roxo é uma borboleta |

@@ -40,10 +40,10 @@ Cada linha é um ponto de partida: o produtor pode melhorar a piada, nunca copia
 52. A estrela-guia: seguir a estrela para achar o caminho da festa
 53. O bolo sem forma: quadrado, redondo ou estrela?
 54. A coroa de papel: rei por um minuto, cada um manda uma dança
-55. Romã de sementes: contar em grupos de dois
+55. Contar de dois em dois: meias e a centopeia Bia
 56. O tambor da folia: ritmo original forte e fraco
 57. Bandeirinhas em ordem: qual cor vem depois? padrão
-58. O embrulho difícil: a fita enrola todo mundo pelos pés, sentados
+58. O embrulho difícil: guarda-chuva aberto, a fita gruda no papel e nunca em ninguém
 59. Cartão para a vovó capivara: desenho vira retrato engraçado
 60. Guardar a decoração: cada enfeite na caixa certa
 ## Dia 7

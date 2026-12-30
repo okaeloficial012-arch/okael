@@ -6,7 +6,7 @@ const tr=(c,cor,w)=>{c.strokeStyle=cor;c.lineWidth=w;c.lineCap=c.lineJoin='round
 const BPM=110,B=60/BPM,VM='#ff5468',AZ='#4fb6f2';
 // batidas: [tempo, 1 forte | 0 fraca]
 const seq=(ini,s)=>[...s].map((k,i)=>[ini+i,k==='T'?1:0,k]).filter(h=>h[2]!=='-');
-const sons=hs=>hs.flatMap(([b,f])=>f?[['tum',b*B],['tum',b*B],['tum',b*B]]:[['pop',b*B]]);
+const sons=hs=>hs.flatMap(([b,f])=>f?Array.from({length:5},()=>['tum',b*B]):[['pop',b*B]]);
 const ult=(t,hs)=>{let r=null;for(const h of hs)if(t>=h[0]*B)r=h;return r}; // última batida que já soou
 const eco=(t,hs,f,k=6)=>{let v=0;for(const h of hs)if(h[1]===f&&t>=h[0]*B)v=Math.max(v,Math.exp(-(t-h[0]*B)*k));return v};
 const gesto=(t,hs,f)=>{let v=0;for(const h of hs)if(f==null||h[1]===f){const d=t-h[0]*B;if(d>=0)v=Math.max(v,Math.exp(-d*8));else if(d>-.2)v=Math.max(v,su(1+d/.2))}return v}; // chega em 1 na batida
@@ -53,39 +53,39 @@ const nT=(n)=>({pausa:0,min:n*B});
 // vez da criança: fala, o tambor mostra (tempos 5 a 8), ela repete (tempos 10 a 13)
 const vez=(quem,fala,r,modo)=>{const de=seq(5,r),cr=seq(10,r),hs=[...de,...cr];return{quem,fala,...nT(14),sons:[...sons(hs),['plim',9*B]],desenha(A,t,e){const minha=t>=9*B,k=minha?cr:de;praca(A,e.T,[]);const pernas=modo==='pernas';
  A.grupo(0,0,1,0,()=>fubaTambor(A,540,1405,.6,t,de,{emocao:minha?'rindo':'feliz',giro:minha?S(t/B*PI)*.03:0}));
- const g=gesto(t,k),ef=eco(t,k,1),ew=eco(t,k,0),fz=(nx,x,o)=>{const nf=(k.find(h=>t<h[0]*B+.25)||k[0])[1];const a=pernas?lp(nf?.5:.8,1.28,g):lp(nf?2:2.4,2.78,g);A.personagem(nx,x,1760,.88,{t:t+x,braco:t>4.6*B?[a,a]:.6,pulo:salto(t,k,34),emocao:minha?'rindo':'feliz',...o});if(pernas)for(const l of[-1,1]){const X=x+l*168,Y=1650;for(const[v,c2,z]of[[ef,VM,1],[ew,AZ,.55]])if(v>.08)for(let i=-1;i<2;i++){const an=(l>0?0:PI)+i*.55*l,R=30+50*(1-v);A.linha([[X+C(an)*R,Y+S(an)*R],[X+C(an)*(R+60*z),Y+S(an)*(R+60*z)]],L,18*z+4);A.linha([[X+C(an)*R,Y+S(an)*R],[X+C(an)*(R+60*z),Y+S(an)*(R+60*z)]],c2,10*z)}}};
+ const g=gesto(t,k),ef=eco(t,k,1),ew=eco(t,k,0),fz=(nx,x,o)=>{const nf=(k.find(h=>t<h[0]*B+.25)||k[0])[1];const a=pernas?lp(nf?.5:.8,1.28,g):lp(nf?2:2.4,2.78,g);A.personagem(nx,x,1760,.88,{t:t+x,braco:t>4.6*B?[a,a]:.6,pulo:salto(t,k,34),emocao:minha?'rindo':'feliz',...o});if(pernas)for(const l of[x<540?1:-1]){const X=x+l*168,Y=1650;for(const[v,c2,z]of[[ef,VM,1],[ew,AZ,.55]])if(v>.08)for(let i=-1;i<2;i++){const an=(l>0?0:PI)+i*.55*l,R=30+50*(1-v);A.linha([[X+C(an)*R,Y+S(an)*R],[X+C(an)*(R+60*z),Y+S(an)*(R+60*z)]],L,18*z+4);A.linha([[X+C(an)*R,Y+S(an)*R],[X+C(an)*(R+60*z),Y+S(an)*(R+60*z)]],c2,10*z)}}};
  fz('jaja',205,{boca:quem==='jaja'?e.boca:0});fz('pipa',852,{boca:quem==='pipa'?e.boca:0});
  bolas(A,t,k,600);if(!pernas&&(t>4.4*B))palmas(A,t,k,540,1530);
  if(minha&&t<10*B-.05)A.texto('SUA VEZ!',540,395,185*A.quica((t-9*B)/.35),'#c8ff8a');else palavra(A,t,hs)}}};
-const H1=seq(0,'T----T'),H2=seq(5,'TT'),H3=seq(5,'tt'),H4=seq(5,'T'),H5=seq(0,'T'),HD=[...seq(0,'TttT'),...seq(4,'TttT')],CO=n=>seq(0,'Tt'.repeat(n));
+const H1=seq(0,'T----T'),H2=seq(5,'TT'),H3=seq(6,'tt'),H4=seq(5,'T'),H5=seq(0,'T'),HD=[...seq(0,'TttT'),...seq(4,'TttT')],CO=n=>seq(0,'Tt'.repeat(n));
 const cenas=[
 // 1. gancho: um TUM e a praça inteira pula
 {quem:'narrador',fala:'Chegou um tambor enorme na praça!',...nT(6),sons:sons(H1),desenha(A,t,e){praca(A,e.T,H1);lados(A,t,H1,{h:210,j:{emocao:t<B?'surpreso':'feliz'}});fubaTambor(A,540,1740,1,t,H1,{emocao:t>4.6*B?'rindo':'feliz'});palavra(A,t,H1,400,B*1.7)}},
 // 2. forte
 {quem:'fuba',fala:'Esta batida forte faz tudo pular!',...nT(7),sons:sons(H2),desenha(A,t,e){praca(A,e.T,H2);lados(A,t,H2,{h:230});fubaTambor(A,540,1740,1,t,H2,{boca:e.boca});palavra(A,t,H2)}},
 // 3. fraca
-{quem:'fuba',fala:'E esta batida fraca faz cosquinha!',...nT(7),sons:sons(H3),desenha(A,t,e){praca(A,e.T,H3);lados(A,t,H3);fubaTambor(A,540,1740,1,t,H3,{boca:e.boca});palavra(A,t,H3)}},
+{quem:'fuba',fala:'E esta batida fraca faz cosquinha!',...nT(8),sons:sons(H3),desenha(A,t,e){praca(A,e.T,H3);lados(A,t,H3);fubaTambor(A,540,1740,1,t,H3,{boca:e.boca});palavra(A,t,H3)}},
 // 4. pergunta: ouvir e olhar quem pulou
 {quem:'narrador',fala:'Esta batida é forte ou fraca?',...nT(10),sons:sons(H4),desenha(A,t,e){praca(A,e.T,H4);lados(A,t,H4,{h:230});fubaTambor(A,540,1740,1,t,H4,{olharY:0});if(t>5.7*B)A.texto('FORTE OU FRACA?',540,400,128*(1+S(t*5)*.03),'#fff')}},
 // 5. resposta
-{quem:'jaja',fala:'É forte! Eu pulei bem alto!',...nT(6),sons:[...sons(H5),['boing',3*B],['plim',.35]],desenha(A,t,e){praca(A,e.T,H5);A.confete(t,24);const p=Math.max(salto(t,H5,260),t>3*B?S(cl((t-3*B)/(B*1.6))*PI)*300:0);A.personagem('fuba',190,1440,.7,{t,olharX:.7,olharY:-.4,emocao:'rindo'});A.personagem('pipa',865,1440,.68,{t:t+1,olharX:-.6,olharY:-.4,emocao:'rindo'});A.personagem('jaja',520,1720,1.1,{t,boca:e.boca,pulo:p,braco:p>20?-1:-.4});A.texto('FORTE!',540,400,220*A.quica(t/.35),'#ff7383')}},
+{quem:'jaja',fala:'É forte! Eu pulei bem alto!',...nT(7),sons:[...sons(H5),['boing',3*B],['plim',.35]],desenha(A,t,e){praca(A,e.T,H5);A.confete(t,24);const p=Math.max(salto(t,H5,260),t>3*B?S(cl((t-3*B)/(B*1.6))*PI)*300:0);A.personagem('fuba',190,1440,.7,{t,olharX:.7,olharY:-.4,emocao:'rindo'});A.personagem('pipa',865,1440,.68,{t:t+1,olharX:-.6,olharY:-.4,emocao:'rindo'});A.personagem('jaja',520,1720,1.1,{t,boca:e.boca,pulo:p,braco:p>20?-1:-.4});A.texto('FORTE!',540,400,220*A.quica(t/.35),'#ff7383')}},
 // 6 e 7. vez da criança: palmas e depois pernas
 vez('narrador','Bata palmas igual ao tambor!','TtTt','palmas'),
 vez('pipa','Agora bata nas suas pernas!','TttT','pernas'),
 // 8. a folia
-{quem:'fuba',fala:'Todo mundo dançando a folia!',...nT(8),sons:sons(HD),desenha(A,t,e){praca(A,e.T,HD);A.confete(t,40);const g=S(t/B*PI/2);const d=(n,x,y,s,f,o)=>A.personagem(n,x+S(t/B*PI/2+f)*34,y,s,{t:t+f,pulo:Math.max(salto(t,HD,95),abs(S(t/B*PI))*16),giro:S(t/B*PI/2+f)*.11,braco:[-.5+g*.6,-.5-g*.6],emocao:'rindo',...o});d('jaja',215,1560,.74,0,{});d('pipa',850,1560,.74,1,{});d('fuba',535,1590,.98,.5,{boca:e.boca,emocao:e.falando?'feliz':'rindo'});tambor(A,535,1820,.68,eco(t,HD,1),eco(t,HD,0)*S(t*50),t);raios(A,535,1575,eco(t,HD,1),VM,230,.8);raios(A,535,1575,eco(t,HD,0,5),AZ,200,.5);palavra(A,t,HD)}},
+{quem:'fuba',fala:'Todo mundo dançando a folia!',...nT(8),sons:sons(HD),desenha(A,t,e){praca(A,e.T,HD);A.confete(t,40);const g=S(t/B*PI/2);const d=(n,x,y,s,f,o)=>A.personagem(n,x+S(t/B*PI/2+f)*24,y,s,{t:t+f,pulo:Math.max(salto(t,HD,95),abs(S(t/B*PI))*16),giro:S(t/B*PI/2+f)*.11,braco:[-.5+g*.6,-.5-g*.6],emocao:'rindo',...o});d('jaja',215,1560,.74,0,{});d('pipa',842,1560,.74,1,{});d('fuba',535,1590,.88,.5,{boca:e.boca,emocao:e.falando?'feliz':'rindo'});tambor(A,535,1820,.68,eco(t,HD,1),eco(t,HD,0)*S(t*50),t);raios(A,535,1575,eco(t,HD,1),VM,230,.8);raios(A,535,1575,eco(t,HD,0,5),AZ,200,.5);palavra(A,t,HD)}},
 // 9. o tambor parou... e a batida continua
-{quem:'pipa',fala:'O tambor parou! Quem está batendo?',...nT(11),sons:sons(CO(6)).filter(s=>s[1]<11*B),desenha(A,t,e){const hs=CO(6).filter(h=>h[0]<11);praca(A,e.T,[]);const o=S(t*1.7),v=eco(t,hs,1,7)+eco(t,hs,0,9)*.4;
+{quem:'pipa',fala:'O tambor parou! Quem está batendo?',...nT(12),sons:sons(CO(6)),desenha(A,t,e){const hs=CO(6);praca(A,e.T,[]);const o=S(t*1.7),v=eco(t,hs,1,7)+eco(t,hs,0,9)*.4;
  A.personagem('jaja',165,1325,.66,{t,emocao:t<1.4?'surpreso':'feliz',olharX:o,olharY:-.3,braco:[.6,-.7]});A.personagem('pipa',900,1325,.66,{t:t+1,boca:e.boca,olharX:o,olharY:-.2,braco:.5});A.personagem('fuba',540,1590,1.02*(1+v*.045),{t,olharX:-o*.8,olharY:t>3?.7:0,emocao:t<4?'surpreso':'feliz',braco:-.3});tambor(A,540,1740,1,0,0,1);baqueta(A,370,1386,.1,1,1);baqueta(A,590,1396,-.12,1,1);
  if(e.falando||t<1)palavra(A,t,hs);else A.texto('QUEM É?',540,400,190*(1+v*.14),'#fff')}},
 // 10. o coração
 {quem:'fuba',fala:'É o meu coração que dançou!',...nT(9),sons:[...sons(CO(5)).filter(s=>s[1]<9*B),['plim',.2],['boing',4*B+.03],['boing',6*B+.03]],desenha(A,t,e){const hs=CO(5).filter(h=>h[0]<9);praca(A,e.T,[]);const v=eco(t,hs,1,6),w=eco(t,hs,0,8);A.personagem('pipa',903,1580,.67,{t,olharX:-.8,olharY:.2,emocao:t<.8?'surpreso':'rindo',braco:.6});
  // o Jajá encosta para escutar e leva um empurrãozinho a cada TUM
- const u=t/B,em=[4,6,8].find(b=>u>=b&&u<b+1.9),q=em!=null?cl((u-em)/1.5):1,enc=su((u-1.6)/1.6),x=lp(240,272,enc)-(em!=null?S(q*PI)*38:0);A.personagem('fuba',608,1780,1.2*(1+v*.035),{t,boca:e.boca,braco:[-.35,-.35],emocao:t>5*B&&!e.falando?'rindo':'feliz',olharX:-.4,olharY:.4});coracao(A,608,1545,1.12*A.quica(t/.4)*(1+v*.32+w*.13));A.personagem('jaja',x,1800,.8,{t,vira:true,giro:(em!=null&&q<1?-.22*S(q*PI):.1*enc),pulo:em!=null?S(q*PI)*90:0,emocao:em!=null&&q<1?'surpreso':u>4?'rindo':'feliz',olharX:-.9,olharY:-.3,braco:em!=null&&q<1?-.8:.4});palavra(A,t,hs)}},
+ const u=t/B,em=[4,6,8].find(b=>u>=b&&u<b+1.9),q=em!=null?cl((u-em)/1.5):1,enc=su((u-1.6)/1.6),x=lp(240,272,enc)-(em!=null?S(q*PI)*4:0);A.personagem('fuba',608,1780,1.2*(1+v*.035),{t,boca:e.boca,braco:[-.35,-.35],emocao:t>5*B&&!e.falando?'rindo':'feliz',olharX:-.4,olharY:.4});coracao(A,608,1545,1.12*A.quica(t/.4)*(1+v*.32+w*.13));A.personagem('jaja',x,1800,.8,{t,vira:true,giro:(em!=null&&q<1?-.22*S(q*PI):.1*enc),pulo:em!=null?S(q*PI)*90:0,emocao:em!=null&&q<1?'surpreso':u>4?'rindo':'feliz',olharX:-.9,olharY:-.3,braco:em!=null&&q<1?-.8:.4});palavra(A,t,hs)}},
 // 11. a criança sente o próprio coração
 {quem:'narrador',fala:'Coloque a mão no peito e sinta!',...nT(12),sons:[...sons(CO(6)),['plim',10*B]],desenha(A,t,e){const hs=CO(6);praca(A,e.T,[]);const f=t>=10*B;if(f)A.confete(t,40);const v=eco(t,hs,1,6),w=eco(t,hs,0,8),m=lp(.7,2.72,su((t-.5)/.7)),pz=f?abs(S((t-10*B)*6))*34:0;const b=[.6,f?-.7:m];
- [['jaja',200,1660,.88,b],['pipa',850,1660,.88,b],['fuba',525,1790,1.02,b]].forEach(([n,x,y,s,br],i)=>{const z=s*(1+v*.03);A.personagem(n,x,y,z,{t:t+i,braco:f?-.7:br,pulo:pz,emocao:f?'rindo':t>1.4&&!f&&!e.falando?'dormindo':'feliz',olharY:.4});if(t>1.1)coracao(A,x-62*s,y-(n==='pipa'?262:238)*s-pz,.42*s*A.quica((t-1.1)/.4)*(1+v*.4+w*.16))});
+ [['jaja',200,1660,.88,b],['pipa',850,1660,.88,b],['fuba',537,1790,1.02,b]].forEach(([n,x,y,s,br],i)=>{const z=s*(1+v*.03);A.personagem(n,x,y,z,{t:t+i,braco:f?-.7:br,pulo:pz,emocao:f?'rindo':t>1.4&&!f&&!e.falando?'dormindo':'feliz',olharY:.4});if(t>1.1)coracao(A,x-62*s,y-(n==='pipa'?262:238)*s-pz,.42*s*A.quica((t-1.1)/.4)*(1+v*.4+w*.16))});
  if(f)A.texto('FIM!',540,400,240*A.quica((t-10*B)/.4),'#ffd23f');else palavra(A,t,hs)}}];
 module.exports={titulo:'O tambor da folia: forte ou fraco? 🥁',
-descricao:'TUM é forte, tim é fraquinho! Um tambor enorme chegou na praça e a turma aprende dois ritmos. Bata palmas, bata nas pernas e descubra quem continua batendo quando o tambor para.\n#desenhoinfantil #ritmo #turmadofubá',
+descricao:'TUM é forte, tim é fraquinho! Um tambor enorme chegou na praça e a turma aprende dois ritmos. Bata palmas, bata nas pernas e descubra quem continua batendo quando o tambor para. Chame um adulto da família para batucar junto!\n#desenhoinfantil #ritmo #turmadofubá',
 capa:{texto:'',t:.3},musica:{bpm:BPM,tom:62,melodia:[0,null,4,4,7,null,4,null,9,null,7,4,5,null,null,null,2,null,5,5,9,null,5,null,7,4,2,null,0,null,null,null],baixo:[0,0,5,5,7,7,7,0]},cenas};

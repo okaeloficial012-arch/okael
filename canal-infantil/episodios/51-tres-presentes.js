@@ -102,7 +102,7 @@ const cenas=[
 // 4. pergunta 1
 {quem:'narrador',fala:'Quem fez este desenho para ela?',pausa:2.9,sons:[['pop',.1]],desenha(A,t,e){terreiro(A,t+12);varal(A,505,0,0,[]);desenho(A,540,788+S(t*2)*3,1.12,S(t*2)*.015);for(const x of[385,695])A.caixa(x-11,478,22,66,7,'#e6b377',7);disf(A,t+1);perg(A,'DE QUEM É?',t,e)}},
 // 5. resposta: Fubá
-{quem:'fuba',fala:'O desenho é meu, com giz de cera!',min:3.3,sons:[['boing',.1],['plim',.5]],desenha(A,t,e){terreiro(A,t+18);A.confete(t,30);desenho(A,775,860,.86,.06+S(t*2)*.02);vovo(A,800,1700,.92,{t,emocao:'rindo',braco:[-.2+S(t*10)*.2,-.2+S(t*10)*.2],olharX:-.8});
+{quem:'fuba',fala:'O desenho é meu, com lápis de cera!',min:3.3,sons:[['boing',.1],['plim',.5]],desenha(A,t,e){terreiro(A,t+18);A.confete(t,30);desenho(A,775,860,.86,.06+S(t*2)*.02);vovo(A,800,1700,.92,{t,emocao:'rindo',braco:[-.2+S(t*10)*.2,-.2+S(t*10)*.2],olharX:-.8});
  A.personagem('fuba',300,1720,1.06,{t,boca:e.boca,emocao:e.falando?'feliz':'rindo',braco:[-.4+S(t*6)*.2,-.75],pulo:S(cl(t/.6)*PI)*110});A.grupo(478,1720-S(cl(t/.6)*PI)*110-385,1.1,.35+S(t*5)*.08,()=>{A.caixa(-20,-95,40,130,8,'#ff8a1f',8);A.poli([[-20,-95],[20,-95],[8,-134],[-8,-134]],'#ff8a1f',8);A.caixa(-20,-62,40,60,2,'#fff3dd',7)});TX(A,'FUBÁ!',t,.25,'#ffd23f',210)}},
 // 6. pergunta 2: o rabo que dança atrás do pano
 {quem:'narrador',fala:'E de quem é este rabo que dança?',pausa:2.9,sons:[['vup',.1],['pop',.6],['pop',1.05],['pop',1.5]],desenha(A,t,e){terreiro(A,t+22,{estandarte:0});for(const i of[0,1])A.elipse(500+i*150,1535-Math.max(0,S(t*7+i*PI))*34,66,34,'#3d9a45',9);rabo(A,t);poste(A);cortina(A,t);vovo(A,215,1800,.82,{t,olharX:.9,olharY:-.2,braco:[1.1,.3],giro:S(t*3.5)*.03});perg(A,'QUEM É?',t,e,185)}},

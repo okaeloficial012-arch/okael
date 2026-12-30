@@ -108,7 +108,7 @@ const cenas=[
 {quem:'vovo',fala:'Vamos juntos, com a minha lanterna!',min:3.4,sons:[['tum',.3],['tum',1],['tum',1.7],['tum',2.4]],desenha(A,t,e){fila(A,t,e,{vovo:{boca:e.boca,emocao:'feliz'},jaja:{olharX:.7,olharY:-.5}})}},
 // 4. encruzilhada 1: estrela à direita
 {quem:'narrador',fala:'Dois caminhos! Onde está a estrela?',pausa:2.9,sons:[['pop',.1],['pop',.6]],desenha(A,t,e){encruza(A,e.T,0);estrela(A,LD,EY+S(t*1.8)*10,122,{t,olharY:.5});turma(A,t,{op:{fuba:{olharX:S(t*2.2)},pipa:{olharX:-S(t*2.2)},jaja:{olharX:S(t*2.2+1)},vovo:{olharX:0}}});perg(A,'ONDE ESTÁ?',t,e)}},
-{quem:'fuba',fala:'Do lado direito! Vamos por ali!',min:4.1,sons:[['plim',.35],['vup',1.9],['tum',2.4],['tum',2.8],['tum',3.2],['tum',3.6]],desenha(A,t,e){segue(A,t,e,1,'fuba',0)}},
+{quem:'fuba',fala:'Do lado direito da tela! Vamos lá!',min:4.1,sons:[['plim',.35],['vup',1.9],['tum',2.4],['tum',2.8],['tum',3.2],['tum',3.6]],desenha(A,t,e){segue(A,t,e,1,'fuba',0)}},
 // 6. o Jajá anda olhando só para cima e atravessa a moita
 {quem:'narrador',fala:'E o Jajá só olha para a estrela!',min:4.1,sons:[['tum',.3],['tum',.9],['vup',1.75],['pop',2],['pop',2.2],['boing',2.6],['plim',3]],desenha(A,t,e){const xb=310+(1.95-t)*430,f=t>2.1,ri=t>2.5;estrada(A,e.T,1500+t*330);estrela(A,560+S(t*.9)*40,600+S(t*1.8)*14,132,{t,olharX:-.4,olharY:.9,emocao:ri?'rindo':'feliz'});
  const w=i=>({t:t+i*.23,andar:true,olharX:ri?-.8:.7,olharY:0,emocao:ri?'rindo':'feliz',braco:[.7+S(t*9+i)*.25,.7-S(t*9+i)*.25],pulo:hop(t+i*.2,9,10)});
@@ -117,12 +117,12 @@ const cenas=[
  if(xb>-260)moita(A,xb,1800,1.85,'#6cbf8a');const u=(t-1.8)/.9;if(u>0&&u<1)for(let i=0;i<10;i++){const l=i%2?1:-1;A.c.save();A.c.globalAlpha=1-u;A.elipse(xb+l*(170+i*30*u),1600-u*(190+i*26)+u*u*260,13,25,i%3?'#5bb286':'#ffd23f',6,i+t*4);A.c.restore()}vagalumes(A,t+3,6)}},
 // 7. encruzilhada 2: estrela à esquerda
 {quem:'narrador',fala:'Mais dois caminhos! Aponte para a estrela!',pausa:2.9,sons:[['pop',.1],['pop',.6]],desenha(A,t,e){encruza(A,e.T,1);estrela(A,LE,EY+S(t*1.8)*10,122,{t:t+1,olharY:.5});turma(A,t,{op:{fuba:{olharX:-S(t*2.2)},pipa:{olharX:S(t*2.2)},jaja:{olharX:-S(t*2.2+1)},vovo:{olharX:0}}});perg(A,'APONTE!',t,e,185)}},
-{quem:'pipa',fala:'Do lado esquerdo! Vamos por aqui!',min:4.1,sons:[['plim',.35],['vup',1.9],['tum',2.4],['tum',2.8],['tum',3.2],['tum',3.6]],desenha(A,t,e){segue(A,t,e,-1,'pipa',1)}},
+{quem:'pipa',fala:'Do lado esquerdo da tela! Vamos lá!',min:4.1,sons:[['plim',.35],['vup',1.9],['tum',2.4],['tum',2.8],['tum',3.2],['tum',3.6]],desenha(A,t,e){segue(A,t,e,-1,'pipa',1)}},
 // 9. encruzilhada 3: escondida atrás da nuvem da direita (a ponta e o brilho aparecem)
 {quem:'narrador',fala:'Ela se escondeu! Atrás de qual nuvem?',pausa:2.9,sons:[['vup',.2],['pop',.8]],desenha(A,t,e){encruza(A,e.T,2);const k=su(t/.6),r=S(t*9)*.05;estrela(A,LD,lp(500,EY-22,k)+S(t*7)*5,122,{t,emocao:'rindo',giro:r});nuvem(A,LE,EY+30,1.02);nuvem(A,lp(1350,LD,k),EY+42+S(t*7)*3,1.02);turma(A,t,{op:{fuba:{olharX:S(t*2.2),olharY:-.4},pipa:{olharX:-S(t*2.2),olharY:-.4},jaja:{olharX:S(t*2.2+1),olharY:-.4},vovo:{olharX:0}}});perg(A,'QUAL NUVEM?',t,e,150)}},
 {quem:'estrela',fala:'Vocês me acharam do lado direito!',min:4.1,sons:[['boing',.1],['plim',.4],['vup',1.9],['tum',2.4],['tum',2.8],['tum',3.2],['tum',3.6]],desenha(A,t,e){const k=su(t/.45);segue(A,t,e,1,'',2,{boca:e.boca,emocao:e.falando?'feliz':'rindo'});if(k<1)nuvem(A,LE-k*480,EY+30,1.02);if(k<1)nuvem(A,LD+k*480,EY+42,1.02)}},
 // 11. chegada
-{quem:'vovo',fala:'Chegamos na festa, todos juntos!',min:3.2,sons:[['plim',.2],['pop',.9],['pop',1.2],['pop',1.5],['plim',2]],desenha(A,t,e){festa(A,e.T);A.confete(t+2,24);estrela(A,540,lp(330,560,su(t/1)),130,{t,emocao:'rindo'});const k=su(t/1.1);A.grupo(lp(-900,0,k),0,1,0,()=>grupoF(A,t,{an:k<1,op:{vovo:{boca:e.boca},fuba:{emocao:'rindo',braco:-.5},pipa:{emocao:'rindo',braco:-.5},jaja:{emocao:'rindo',braco:-.5}},dan:k>=1}))}},
+{quem:'vovo',fala:'Chegamos à festa, todos juntos!',min:3.2,sons:[['plim',.2],['pop',.9],['pop',1.2],['pop',1.5],['plim',2]],desenha(A,t,e){festa(A,e.T);A.confete(t+2,24);estrela(A,540,lp(330,560,su(t/1)),130,{t,emocao:'rindo'});const k=su(t/1.1);A.grupo(lp(-900,0,k),0,1,0,()=>grupoF(A,t,{an:k<1,op:{vovo:{boca:e.boca},fuba:{emocao:'rindo',braco:-.5},pipa:{emocao:'rindo',braco:-.5},jaja:{emocao:'rindo',braco:-.5}},dan:k>=1}))}},
 // 12. a pergunta do Fubá
 {quem:'fuba',fala:'Estrela, como você sabia o caminho?',min:3.1,pausa:.6,sons:[['pop',.1],['pop',2.5]],desenha(A,t,e){festa(A,e.T);const s=t>2.4;estrela(A,540,560+S(t*1.8)*10,130,{t,olharX:s?S(t*7)*.9:-.7,olharY:s?-.2:.7,emocao:s?'surpreso':'feliz'});grupoF(A,t,{op:{fuba:{boca:e.boca,braco:[.8,-.7],olharX:.6,olharY:-1},pipa:{olharX:-.1,olharY:-1},jaja:{olharX:-.6,olharY:-1},vovo:{olharX:.1,olharY:-1}}})}},
 // 13. piada
@@ -132,5 +132,5 @@ const cenas=[
 // a turma na festa: Vovó atrás, mesa ao lado, os três na frente
 function grupoF(A,t,o={}){const m=(n,i)=>{const q=o.op?.[n]||{};return{t:t+i*1.3,braco:.8,...q,andar:o.an,pulo:(q.pulo||0)+(o.dan?hop(t+i*.17,5,20):0)}};if(!o.an)mesa(A,820,1475,.82);guia(A,415,1430,.8,m('vovo',0));o.estrela&&o.estrela();A.personagem('fuba',160,1720,.64,m('fuba',1));A.personagem('jaja',878,1730,.54,m('jaja',3));A.personagem('pipa',o.op?.pipa?.x||600,1740,.6,m('pipa',2))}
 module.exports={titulo:'A estrela que mostra o caminho ⭐',
-descricao:'A turma quer chegar na festa e segue uma estrela risonha, sempre junto com a Vovó Tita e a lanterna dela. Em cada encruzilhada, aponte na tela onde a estrela está: direita ou esquerda? No fim, a estrela conta um segredo engraçado.\n#desenhoinfantil #direitaeesquerda #turmadofubá',
+descricao:'A turma quer chegar à festa e segue uma estrela risonha, sempre junto com a Vovó Tita e a lanterna dela. Em cada encruzilhada, aponte na tela onde a estrela está: direita ou esquerda? No fim, a estrela conta um segredo engraçado.\n#desenhoinfantil #direitaeesquerda #turmadofubá',
 capa:{texto:'ONDE ESTÁ?',t:7.6},musica:{bpm:84,tom:60,melodia:[0,null,4,null,7,null,4,null,9,null,7,null,4,null,null,null,5,null,9,null,7,null,4,null,2,null,4,2,0,null,null,null],baixo:[0,9,5,7,0,5,7,0]},cenas};

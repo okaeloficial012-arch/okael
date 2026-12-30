@@ -54,7 +54,7 @@ const ERR=['vm','am','az','vm','am','az','vm','vd','az'];
 const vento=(A,t)=>{for(let i=0;i<6;i++){const x=mod(i*260+t*820,1500)-250,y=520+i*112;const c=A.c;c.save();c.globalAlpha=.75;c.beginPath();c.moveTo(x-150,y);c.bezierCurveTo(x-60,y-30,x+20,y+26,x+90,y-6);if(i%2)c.bezierCurveTo(x+150,y-40,x+120,y-84,x+82,y-58);tr(c,'#fff',11);c.restore()}};
 function cesta(A,x,y,s,cores){A.grupo(x,y,s,0,()=>{A.elipse(0,2,170,20,'rgba(90,60,40,.2)',0);cores.forEach((k,i)=>band(A,-88+i*176/(cores.length-1),-218+abs(i-(cores.length-1)/2)*16,82,k,{r:(i-(cores.length-1)/2)*.16}));
  A.poli([[-150,-130],[150,-130],[118,0],[-118,0]],'#e2a35f',9);for(let j=0;j<3;j++)for(let i=0;i<7;i++)A.caixa(-126+i*37+(j%2)*10,-104+j*34,24,15,6,j%2?'#c98544':'#f3c084',0);A.caixa(-168,-150,336,34,17,'#f0b673',8)})}
-const fila=[['jaja',178,'vd'],['fuba',400,'am'],['pipa',612,'vd']],FS=.6,FY=1700;
+const fila=[['jaja',188,'vd'],['fuba',400,'am'],['pipa',602,'vd']],FS=.6,FY=1700;
 const cenas=[
 // 1. gancho: o vento bagunça tudo
 {quem:'fuba',fala:'O vento misturou as bandeirinhas!',min:3.3,sons:[['vup',.05],['vup',.6],['vup',1.2],['vup',1.8],['pop',2.7]],desenha(A,t,e){praca(A,e.T);postes(A);varal(A,t,[],6);vento(A,t);
@@ -76,19 +76,19 @@ const cenas=[
  vara(A,vx,1,tip);varal(A,t,[...TRES.slice(0,6),u>=1?'vm':null,v>=1?'vd':null],9,{destaca:v>=1?7:-1});if(u<1)band(A,...p,92,'vm',{f:t*6});if(v>0&&v<1)band(A,...q,92,'vd',{f:t*6});vov(A,t,vx,1,{emocao:v>0?'rindo':'feliz'});
  turma(A,t,{jaja:{boca:e.boca,olharY:t>1.6&&t<2.6?.2:-.6,pulo:t>1.9&&t<2.6?abs(S(t*9))*30:0,emocao:v>.9?'rindo':'feliz'},fuba:{emocao:v>.95?'surpreso':'feliz'},pipa:{emocao:v>.95?'surpreso':'feliz'}},{jaja:t>1.95&&v<=0?'vd':null})}},
 // 8. pergunta 3: qual está errada
-{quem:'narrador',fala:'Tem uma cor errada! Você achou?',pausa:2.8,sons:[['pop',.3],['boing',1]],desenha(A,t,e){praca(A,e.T);postes(A);vara(A,756,1,[950,1010]);varal(A,t,ERR,9,{s:i=>i===8?pop(t-.3):1+.09*Math.max(0,S(t*5-i*.9))});vov(A,t,756,1,{olharX:e.falando?-.2:0,olharY:e.falando?-.8:0,giro:S(t*3)*.02});turma(A,t,{fuba:{olharX:e.falando?.7:0,olharY:e.falando?-.8:0,braco:[.6,-.9+S(t*5)*.12]},jaja:{olharX:S(t*1.7)*.9,olharY:-.1,braco:.9,giro:S(t*2)*.05},pipa:{olharX:e.falando?-.3:0,olharY:e.falando?-.8:0,braco:[-.9+S(t*5)*.12,.6]}});perg(A,'QUAL É?',t,e)}},
+{quem:'narrador',fala:'Uma cor está errada! Você achou?',pausa:2.8,sons:[['pop',.3],['boing',1]],desenha(A,t,e){praca(A,e.T);postes(A);vara(A,756,1,[950,1010]);varal(A,t,ERR,9,{s:i=>i===8?pop(t-.3):1+.09*Math.max(0,S(t*5-i*.9))});vov(A,t,756,1,{olharX:e.falando?-.2:0,olharY:e.falando?-.8:0,giro:S(t*3)*.02});turma(A,t,{fuba:{olharX:e.falando?.7:0,olharY:e.falando?-.8:0,braco:[.6,-.9+S(t*5)*.12]},jaja:{olharX:S(t*1.7)*.9,olharY:-.1,braco:.9,giro:S(t*2)*.05},pipa:{olharX:e.falando?-.3:0,olharY:e.falando?-.8:0,braco:[-.9+S(t*5)*.12,.6]}});perg(A,'QUAL É?',t,e)}},
 // 9. foi o Jajá
-{quem:'jaja',fala:'Fui eu! O verde é a minha cor!',min:3.7,sons:[['vup',.05],['boing',.7],['plim',1.7]],desenha(A,t,e){praca(A,e.T);postes(A);const u=su(t/.7),l=[...ERR];l[7]=u>.35?'?':null;varal(A,t,l,9);if(u<1)band(A,lp(852,560,u)+S(u*PI)*190,lp(680,1420,u),lp(92,230,u),'vd',{f:t*8,r:S(t*8)*.2});
+{quem:'jaja',fala:'Eu que coloquei! O verde é a minha cor!',min:3.7,sons:[['vup',.05],['boing',.7],['plim',1.7]],desenha(A,t,e){praca(A,e.T);postes(A);const u=su(t/.7),l=[...ERR];l[7]=u>.35?'?':null;varal(A,t,l,9);if(u<1)band(A,lp(852,560,u)+S(u*PI)*190,lp(680,1420,u),lp(92,230,u),'vd',{f:t*8,r:S(t*8)*.2});
  A.personagem('fuba',165,1520,.56,{t,emocao:t>1.2?'rindo':'feliz',olharX:.8,olharY:.2,braco:.5});A.personagem('pipa',895,1520,.56,{t:t+1,emocao:t>1.2?'rindo':'feliz',olharX:-.8,olharY:.2,braco:.5});
  um(A,'jaja',525,1745,1.08,{t,boca:e.boca,emocao:t>3?'rindo':'feliz',olharY:t<.6?-.4:0,giro:t>.8?S(t*5)*.05:0,pulo:t>1.6?abs(S(t*5))*18:0,braco:.4},u>=1?'vd':null)}},
 // 10. a amarela no lugar
 {quem:'pipa',fala:'Agora sim, a amarela no lugar certo!',min:3.6,sons:[['vup',.3],['pop',1.35],['plim',1.6]],desenha(A,t,e){praca(A,e.T);if(t>1.4)A.confete(t,30);postes(A);const u=(t-.35)/1,p=sobe(u,[880,1550],7,9,70),l=[...TRES];if(u<1)l[7]=null;vara(A,652,1,u<1?[Math.max(845,p[0]),Math.min(p[1],1000)]:[852,YC(852)-10]);if(u<1){varal(A,t,l,9);band(A,...p,92,'am',{f:t*6})}else onda(A,t,l,9);vov(A,t,652,1,{emocao:u>1.2?'rindo':'feliz'});const f=u>1;turma(A,t,{fuba:{emocao:f?'rindo':'feliz',pulo:f?abs(S(t*6))*22:0,braco:f?-.6:.6},jaja:{emocao:f?'rindo':'feliz',pulo:f?abs(S(t*6+1))*22:0},pipa:{boca:e.boca,pulo:f?abs(S(t*6+2))*22:0,braco:f?-.5:.6}},{jaja:'vd'});TX(A,'EM ORDEM!',t,1.4,'#ffd23f',165)}},
 // 11. a turma vira varal: verde, amarelo, verde...
-{quem:'narrador',fala:'Qual cor falta na fila?',pausa:3,sons:[['boing',.15],['boing',.6],['boing',1.05],['pop',1.55]],desenha(A,t,e){praca(A,e.T);postes(A);varal(A,t,TRES,9);const T=[.12,.57,1.02],f=t-(e.dur-3);
+{quem:'narrador',fala:'Que cor está faltando na fila?',pausa:3,sons:[['boing',.15],['boing',.6],['boing',1.05],['pop',1.55]],desenha(A,t,e){praca(A,e.T);postes(A);varal(A,t,TRES,9);const T=[.12,.57,1.02],f=t-(e.dur-3);
  fila.forEach(([n,x,k],i)=>um(A,n,x,FY,FS,{t:t+i,vira:n==='jaja',olharX:f>0?0:n==='jaja'?-.5:.5,pulo:S(cl((t-T[i])/.45)*PI)*70,giro:f>0?S(t*3)*.04:0,braco:.6},t>=T[i]?k:null,pop(t-T[i]+.02)));
- if(t>1.5){const s=pop(t-1.5);A.elipse(872,FY+4,110,16,'rgba(90,60,40,.18)',0);band(A,872,FY-300,190,'?',{s:s*(1+S(t*5)*.03)})}perg(A,'QUAL COR?',t,e)}},
+ if(t>1.5){const s=pop(t-1.5);A.elipse(905,FY+4,110,16,'rgba(90,60,40,.18)',0);band(A,905,FY-300,190,'?',{s:s*(1+S(t*5)*.03)})}perg(A,'QUAL COR?',t,e)}},
 // 12. piada final: a Vovó completa a ordem e todos balançam como no varal
-{quem:'fuba',fala:'A Vovó Tita trouxe a amarela!',min:4.4,sons:[['tum',.1],['tum',.4],['tum',.7],['boing',1.05],['plim',1.5],['pop',2.7],['plim',3.2]],desenha(A,t,e){praca(A,e.T);if(t>1.2)A.confete(t,36);postes(A);onda(A,t,TRES,9);const x=lp(1330,872,su(t/1.05)),b=t>1.8,g=b?S((t-1.8)*3.6)*.1:0,h=i=>b?Math.max(0,S((t-1.8)*5+i*PI))*46:0;
+{quem:'fuba',fala:'A Vovó Tita trouxe a amarela!',min:4.4,sons:[['tum',.1],['tum',.4],['tum',.7],['boing',1.05],['plim',1.5],['pop',2.7],['plim',3.2]],desenha(A,t,e){praca(A,e.T);if(t>1.2)A.confete(t,36);postes(A);onda(A,t,TRES,9);const x=lp(1330,884,su(t/1.05)),b=t>1.8,g=b?S((t-1.8)*3.6)*.06:0,h=i=>b?Math.max(0,S((t-1.8)*5+i*PI))*46:0;
  const V2={t,emocao:t>1?'rindo':'feliz',olharX:-.4,giro:t<1.05?S(t*12)*.04:g,pulo:h(3)+(t>1.05&&t<1.5?S((t-1.05)/.45*PI)*50:0)};vovo(A,x,FY,.64,{...V2,braco:1.75});segura(A,x,FY,.64,'tita','am',V2);
  fila.forEach(([n,x,k],i)=>um(A,n,x,FY,FS,{t:t+i,vira:n==='jaja',boca:n==='fuba'?e.boca:0,emocao:n!=='fuba'&&t>1.1?'rindo':'feliz',olharX:t<1.6?(n==='jaja'?-.9:.9):0,giro:g,pulo:h(i),braco:.6},k));TX(A,'FIM!',t,3.2,'#ffd23f',210)}}];
 const V='#7fcdb8';
@@ -101,6 +101,6 @@ function vovo(A,x,y,s,o={}){const c=A.c,t=o.t||0,b=Array.isArray(o.braco)?o.brac
   for(const d of[-1,1]){const X=d*56,Y=-458;A.circulo(X,Y,46,'#fff',0);if(o.emocao==='rindo'||t%3.7<.13){c.beginPath();c.arc(X,Y+10,24,PI,2*PI);tr(c,L,10)}else{A.circulo(X+(o.olharX||0)*14,Y+(o.olharY||0)*14,21,L,0);A.circulo(X+(o.olharX||0)*14-7,Y+(o.olharY||0)*14-8,7,'#fff',0)}A.circulo(X,Y,46,null,8);c.beginPath();c.arc(X,Y,46,0,2*PI);tr(c,'#e0559a',11);A.elipse(d*106,-398,22,14,'#ff9d9d',0)}
   A.linha([[-10,-462],[10,-462]],'#e0559a',11);A.elipse(-10,-414,6,5,L,0);A.elipse(10,-414,6,5,L,0);
   const q=o.boca||0;if(q>.08||o.emocao==='rindo'){const h=14+Math.max(q,.25)*46;c.beginPath();c.moveTo(-42,-390);c.quadraticCurveTo(0,-380,42,-390);c.quadraticCurveTo(34,-390+h,0,-390+h);c.quadraticCurveTo(-34,-390+h,-42,-390);c.closePath();c.fillStyle='#a3324a';c.fill();tr(c,L,8)}else{c.beginPath();c.arc(0,-408,34,PI*.18,PI*.82);tr(c,L,9)}chapeu(A)})}
-module.exports={titulo:'Bandeirinhas em ordem: que cor vem? 🎏',
+module.exports={titulo:'Bandeirinhas: qual cor vem depois? 🎏',
 descricao:'O vento misturou as bandeirinhas da praça! Descubra com a Turma do Fubá qual cor vem depois, primeiro com duas cores e depois com três, e ache a que ficou fora de ordem. Quem prende tudo no alto é a Vovó Tita, que é adulta.\n#desenhoinfantil #cores #turmadofubá',
 capa:{texto:'QUAL COR?',t:10.3},musica:{bpm:116,tom:60,melodia:[0,null,4,null,7,null,4,null,9,null,7,null,4,2,0,null,5,null,9,null,7,null,4,null,2,4,5,2,0,null,null,null],baixo:[0,0,5,0,5,0,7,0]},cenas};
