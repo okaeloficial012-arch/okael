@@ -38,3 +38,8 @@ Voz neural Piper `cadu` (pt_BR, dados CC0), com um tom por personagem. Falas de 
 - Rabo do Jajá e bico da Pipa inteiros na tela, também na capa.
 - Palavras que a voz também embola: grilo, gotinha no fim da frase, pedra, careta, flor, pé.
 - Nada de comida com risco de engasgo para crianças pequenas (pipoca, amendoim, uva inteira, bala, pirulito, salsicha em rodela), nem como piada.
+- A criança tem pelo menos 2,5 s de vez também depois que a fala termina, inclusive em dança e palmas.
+- Braço, mão e punho dos personagens inteiros na tela, também nas cenas de abertura.
+- Fita, corda e barbante nunca enrolam em pescoço, corpo ou pernas de alguém em pé.
+- A placa ou pista citada na fala continua visível enquanto a cena depende dela.
+- Vovó Tita (tartaruga adulta) é o adulto da turma; copie o desenho dela do 27 ou do 50.
